@@ -1,7 +1,7 @@
 {
   "id": "2026-12-14-st38-baroque-works",
   "scheduledAt": "2026-12-14T18:00:00+01:00",
-  "approved": false,
+  "approved": true,
   "media": {
     "type": "carousel",
     "files": ["media/01.jpg", "media/02.jpg", "media/03.jpg", "media/04.jpg", "media/05.jpg"]
