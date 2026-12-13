@@ -11,6 +11,8 @@ permissions:
 
 jobs:
   refresh:
+    # This endpoint is only for the older Instagram Login user tokens.
+    if: vars.REFRESH_LEGACY_INSTAGRAM_TOKEN == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

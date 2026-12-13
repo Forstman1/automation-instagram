@@ -6,16 +6,8 @@
 # Dependencies
 node_modules/
 
-# Build and render scratch (final media lives in queue/ and is committed on purpose)
-dist/
-out/
-.cache/
+# Local scratch
 tmp/
-.remotion/
-
-# Playwright
-test-results/
-playwright-report/
 
 # Logs
 *.log

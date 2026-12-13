@@ -2,13 +2,10 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { z } from 'zod';
 import { postSchema, type Post } from '../schemas/post.js';
-import { productSchema, type Product } from '../schemas/product.js';
 
-// pending = a new book with link.txt that is waiting for Claude to write product.json
-export type Loaded<T> = { dir: string; folder: string; value?: T; errors: string[]; pending?: boolean };
+export type Loaded<T> = { dir: string; folder: string; value?: T; errors: string[] };
 
 export const PATHS = {
-  products: 'assets/products',
   queue: 'queue',
   published: 'published',
 } as const;
@@ -41,20 +38,6 @@ function loadJson<S extends z.ZodType>(dir: string, folder: string, file: string
     };
   }
   return { dir, folder, value: parsed.data, errors: [] };
-}
-
-export function loadProducts(root: string): Loaded<Product>[] {
-  const base = join(root, PATHS.products);
-  return subfolders(base).map((folder) => {
-    const dir = join(base, folder);
-    if (!existsSync(join(dir, 'product.json')) && existsSync(join(dir, 'link.txt'))) {
-      return { dir, folder, errors: [], pending: true };
-    }
-    if (!existsSync(join(dir, 'product.json'))) {
-      return { dir, folder, errors: ['missing product.json — for a new book, add link.txt with its Etsy link'] };
-    }
-    return loadJson(dir, folder, 'product.json', productSchema);
-  });
 }
 
 export function loadPosts(root: string, area: 'queue' | 'published'): Loaded<Post>[] {

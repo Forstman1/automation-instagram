@@ -2,10 +2,9 @@
   "compilerOptions": {
     "target": "ES2022",
     "lib": ["ES2022", "DOM"],
-    // Bundler resolution: Remotion bundles src/video with webpack, and tsx runs the CLIs; neither is plain Node ESM
+    // The CLI entry points run through tsx.
     "module": "ESNext",
     "moduleResolution": "Bundler",
-    "jsx": "react-jsx",
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "esModuleInterop": true,

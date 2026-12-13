@@ -9,7 +9,6 @@ const NOW = new Date('2026-11-10T12:00:00Z');
 function post(overrides: Partial<Post> = {}): Post {
   return {
     id: '2026-11-02-test',
-    listingId: '1234567890',
     scheduledAt: '2026-11-02T18:00:00+01:00',
     approved: true,
     media: { type: 'image', file: 'media/01.jpg' },

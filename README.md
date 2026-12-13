@@ -1,12 +1,16 @@
 # OP TCG News Instagram Autopilot
 
-The goal is to turn confirmed ONE PIECE CARD GAME news into branded Instagram carousels, review them in GitHub, and publish approved posts on schedule. The existing repository has a queue, a carousel publisher, a dry run, and an hourly publishing workflow. News intake and OP TCG carousel generation are planned work.
+The goal is to turn confirmed ONE PIECE CARD GAME news into branded Instagram carousels, review them in GitHub, and publish approved posts on schedule. The existing repository has a queue, a carousel publisher, a dry run, and an hourly publishing workflow. News intake and automated carousel drafting are planned work. The local renderer can already export a carousel from a draft manifest.
 
 ## Brand references
 
-Use the eight reference images in the Desktop folder **OP TCG News — Brand Kit Edition** (1.png through 8.png) to guide carousel typography, colors, composition, and slide hierarchy. Use **Design sans titre (5).png** from the same brand kit folder as the supplied OP TCG News logo. The ST-38 carousel in the Desktop **Op Tcg** folder is the first editorial example for applying the kit to a news story.
+The eight PNGs in `OP TCG News — Brand Kit Edition/` guide typography, colors, and slide hierarchy. `Untitled design (3).png` is the transparent OP TCG News logo used on the carousel.
 
-These files are local design references. During template setup, add the production logo and any assets needed to render slides to a location the GitHub runner can access.
+The ST-38 draft is the first example. Its `carousel.json` records the layout, slide copy, artwork paths, and official sources. From the repo root, rerender its JPEGs with:
+
+```sh
+npm run render:carousel -- queue/2026-12-14-st38-baroque-works/carousel.json
+```
 
 ## Editorial workflow
 
@@ -28,7 +32,7 @@ Run both jobs in GitHub Actions so they can work with the production PC off. Put
 ## Queue format
 
 ```text
-queue/YYYY-MM-DD-st38-baroque-works/
+queue/2026-12-14-st38-baroque-works/
   post.json
   media/
     01.jpg
@@ -38,13 +42,28 @@ queue/YYYY-MM-DD-st38-baroque-works/
     05.jpg
 ```
 
-The post JSON records the folder ID, caption, hashtags, scheduled time, approval flag, and ordered carousel media paths. Finished slide exports can go straight into the queue. The existing schema and validator currently require an Etsy listing. Update both before queuing editorial posts.
+The post JSON records the folder ID, caption, hashtags, scheduled time, approval flag, and ordered carousel media paths. Finished slide exports can go straight into the queue. An example manifest is shown below. Change the schedule and slide paths to match the finished post.
+
+```json
+{
+  "id": "2026-12-14-st38-baroque-works",
+  "scheduledAt": "2026-12-14T18:00:00+01:00",
+  "approved": false,
+  "media": {
+    "type": "carousel",
+    "files": ["media/01.jpg", "media/02.jpg", "media/03.jpg", "media/04.jpg", "media/05.jpg"]
+  },
+  "caption": "Add the reviewed caption here.",
+  "hashtags": ["#OnePieceCardGame"]
+}
+```
+
+Use the same ID in the folder name. Run `npm ci`, then `npm run validate` to check the queue and `npm run publish` for a dry run of due, approved posts. Set `MEDIA_BASE_URL` to the public URL prefix that serves files at their repository-relative paths, such as `queue/<post-id>/media/01.jpg`. Configure it as a GitHub Actions repository variable for scheduled runs.
 
 ## Rollout
 
-- Archive the previous shop's queued posts, publishing history, and product assets outside the live repo. Keep the carousel example and shared code as migration references.
-- Replace the old brand and editorial instructions. Update the schema and validation for editorial posts and require validation before live publishing. Add an expiry or reapproval policy for overdue posts and make interrupted publishes recoverable before running unattended.
+- Add the production brand assets and require validation before live publishing. Add an expiry or reapproval policy for overdue posts and make interrupted publishes recoverable before running unattended.
 - Start with the existing ST-38 slides and caption. Use them to verify the queue, validation, slide order, and dry run before automating design.
-- Connect the account through Meta Instagram Login with publishing permission. Configure the Instagram user ID and token as GitHub Actions secrets. Pass our own `MEDIA_BASE_URL` into the publish workflow and verify Meta can fetch each JPEG. Verify the account with `npm run ig:whoami` and preview the queue with `npm run publish`.
-- Run one controlled live test, confirm the post and recorded result, then enable scheduled publishing. Set up failure notifications and token refresh for our own account.
+- Connect the account through Meta Unified Login with publishing permission. Configure the Instagram user ID and token as GitHub Actions secrets. Pass our own `MEDIA_BASE_URL` into the publish workflow and verify Meta can fetch each JPEG. Verify the account with `npm run ig:whoami` and preview the queue with `npm run publish`.
+- Run one controlled live test, confirm the post and recorded result, then enable scheduled publishing. Set up failure notifications. The legacy Instagram Login refresh workflow is opt-in and is separate from Unified Login token management.
 - Add one official news source and one branded layout. Verify that a new story produces one reviewable draft PR and that repeat runs skip duplicates. Expand sources and layouts after that pilot.

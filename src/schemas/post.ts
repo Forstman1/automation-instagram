@@ -1,7 +1,5 @@
 import { z } from 'zod';
-import { CONTENT_RULES } from './content-rules.js';
 import { INSTAGRAM_LIMITS } from './instagram-limits.js';
-import { LISTING_ID } from './product.js';
 
 const mediaPath = z.string().min(1);
 
@@ -12,7 +10,7 @@ const imageMedia = z.object({
 
 const carouselMedia = z.object({
   type: z.literal('carousel'),
-  files: z.array(mediaPath).min(CONTENT_RULES.carouselMinSlides).max(CONTENT_RULES.carouselMaxSlides),
+  files: z.array(mediaPath).min(INSTAGRAM_LIMITS.carouselMinItems).max(INSTAGRAM_LIMITS.carouselMaxItems),
 });
 
 const reelMedia = z.object({
@@ -25,10 +23,9 @@ const reelMedia = z.object({
 export const postSchema = z
   .object({
     id: z.string().regex(/^\d{4}-\d{2}-\d{2}-[a-z0-9-]+$/, 'id is <YYYY-MM-DD>-<slug>, same as its folder name'),
-    listingId: z.string().regex(LISTING_ID),
     // Offset is required so a post time can't shift with the runner's timezone or DST
     scheduledAt: z.iso.datetime({ offset: true }),
-    // Requirement: option C — merged posts publish only when approved
+    // Merged posts publish only when approved.
     approved: z.boolean().default(false),
     media: z.discriminatedUnion('type', [imageMedia, carouselMedia, reelMedia]),
     caption: z.string().min(1),

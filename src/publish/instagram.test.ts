@@ -95,9 +95,9 @@ describe('InstagramClient', () => {
 describe('InstagramClient.me', () => {
   it('asks /me for user_id, username and account type', async () => {
     const seen: Seen[] = [];
-    const me = await client(() => ({ json: { user_id: '1784', username: 'pixoraprintscrafts', account_type: 'Business' } }), seen).me();
+    const me = await client(() => ({ json: { user_id: '1784', username: 'op_tcg_news', account_type: 'Business' } }), seen).me();
     assert.ok(seen[0]?.url.startsWith('https://graph.instagram.com/v25.0/me?fields=user_id%2Cusername%2Caccount_type&'));
-    assert.deepEqual(me, { userId: '1784', username: 'pixoraprintscrafts', accountType: 'Business' });
+    assert.deepEqual(me, { userId: '1784', username: 'op_tcg_news', accountType: 'Business' });
   });
 });
 
@@ -121,5 +121,39 @@ describe('InstagramClient.refreshToken', () => {
   it('errors on a refresh failure without echoing the token', async () => {
     const api = client(() => ({ status: 400, json: { error: { message: 'Session has expired', code: 190 } } }));
     await assert.rejects(api.refreshToken(), (err: Error) => err.message === 'GET /refresh_access_token: Session has expired' && !err.message.includes(TOKEN));
+  });
+});
+
+describe('InstagramClient with Unified Login', () => {
+  it('finds the configured account and sends publishing requests to Facebook Graph', async () => {
+    const seen: { url: URL; init?: RequestInit }[] = [];
+    const api = new InstagramClient({
+      userId: '1789',
+      accessToken: TOKEN,
+      apiVersion: 'v27.0',
+      login: 'unified',
+      fetch: async (input, init) => {
+        const url = new URL(String(input));
+        seen.push({ url, init });
+        return Response.json(url.pathname.endsWith('/assigned_instagram_accounts')
+          ? { data: [{ id: '1234', username: 'other' }, { id: '1789', username: 'optcgdeckbuilder' }] }
+          : { id: 'container-1' });
+      },
+    });
+
+    assert.deepEqual(await api.assignedAccount(), { userId: '1789', username: 'optcgdeckbuilder' });
+    assert.equal(await api.createCarousel({ children: ['slide-1', 'slide-2'], caption: 'ST-38' }), 'container-1');
+    assert.deepEqual(seen.map(({ url }) => url.pathname), [
+      '/v27.0/me/assigned_instagram_accounts',
+      '/v27.0/1789/media',
+    ]);
+    for (const { url, init } of seen) {
+      assert.equal(url.host, 'graph.facebook.com');
+      assert.equal(new Headers(init?.headers).get('Authorization'), `Bearer ${TOKEN}`);
+      assert.equal(url.searchParams.has('access_token'), false);
+    }
+    const body = new URLSearchParams(String(seen[1]?.init?.body));
+    assert.equal(body.get('children'), 'slide-1,slide-2');
+    assert.equal(body.has('access_token'), false);
   });
 });

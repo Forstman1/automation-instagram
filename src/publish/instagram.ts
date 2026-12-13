@@ -1,5 +1,5 @@
-// Instagram API with Instagram Login (graph.instagram.com). Endpoint and field names follow
-// developers.facebook.com/docs/instagram-platform/content-publishing (checked 2026-10-17).
+// Unified Login uses the Facebook Graph API and an explicit Instagram professional account ID.
+export const UNIFIED_API_VERSION = 'v27.0';
 
 export type ContainerStatus = 'FINISHED' | 'IN_PROGRESS' | 'ERROR' | 'EXPIRED' | 'PUBLISHED';
 
@@ -30,13 +30,14 @@ export class InstagramClient implements InstagramApi {
   private readonly base: string;
 
   constructor(
-    private readonly opts: { userId: string; accessToken: string; apiVersion: string; fetch?: typeof fetch },
+    private readonly opts: { userId: string; accessToken: string; apiVersion: string; login?: 'unified'; fetch?: typeof fetch },
   ) {
     // A malformed version (e.g. "v25.0.") gets misread by the API as an object ID, which hides the real cause
     if (!/^v\d+\.\d+$/.test(opts.apiVersion)) {
       throw new InstagramApiError(`INSTAGRAM_API_VERSION must look like v25.0 (got "${opts.apiVersion}")`, 0);
     }
-    this.base = `https://graph.instagram.com/${opts.apiVersion}`;
+    const host = opts.login === 'unified' ? 'graph.facebook.com' : 'graph.instagram.com';
+    this.base = `https://${host}/${opts.apiVersion}`;
   }
 
   async createImage(p: { imageUrl: string; caption?: string; altText?: string; carouselItem?: boolean }) {
@@ -83,6 +84,20 @@ export class InstagramClient implements InstagramApi {
     return typeof res.permalink === 'string' ? res.permalink : undefined;
   }
 
+  async assignedAccount() {
+    let after: string | undefined;
+    do {
+      const result = await this.get('/me/assigned_instagram_accounts', { fields: 'id,username', after });
+      const data = result.data as { id?: string; username?: string }[] | undefined;
+      const account = data?.find(({ id }) => id === this.opts.userId);
+      if (account?.username) return { username: account.username, userId: this.opts.userId };
+
+      const paging = result.paging as { next?: string; cursors?: { after?: string } } | undefined;
+      after = paging?.next ? paging.cursors?.after : undefined;
+    } while (after);
+    throw new InstagramApiError('the configured INSTAGRAM_USER_ID was not found among accounts granted to this token', 403);
+  }
+
   /** Who the token belongs to; `user_id` is the ID the publishing endpoints expect */
   async me() {
     const res = await this.get('/me', { fields: 'user_id,username,account_type' });
@@ -112,15 +127,20 @@ export class InstagramClient implements InstagramApi {
   }
 
   private get(path: string, params: Params) {
-    const query = this.encode({ ...params, access_token: this.opts.accessToken });
-    return this.send(path, `${this.base}${path}?${query}`, { method: 'GET' });
+    const unified = this.opts.login === 'unified';
+    const query = this.encode({ ...params, access_token: unified ? undefined : this.opts.accessToken });
+    const headers = unified ? { Authorization: `Bearer ${this.opts.accessToken}` } : undefined;
+    return this.send(path, `${this.base}${path}?${query}`, { method: 'GET', headers });
   }
 
   private post(path: string, params: Params) {
+    const headers = new Headers({ 'Content-Type': 'application/x-www-form-urlencoded' });
+    const unified = this.opts.login === 'unified';
+    if (unified) headers.set('Authorization', `Bearer ${this.opts.accessToken}`);
     return this.send(path, `${this.base}${path}`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: this.encode({ ...params, access_token: this.opts.accessToken }),
+      headers,
+      body: this.encode({ ...params, access_token: unified ? undefined : this.opts.accessToken }),
     });
   }
 
@@ -128,14 +148,15 @@ export class InstagramClient implements InstagramApi {
   private async send(path: string, url: string, init: RequestInit): Promise<Record<string, unknown>> {
     let res: Response;
     try {
-      res = await (this.opts.fetch ?? fetch)(url, init);
+      res = await (this.opts.fetch ?? fetch)(url, { ...init, redirect: 'error' });
     } catch (err) {
       throw new InstagramApiError(`${init.method} ${path}: network error (${(err as Error).name})`, 0);
     }
     const body = (await res.json().catch(() => ({}))) as Record<string, unknown>;
     if (!res.ok || body.error) {
       const err = body.error as { message?: string; code?: number } | undefined;
-      throw new InstagramApiError(`${init.method} ${path}: ${err?.message ?? `HTTP ${res.status}`}`, res.status, err?.code);
+      const message = (err?.message ?? `HTTP ${res.status}`).replaceAll(this.opts.accessToken, '[redacted]');
+      throw new InstagramApiError(`${init.method} ${path}: ${message}`, res.status, err?.code);
     }
     return body;
   }

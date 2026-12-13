@@ -1,25 +1,26 @@
 import { existsSync } from 'node:fs';
-import { InstagramClient } from '../publish/instagram.js';
+import { InstagramClient, UNIFIED_API_VERSION } from '../publish/instagram.js';
 
-// Phase 4 helper: confirms the token works and prints the account ID to put in .env.
-// Reads the token from .env so it never has to be typed into a shell command.
 if (existsSync('.env')) process.loadEnvFile('.env');
-const token = process.env.INSTAGRAM_ACCESS_TOKEN?.trim();
-if (!token) {
-  console.error('✗ INSTAGRAM_ACCESS_TOKEN is empty in .env');
+const accessToken = process.env.INSTAGRAM_ACCESS_TOKEN?.trim();
+const userId = process.env.INSTAGRAM_USER_ID?.trim();
+if (!accessToken || !userId || !/^\d+$/.test(userId)) {
+  console.error('✗ Set INSTAGRAM_ACCESS_TOKEN and the numeric INSTAGRAM_USER_ID in .env');
   process.exit(1);
 }
 
 try {
   const api = new InstagramClient({
-    userId: 'me',
-    accessToken: token,
-    apiVersion: process.env.INSTAGRAM_API_VERSION?.trim() || 'v25.0',
+    userId,
+    accessToken,
+    apiVersion: process.env.INSTAGRAM_API_VERSION?.trim() || UNIFIED_API_VERSION,
+    login: 'unified',
   });
-  const me = await api.me();
-  console.log(`✓ Token works for @${me.username} (${me.accountType})`);
-  console.log(`\n  Put this in .env:\n  INSTAGRAM_USER_ID=${me.userId}`);
+  const account = await api.assignedAccount();
+  const quota = await api.quota();
+  console.log(`✓ Unified Login verified for @${account.username} (${account.userId})`);
+  console.log(`  Publishing quota: ${quota.used}/${quota.total} used`);
 } catch (err) {
   console.error(`✗ ${(err as Error).message}`);
-  process.exit(1);
+  process.exitCode = 1;
 }

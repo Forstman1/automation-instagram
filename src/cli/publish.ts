@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from '
 import { join, relative, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { loadPosts, PATHS } from '../lib/library.js';
-import { DryRunInstagram, InstagramClient, type InstagramApi } from '../publish/instagram.js';
+import { DryRunInstagram, InstagramClient, UNIFIED_API_VERSION, type InstagramApi } from '../publish/instagram.js';
 import { publishPost, selectDue, type InstagramState } from '../publish/publish-post.js';
 
 const { values } = parseArgs({
@@ -25,7 +25,8 @@ if (live && values.now) fail('--now only works in dry runs');
 if (existsSync('.env')) process.loadEnvFile('.env');
 const env = (name: string) => process.env[name]?.trim() || undefined;
 
-const mediaBase = (env('MEDIA_BASE_URL') ?? 'https://raw.githubusercontent.com/azedineouhadou/etsy-instagram-autopilot/main').replace(/\/$/, '');
+const configuredMediaBase = env('MEDIA_BASE_URL');
+const mediaBase = (configuredMediaBase ?? 'https://example.invalid').replace(/\/+$/, '');
 const now = values.now ? new Date(values.now) : new Date();
 if (Number.isNaN(now.getTime())) fail(`--now "${values.now}" is not a valid date`);
 
@@ -35,17 +36,16 @@ function fail(message: string): never {
 }
 
 function makeApi(): InstagramApi {
-  if (!live) return new DryRunInstagram();
   const missing = ['INSTAGRAM_USER_ID', 'INSTAGRAM_ACCESS_TOKEN'].filter((n) => !env(n));
   if (missing.length) fail(`missing ${missing.join(', ')} in .env / secrets`);
   return new InstagramClient({
     userId: env('INSTAGRAM_USER_ID')!,
     accessToken: env('INSTAGRAM_ACCESS_TOKEN')!,
-    apiVersion: env('INSTAGRAM_API_VERSION') ?? 'v25.0',
+    apiVersion: env('INSTAGRAM_API_VERSION') ?? UNIFIED_API_VERSION,
+    login: 'unified',
   });
 }
 
-const api = makeApi();
 const loaded = loadPosts(root, 'queue');
 const invalid = loaded.filter((p) => !p.value);
 const valid = loaded.flatMap((p) => (p.value ? [{ ...p, value: p.value }] : []));
@@ -56,6 +56,9 @@ let due = selectDue(
   now,
   max,
 );
+
+if (live && due.length && !configuredMediaBase) fail('missing MEDIA_BASE_URL in .env / workflow configuration');
+const api = live && due.length ? makeApi() : new DryRunInstagram();
 
 if (live && due.length) {
   const { used, total } = await api.quota();

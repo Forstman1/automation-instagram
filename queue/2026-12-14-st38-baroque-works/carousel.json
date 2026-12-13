@@ -1,0 +1,62 @@
+{
+  "logo": "Untitled design (3).png",
+  "series": "ST-38 / STARTER DECK",
+  "sources": [
+    "https://en.onepiece-cardgame.com/",
+    "https://en.onepiece-cardgame.com/products/st38.html",
+    "https://en.onepiece-cardgame.com/cardlist/?series=569038"
+  ],
+  "slides": [
+    {
+      "layout": "cover",
+      "label": "CARD LIST REVEALED",
+      "headline": ["BAROQUE", "WORKS"],
+      "art": ["assets/st38/leader.webp", "assets/st38/leader-alt.webp"],
+      "line": "Why K.O. your own characters?",
+      "note": "BLUE / BLACK  ·  DECEMBER 18, 2026"
+    },
+    {
+      "layout": "feature",
+      "label": "THE LEADER / ST38-001",
+      "headline": ["CROCODILE’S PLAYBOOK"],
+      "art": ["assets/st38/leader.webp"],
+      "blocks": [
+        {"label": "WHEN ATTACKING", "lines": ["Trash 1 card from", "your hand to draw 1."]},
+        {"label": "MAIN / ONCE PER TURN", "lines": ["K.O. one of your Baroque", "Works characters with", "base cost 3+ to draw 1."]}
+      ],
+      "line": "That K.O. can trigger a second effect."
+    },
+    {
+      "layout": "compare",
+      "label": "TWO ON K.O. TARGETS",
+      "headline": ["MAKE THE K.O. COUNT"],
+      "art": ["assets/st38/valentine.png", "assets/st38/mr3.png"],
+      "blocks": [
+        {"label": "MISS VALENTINE", "lines": ["Draw 2 with a Baroque", "Works Leader."]},
+        {"label": "MR.3 (GALDINO)", "lines": ["K.O. an opposing", "character that costs 2 or less."]}
+      ]
+    },
+    {
+      "layout": "feature",
+      "label": "EXAMPLE TURN / ST38-006",
+      "headline": ["ONE K.O., THREE DRAWS"],
+      "art": ["assets/st38/valentine.png"],
+      "blocks": [
+        {"label": "1 / USE CROCODILE", "lines": ["K.O. your Miss", "Valentine to draw 1."]},
+        {"label": "2 / TRIGGER ON K.O.", "lines": ["Miss Valentine draws", "you 2 more cards."]}
+      ],
+      "line": "Choose a character with an On K.O. effect."
+    },
+    {
+      "layout": "release",
+      "label": "ENGLISH STARTER DECK",
+      "headline": ["OUT DECEMBER 18"],
+      "art": ["assets/st38/deck.webp"],
+      "blocks": [
+        {"label": "US MSRP", "lines": ["$16.99"]},
+        {"label": "IN THE BOX", "lines": ["51-card constructed deck", "10 DON!! cards", "3-card bonus pack", "Playsheet"]}
+      ],
+      "line": "Which agent would you K.O. first?"
+    }
+  ]
+}
