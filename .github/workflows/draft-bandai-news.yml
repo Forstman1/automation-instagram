@@ -2,7 +2,8 @@ name: Draft Bandai news
 
 on:
   schedule:
-    - cron: '43 */3 * * *'
+    # Run on alternating UTC dates, including across month boundaries.
+    - cron: '43 9 * * *'
   workflow_dispatch:
     inputs:
       preview_only:
@@ -24,16 +25,29 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - name: Check the two-day cadence
+        id: cadence
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          utc_day=$(( $(date -u +%s) / 86400 ))
+          if [[ "$EVENT_NAME" == workflow_dispatch ]] || (( utc_day % 2 == 0 )); then
+            echo 'run=true' >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/checkout@v7
+        if: steps.cadence.outputs.run == 'true'
         with:
           ref: ${{ github.event.repository.default_branch }}
 
       - name: Read Bandai Topics
+        if: steps.cadence.outputs.run == 'true'
         env:
           NEWS_SINCE: ${{ vars.BANDAI_NEWS_SINCE }}
         run: python3 scripts/bandai-drafts.py --since "$NEWS_SINCE" --output "$RUNNER_TEMP/bandai-drafts"
 
       - name: Review candidates or open draft PRs
+        if: steps.cadence.outputs.run == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           BASE_BRANCH: ${{ github.event.repository.default_branch }}

@@ -24,7 +24,7 @@ npm run render:carousel -- queue/2026-12-14-st38-baroque-works/carousel.json
 
 | Job | Initial cadence | Result |
 | --- | --- | --- |
-| Check Bandai English Topics | Every three hours | Open up to three draft PRs for new entries. Each contains a source, starter caption, and slide outline. |
+| Check Bandai English Topics | Every two days at 09:43 UTC | Open up to three draft PRs for new entries. Each contains a source, starter caption, and slide outline. |
 | Publish approved posts | Hourly at minute 17 | Publish due carousels and record their Instagram result. |
 
 Run both jobs in GitHub Actions so they can work with the production PC off. Put the templates and approved assets where the runner can access them. The publisher uses each post's timestamp with an explicit UTC offset. Choose posting windows for the account's audience. GitHub can delay scheduled runs.
