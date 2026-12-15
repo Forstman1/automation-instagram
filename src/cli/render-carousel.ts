@@ -16,6 +16,7 @@ const spec = z.object({
   logo: z.string(),
   series: z.string(),
   slides: z.array(z.discriminatedUnion('layout', [
+    z.object({ ...fields, headline: z.array(z.string()).min(1).max(4), layout: z.literal('news'), art: singleArt, blocks: z.array(block).max(2), line: z.string() }),
     z.object({ ...fields, layout: z.literal('cover'), art: doubleArt, line: z.string(), note: z.string() }),
     z.object({ ...fields, layout: z.literal('feature'), art: singleArt, blocks: twoBlocks, line: z.string() }),
     z.object({ ...fields, layout: z.literal('compare'), art: doubleArt, blocks: twoBlocks }),
@@ -75,14 +76,23 @@ function copyBlock(value: z.infer<typeof block>, x: number, y: number, size = 32
 const logo = await image(content.logo);
 await mkdir(directory, { recursive: true });
 for (const [index, slide] of content.slides.entries()) {
-  const [first, second] = await Promise.all(slide.art.map((path) => image(path, slide.layout === 'release')));
+  const [first, second] = await Promise.all(slide.art.map((path) => image(slide.layout === 'news' ? resolve(dirname(manifest), path) : path, slide.layout === 'release')));
   const isCover = slide.layout === 'cover';
   const headlineSize = isCover ? 137 : Math.min(77, Math.floor(1520 / Math.max(...slide.headline.map((line) => line.length))));
+  const headlineStep = slide.layout === 'news' ? 58 : 133;
   const headlines = slide.headline.map((line, row) =>
-    text(line, 67, (isCover ? 306 : 274) + row * 133, headlineSize, cream, 900, isCover ? -5 : -2),
+    text(line, 67, (isCover ? 306 : 274) + row * headlineStep, headlineSize, cream, 900, isCover ? -5 : -2),
   ).join('');
   let body: string;
   switch (slide.layout) {
+    case 'news': {
+      const hasDetails = slide.blocks.length > 0;
+      body = artwork(first!, hasDetails ? 68 : 145, hasDetails ? 390 : 500,
+        hasDetails ? 433 : 790, hasDetails ? 535 : 525)
+        + slide.blocks.map((value, index) => copyBlock(value, 554, 448 + 265 * index, 26)).join('')
+        + text(slide.line, 67, 1164, 37);
+      break;
+    }
     case 'cover':
       body = card(first!, 145, 529, 350, 490, -12) +
         card(second!, 491, 473, 410, 574, 10) +
