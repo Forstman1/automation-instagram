@@ -1,6 +1,6 @@
 # OP TCG News Instagram Autopilot
 
-The goal is to turn confirmed ONE PIECE CARD GAME news into branded Instagram carousels, review them in GitHub, and publish approved posts on schedule. The existing repository has a queue, a carousel publisher, a dry run, and an hourly publishing workflow. News intake and automated carousel drafting are planned work. The local renderer can already export a carousel from a draft manifest.
+The goal is to turn confirmed ONE PIECE CARD GAME news into branded Instagram carousels, review them in GitHub, and publish approved posts on schedule. The existing repository has a queue, a carousel publisher, a dry run, and an hourly publishing workflow. The Bandai news workflow creates editorial draft PRs. The local renderer exports a carousel from a completed manifest.
 
 ## Brand references
 
@@ -24,10 +24,31 @@ npm run render:carousel -- queue/2026-12-14-st38-baroque-works/carousel.json
 
 | Job | Initial cadence | Result |
 | --- | --- | --- |
-| Collect news and generate drafts | Every three hours | Open or update a draft PR when a story qualifies. Exit quietly when nothing is new. |
+| Check Bandai English Topics | Every three hours | Open up to three draft PRs for new entries. Each contains a source, starter caption, and slide outline. |
 | Publish approved posts | Hourly at minute 17 | Publish due carousels and record their Instagram result. |
 
 Run both jobs in GitHub Actions so they can work with the production PC off. Put the templates and approved assets where the runner can access them. The publisher uses each post's timestamp with an explicit UTC offset. Choose posting windows for the account's audience. GitHub can delay scheduled runs.
+
+## Bandai draft workflow
+
+1. Under **Settings → Secrets and variables → Actions → Variables**, set
+   `BANDAI_NEWS_SINCE` to the first announcement date you want to cover
+   (`YYYY-MM-DD`, inclusive). Leave it unset to keep the job disabled. Pick a
+   recent date to avoid opening drafts for the archive.
+2. Under **Settings → Actions → General → Workflow permissions**, enable
+   **Allow GitHub Actions to create and approve pull requests**. The workflow
+   needs permission to open drafts.
+3. From **Actions → Draft Bandai news**, run with **preview only** checked to
+   see candidates in the log. To test PR creation, run again with preview
+   unchecked and confirm the PR appears as a draft. A second run skips that
+   entry, even if you closed its PR.
+4. Review the files in `drafts/bandai/`. Finish the copy and artwork and add a
+   complete post to `queue/` only when ready. Instagram publishing requires an
+   approved, due post on the default branch.
+
+The duplicate check uses the Bandai listing date and normalized destination
+URL. A later update to the same page can qualify as a new item. Coverage of
+the same announcement across different URLs still needs an editorial check.
 
 ## Queue format
 
@@ -66,4 +87,4 @@ Use the same ID in the folder name. Run `npm ci`, then `npm run validate` to che
 - Start with the existing ST-38 slides and caption. Use them to verify the queue, validation, slide order, and dry run before automating design.
 - Connect the account through Meta Unified Login with publishing permission. Configure the Instagram user ID and token as GitHub Actions secrets. Pass our own `MEDIA_BASE_URL` into the publish workflow and verify Meta can fetch each JPEG. Verify the account with `npm run ig:whoami` and preview the queue with `npm run publish`.
 - Run one controlled live test, confirm the post and recorded result, then enable scheduled publishing. Set up failure notifications. The legacy Instagram Login refresh workflow is opt-in and is separate from Unified Login token management.
-- Add one official news source and one branded layout. Verify that a new story produces one reviewable draft PR and that repeat runs skip duplicates. Expand sources and layouts after that pilot.
+- Verify that the Bandai pilot opens one draft per entry and skips it on repeat runs. Add branded carousel generation after the pilot.

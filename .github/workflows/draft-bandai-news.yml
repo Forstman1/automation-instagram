@@ -1,0 +1,77 @@
+name: Draft Bandai news
+
+on:
+  schedule:
+    - cron: '43 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      preview_only:
+        description: 'List candidates without opening pull requests'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: draft-bandai-news
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    if: vars.BANDAI_NEWS_SINCE != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Read Bandai Topics
+        env:
+          NEWS_SINCE: ${{ vars.BANDAI_NEWS_SINCE }}
+        run: python3 scripts/bandai-drafts.py --since "$NEWS_SINCE" --output "$RUNNER_TEMP/bandai-drafts"
+
+      - name: Review candidates or open draft PRs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+          PREVIEW_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.preview_only }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          shopt -s nullglob
+          opened=0
+          candidates=("$RUNNER_TEMP/bandai-drafts/"*/)
+          for directory in "${candidates[@]}"; do
+            key=$(basename "$directory")
+            branch="codex/bandai/$key"
+            existing=$(gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" \
+              -f state=all -f "head=${GITHUB_REPOSITORY_OWNER}:$branch" --jq 'length')
+            if [[ "$existing" != 0 || -d "drafts/bandai/$key" ]]; then
+              continue
+            fi
+            if [[ "$PREVIEW_ONLY" == true ]]; then
+              jq -c '{title, date, source}' "$directory/source.json"
+              continue
+            fi
+
+            remote_branch=$(git ls-remote --heads origin "refs/heads/$branch")
+            if [[ -z "$remote_branch" ]]; then
+              git switch --create "$branch" "$BASE_BRANCH"
+              mkdir -p drafts/bandai
+              cp -R "$directory" "drafts/bandai/$key"
+              git add -- "drafts/bandai/$key"
+              git commit -m "Draft Bandai news $key"
+              git push origin "HEAD:refs/heads/$branch"
+              git switch "$BASE_BRANCH"
+            fi
+            title=$(jq -r '.title' "$directory/source.json")
+            gh pr create --draft --head "$branch" --base "$BASE_BRANCH" \
+              --title "Bandai news: $title" --body-file "$directory/README.md"
+            opened=$((opened + 1))
+            if [[ "$opened" == 3 ]]; then
+              break
+            fi
+          done
