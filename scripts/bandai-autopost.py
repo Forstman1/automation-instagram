@@ -187,24 +187,35 @@ def make_post(story, product, target, now):
     with tempfile.TemporaryDirectory(prefix="bandai-carousel-") as temp:
         directory = Path(temp) / "queue" / target.name
         directory.mkdir(parents=True)
-        shared = {"layout": "news"}
+        artwork = []
+        for index, url in enumerate(images or [story.image], start=1):
+            filename = f"bandai-art-{index:02}"
+            (directory / filename).write_bytes(download(url, 5_000_000))
+            artwork.append(filename)
+
+        # Use the official subtitle as the cover headline when it fits the brand layout.
+        subtitle = re.search(r"edition vol\.\s*\d+\s+(.+?)\s*-?$", title, flags=re.IGNORECASE)
+        cover_lines = [subtitle[1]] if subtitle and len(subtitle[1]) <= 28 else title_lines
+        featured = artwork[1] if len(artwork) > 1 else artwork[0]
+        has_showcase = len(detail_groups) > 2
+        shared = {"layout": "brand-news"}
         slides = [
-            {**shared, "label": "BANDAI PRODUCT ANNOUNCEMENT", "headline": title_lines,
-             "blocks": [], "line": "Official ONE PIECE CARD GAME news"},
-            {**shared, "label": "PRODUCT DETAILS", "headline": ["What Bandai confirmed"],
-             "blocks": [{"label": label.upper(), "lines": lines} for label, lines in detail_groups[:2]],
-             "line": "See Bandai’s product page for updates"},
+            {**shared, "kind": "cover", "label": "BANDAI PRODUCT ANNOUNCEMENT",
+             "headline": cover_lines, "art": [featured], "blocks": [],
+             "line": title[:subtitle.start(1)].strip(" -") if subtitle and cover_lines != title_lines
+             else "Official Bandai product news"},
+            {**shared, "kind": "details", "label": "OFFICIAL BANDAI NEWS", "headline": ["Product details"],
+             "art": [featured], "blocks": [{"label": label.upper(), "lines": lines}
+                                          for label, lines in detail_groups[:2]],
+             "line": title},
         ]
-        if len(detail_groups) > 2:
-            slides.append({**shared, "label": "PRODUCT DETAILS", "headline": ["More from Bandai"],
-                           "blocks": [{"label": label.upper(), "lines": lines}
-                                      for label, lines in detail_groups[2:]],
-                           "line": "Details from the official product listing"})
-        for index, slide in enumerate(slides):
-            image = images[min(index, len(images) - 1)] if images else story.image
-            filename = f"bandai-art-{index + 1:02}"
-            (directory / filename).write_bytes(download(image, 5_000_000))
-            slide["art"] = [filename]
+        if has_showcase:
+            remaining = detail_groups[2:]
+            slides.append({**shared, "kind": "showcase", "label": "OFFICIAL BANDAI NEWS",
+                           "headline": ["What’s inside" if remaining[0][0] == "Contents" else "More details"],
+                           "art": artwork,
+                           "blocks": [{"label": label.upper(), "lines": lines} for label, lines in remaining],
+                           "line": "Source · Bandai product page"})
         manifest = {"logo": "Untitled design (3).png", "series": "OFFICIAL BANDAI NEWS",
                     "sources": [story.source, TOPICS], "slides": slides}
         write_json(directory / "carousel.json", manifest)
