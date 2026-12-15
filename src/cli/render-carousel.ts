@@ -12,10 +12,21 @@ const fields = {
 const singleArt = z.tuple([z.string()]);
 const doubleArt = z.tuple([z.string(), z.string()]);
 const twoBlocks = z.tuple([block, block]);
+const brandNewsSlide = z.object({
+  ...fields,
+  layout: z.literal('brand-news'),
+  kind: z.enum(['cover', 'details', 'showcase']),
+  headline: z.array(z.string()).min(1).max(4),
+  art: z.array(z.string()).min(1).max(3),
+  blocks: z.array(block).max(2),
+  line: z.string(),
+});
 const spec = z.object({
   logo: z.string(),
   series: z.string(),
   slides: z.array(z.discriminatedUnion('layout', [
+    brandNewsSlide,
+    z.object({ ...fields, headline: z.array(z.string()).min(1).max(4), layout: z.literal('news'), art: singleArt, blocks: z.array(block).max(2), line: z.string() }),
     z.object({ ...fields, layout: z.literal('cover'), art: doubleArt, line: z.string(), note: z.string() }),
     z.object({ ...fields, layout: z.literal('feature'), art: singleArt, blocks: twoBlocks, line: z.string() }),
     z.object({ ...fields, layout: z.literal('compare'), art: doubleArt, blocks: twoBlocks }),
@@ -72,17 +83,116 @@ function copyBlock(value: z.infer<typeof block>, x: number, y: number, size = 32
     value.lines.map((line, index) => text(line, x, y + 53 + index * (size + 12), size, cream, 700)).join('');
 }
 
+function brandText(value: string, x: number, y: number, size: number, width: number, options = ''): string {
+  const fittedSize = Math.min(size, Math.floor(width / (Math.max(value.length, 1) * .74)));
+  return `<text x="${x}" y="${y}" font-size="${fittedSize}" ${options}>${escapeXml(value)}</text>`;
+}
+
+async function renderBrandNews(slide: z.infer<typeof brandNewsSlide>, logo: string, number: number, total: number) {
+  const paths = slide.art.map((path) => resolve(dirname(manifest), path));
+  const [art, blurred] = await Promise.all([
+    Promise.all(paths.map((path) => image(path))),
+    sharp(paths[1] ?? paths[0]!).resize(1080, 1350, { fit: 'cover' })
+      .flatten({ background: '#7f261e' }).blur(24).jpeg().toBuffer(),
+  ]);
+  const background = `data:image/jpeg;base64,${blurred.toString('base64')}`;
+  const primary = art[0]!;
+  const frame = (uri: string, x: number, y: number, width: number, height: number, rotation: number) =>
+    `<g transform="rotate(${rotation} ${x + width / 2} ${y + height / 2})">
+      <rect x="${x + 11}" y="${y + 15}" width="${width}" height="${height}" rx="22" fill="#2c0700" opacity=".48"/>
+      <rect x="${x}" y="${y}" width="${width}" height="${height}" rx="22" fill="#fff0ca"/>
+      <clipPath id="frame-${x}"><rect x="${x + 10}" y="${y + 10}" width="${width - 20}" height="${height - 20}" rx="13"/></clipPath>
+      <image href="${uri}" x="${x + 10}" y="${y + 10}" width="${width - 20}" height="${height - 20}"
+        preserveAspectRatio="xMidYMid slice" clip-path="url(#frame-${x})"/>
+    </g>`;
+  const titleSize = slide.headline.length === 1 ? 103 : Math.floor(156 / slide.headline.length);
+  const title = slide.headline.map((line, index) => brandText(
+    line.toUpperCase(), 540, 246 + (index - (slide.headline.length - 1) / 2) * (titleSize + 3),
+    titleSize, 1000, 'text-anchor="middle" font-weight="900" letter-spacing="-1"',
+  )).join('');
+  const facts = (x: number, y: number, width: number, size: number, step: number) =>
+    slide.blocks.map(({ label, lines }, index) =>
+      brandText(label, x, y + index * step, 26, width, 'font-weight="800" letter-spacing="1"')
+      + lines.map((line, row) => brandText(line, x, y + index * step + 62 + row * 43, size, width, 'font-weight="900"')).join(''),
+    ).join('');
+  const hint = number === total ? 'SOURCE · BANDAI PRODUCT PAGE'
+    : slide.kind === 'cover' ? 'SWIPE FOR DETAILS  →' : 'SWIPE FOR MORE  →';
+  let body: string;
+  let footer = slide.line;
+  switch (slide.kind) {
+    case 'cover':
+      body = `<g clip-path="url(#hero)">
+        <image href="${primary}" x="365" y="248" width="805" height="1080" preserveAspectRatio="xMidYMid slice"/>
+        <rect y="330" width="1080" height="756" fill="url(#shade)"/>
+      </g>${frame(primary, 125, 409, 415, 586, -10)}`;
+      break;
+    case 'details':
+      body = frame(primary, 65, 389, 428, 620, -3)
+        + '<rect x="545" y="385" width="478" height="642" rx="16" fill="#ffedbc" stroke="#fff6da" stroke-width="5"/>'
+        + `<g fill="#421813">${facts(583, 461, 404, 59, 306)}</g>`;
+      break;
+    case 'showcase': {
+      const [product, left, right] = art;
+      body = left && right
+        ? frame(left, 124, 432, 337, 483, -11) + frame(right, 619, 430, 337, 483, 11)
+          + artwork(product!, 340, 385, 400, 561)
+        : frame(left ?? product!, 265, 382, 550, 590, -4);
+      footer = slide.blocks.map(({ lines }) => lines.join('  ·  ')).join('  ·  ') || footer;
+      break;
+    }
+  }
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350">
+  <defs>
+    <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#69351c"/><stop offset=".52" stop-color="#bd792f"/><stop offset="1" stop-color="#864719"/></linearGradient>
+    <linearGradient id="shade"><stop stop-color="#6c291d" stop-opacity=".68"/><stop offset="1" stop-color="#611809" stop-opacity=".06"/></linearGradient>
+    <radialGradient id="fire"><stop stop-color="#ffd498" stop-opacity=".27"/><stop offset="1" stop-color="#581a15" stop-opacity=".47"/></radialGradient>
+    <clipPath id="hero"><rect y="330" width="1080" height="756"/></clipPath>
+  </defs>
+  <image href="${background}" width="1080" height="1350"/>
+  <rect width="1080" height="1350" fill="url(#fire)"/>
+  <rect width="1080" height="330" fill="url(#gold)" opacity=".94"/>
+  <path d="M0 111H1080 M0 329H1080 M0 1086H1080" stroke="#ffe5a2" stroke-width="8" opacity=".83"/>
+  <g fill="#fff9ed" font-family="DejaVu Sans, Arial, sans-serif">
+    ${artwork(logo, 309, 15, 77, 77)}
+    ${brandText('OP TCG NEWS', 405, 68, 45, 490, 'font-weight="700" letter-spacing="2"')}
+    ${brandText(slide.label, 540, 150, 25, 940, 'text-anchor="middle" font-weight="800" letter-spacing="3"')}
+    ${title}
+    ${body}
+    <rect y="1090" width="1080" height="260" fill="url(#gold)" opacity=".96"/>
+    ${brandText(footer, 55, 1187, 40, 970, 'font-weight="800"')}
+    ${brandText(hint, 55, 1282, 29, 800, 'font-weight="800" letter-spacing="2"')}
+    ${brandText(`${String(number).padStart(2, '0')} / ${String(total).padStart(2, '0')}`, 1023, 1282, 25, 140, 'text-anchor="end" font-weight="800"')}
+  </g></svg>`;
+  return Buffer.from(svg);
+}
+
 const logo = await image(content.logo);
 await mkdir(directory, { recursive: true });
 for (const [index, slide] of content.slides.entries()) {
-  const [first, second] = await Promise.all(slide.art.map((path) => image(path, slide.layout === 'release')));
+  const filename = `${String(index + 1).padStart(2, '0')}.jpg`;
+  if (slide.layout === 'brand-news') {
+    const svg = await renderBrandNews(slide, logo, index + 1, content.slides.length);
+    await sharp(svg).jpeg({ quality: 92, mozjpeg: true }).toFile(join(directory, filename));
+    console.log(`Rendered ${filename}`);
+    continue;
+  }
+  const [first, second] = await Promise.all(slide.art.map((path) => image(slide.layout === 'news' ? resolve(dirname(manifest), path) : path, slide.layout === 'release')));
   const isCover = slide.layout === 'cover';
   const headlineSize = isCover ? 137 : Math.min(77, Math.floor(1520 / Math.max(...slide.headline.map((line) => line.length))));
+  const headlineStep = slide.layout === 'news' ? 58 : 133;
   const headlines = slide.headline.map((line, row) =>
-    text(line, 67, (isCover ? 306 : 274) + row * 133, headlineSize, cream, 900, isCover ? -5 : -2),
+    text(line, 67, (isCover ? 306 : 274) + row * headlineStep, headlineSize, cream, 900, isCover ? -5 : -2),
   ).join('');
   let body: string;
   switch (slide.layout) {
+    case 'news': {
+      const hasDetails = slide.blocks.length > 0;
+      body = artwork(first!, hasDetails ? 68 : 145, hasDetails ? 390 : 500,
+        hasDetails ? 433 : 790, hasDetails ? 535 : 525)
+        + slide.blocks.map((value, index) => copyBlock(value, 554, 448 + 265 * index, 26)).join('')
+        + text(slide.line, 67, 1164, 37);
+      break;
+    }
     case 'cover':
       body = card(first!, 145, 529, 350, 490, -12) +
         card(second!, 491, 473, 410, 574, 10) +
@@ -139,7 +249,6 @@ for (const [index, slide] of content.slides.entries()) {
     ${text(`${String(index + 1).padStart(2, '0')} / ${String(content.slides.length).padStart(2, '0')}`, 914, 1318, 20, muted, 700, 1)}
   </g>
   </svg>`;
-  const filename = `${String(index + 1).padStart(2, '0')}.jpg`;
   await sharp(Buffer.from(svg)).jpeg({ quality: 92, mozjpeg: true }).toFile(join(directory, filename));
   console.log(`Rendered ${filename}`);
 }

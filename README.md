@@ -1,6 +1,6 @@
 # OP TCG News Instagram Autopilot
 
-The goal is to turn confirmed ONE PIECE CARD GAME news into branded Instagram carousels, review them in GitHub, and publish approved posts on schedule. The existing repository has a queue, a carousel publisher, a dry run, and an hourly publishing workflow. News intake and automated carousel drafting are planned work. The local renderer can already export a carousel from a draft manifest.
+The goal is to turn confirmed ONE PIECE CARD GAME news into branded Instagram carousels, review them in GitHub, and publish approved posts on schedule. The existing repository has a queue, a carousel publisher, a dry run, and an hourly publishing workflow. The Bandai workflow generates and queues verified product news without manual approval. The local renderer can already export a carousel from a draft manifest.
 
 ## Brand references
 
@@ -12,22 +12,25 @@ The ST-38 draft is the first example. Its `carousel.json` records the layout, sl
 npm run render:carousel -- queue/2026-12-14-st38-baroque-works/carousel.json
 ```
 
-## Editorial workflow
+## Automatic Bandai news
 
-1. Check official Bandai news, product, event, and card-list pages for the regions we cover. Prefer official feeds or APIs where available and monitor selected pages for changes otherwise.
-2. Store the source URL, region, announcement date, release date, and confirmed card or set IDs. Deduplicate by story across runs and across sources. Treat corrections and regional release dates explicitly. Include source links in the review PR.
-3. Draft the hook, slide copy, caption, and hashtags from confirmed facts. Flag missing details for review. Render ordered JPEGs using the OP TCG News brand kit and approved assets. Use the existing five-slide ST-38 Baroque Works carousel as the first layout reference.
-4. Validate the caption, schedule, slide dimensions and order, and media paths. Open a draft PR with the rendered files and source links. New posts start with `approved: false`.
-5. Review the sources, card details, slide images, and caption. Set `approved: true` for finished posts and merge. The publisher sends due posts to Instagram and records the result in `published/`.
+GitHub Actions checks the official English Bandai Topics page every two days at
+09:43 UTC. It picks at most one recent product announcement and requires a
+matching official product page with at least two labeled facts. It skips
+products already present in the queue or publishing history. If no announcement
+qualifies, nothing is queued. This version covers product announcements with
+supported product-page details.
 
-## Scheduled jobs
+The workflow creates a short factual caption and renders two or three slides
+using the existing OP TCG News carousel branding and Bandai images. The
+existing scheduled publisher picks up the approved entry on its next hourly run
+and saves the resulting Instagram link under `published/`.
 
-| Job | Initial cadence | Result |
-| --- | --- | --- |
-| Collect news and generate drafts | Every three hours | Open or update a draft PR when a story qualifies. Exit quietly when nothing is new. |
-| Publish approved posts | Hourly at minute 17 | Publish due carousels and record their Instagram result. |
-
-Run both jobs in GitHub Actions so they can work with the production PC off. Put the templates and approved assets where the runner can access them. The publisher uses each post's timestamp with an explicit UTC offset. Choose posting windows for the account's audience. GitHub can delay scheduled runs.
+A manual run of **Queue verified Bandai news** previews the current source
+without writing to the live queue. For a local historical preview, use
+`python3 scripts/bandai-autopost.py --as-of YYYY-MM-DD --preview /tmp/bandai-preview`.
+The existing validation and publisher dry run can read the preview queue by
+passing its parent directory via `--root`.
 
 ## Queue format
 
@@ -66,4 +69,4 @@ Use the same ID in the folder name. Run `npm ci`, then `npm run validate` to che
 - Start with the existing ST-38 slides and caption. Use them to verify the queue, validation, slide order, and dry run before automating design.
 - Connect the account through Meta Unified Login with publishing permission. Configure the Instagram user ID and token as GitHub Actions secrets. Pass our own `MEDIA_BASE_URL` into the publish workflow and verify Meta can fetch each JPEG. Verify the account with `npm run ig:whoami` and preview the queue with `npm run publish`.
 - Run one controlled live test, confirm the post and recorded result, then enable scheduled publishing. Set up failure notifications. The legacy Instagram Login refresh workflow is opt-in and is separate from Unified Login token management.
-- Add one official news source and one branded layout. Verify that a new story produces one reviewable draft PR and that repeat runs skip duplicates. Expand sources and layouts after that pilot.
+- Confirm the first scheduled Bandai post appears in Instagram and in the publishing history.
