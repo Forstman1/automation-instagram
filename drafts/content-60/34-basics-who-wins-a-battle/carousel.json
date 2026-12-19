@@ -1,0 +1,85 @@
+{
+  "logo": "../../../Untitled design (3).png",
+  "series": "BEGINNER BASICS #12",
+  "accent": "#3DB9B0",
+  "handle": "@optcgdeckbuilder",
+  "sources": [
+    "https://en.onepiece-cardgame.com/play-guide/",
+    "https://en.onepiece-cardgame.com/pdf/rule_comprehensive.pdf"
+  ],
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "BEGINNER BASICS #12",
+      "headline": [
+        "WHO WINS",
+        "A BATTLE?"
+      ],
+      "art": [
+        "../../../assets/cards/OP17-001.webp"
+      ],
+      "line": "Learn it once, play it forever."
+    },
+    {
+      "kind": "facts",
+      "label": "WHO WINS A BATTLE?",
+      "headline": [
+        "THE RULE"
+      ],
+      "art": [
+        "../../../assets/cards/OP17-001.webp"
+      ],
+      "blocks": [
+        {
+          "label": "TIES GO TO ATTACKER",
+          "lines": [
+            "If attacker power is equal or higher, the attack wins."
+          ]
+        },
+        {
+          "label": "IF IT LOSES",
+          "lines": [
+            "Lower power: nothing happens."
+          ]
+        }
+      ],
+      "line": "Straight from the official rules."
+    },
+    {
+      "kind": "steps",
+      "label": "QUICK RECAP",
+      "headline": [
+        "CHEAT SHEET"
+      ],
+      "steps": [
+        {
+          "title": "Leader hit",
+          "detail": "Lose 1 Life"
+        },
+        {
+          "title": "Character hit",
+          "detail": "It is K.O.'d"
+        },
+        {
+          "title": "Lower power",
+          "detail": "Nothing happens"
+        }
+      ],
+      "line": "Screenshot this for your next game."
+    },
+    {
+      "kind": "cta",
+      "label": "NEXT TIME",
+      "headline": [
+        "YOUR QUESTION?"
+      ],
+      "body": [
+        "Did you know ties go to the attacker?",
+        "Comment and we'll explain it next."
+      ],
+      "button": "Save this for later",
+      "source": "Source: Comprehensive rules 7-1-4",
+      "line": "New rules explainer every week."
+    }
+  ]
+}

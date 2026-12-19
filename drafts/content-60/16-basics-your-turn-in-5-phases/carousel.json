@@ -1,0 +1,87 @@
+{
+  "logo": "../../../Untitled design (3).png",
+  "series": "BEGINNER BASICS #06",
+  "accent": "#3DB9B0",
+  "handle": "@optcgdeckbuilder",
+  "sources": [
+    "https://en.onepiece-cardgame.com/play-guide/",
+    "https://en.onepiece-cardgame.com/pdf/rule_comprehensive.pdf"
+  ],
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "BEGINNER BASICS #06",
+      "headline": [
+        "YOUR TURN IN",
+        "5 PHASES"
+      ],
+      "art": [
+        "../../../assets/cards/ST08-001.webp"
+      ],
+      "line": "Learn it once, play it forever."
+    },
+    {
+      "kind": "steps",
+      "label": "YOUR TURN IN 5 PHASES",
+      "headline": [
+        "STEP BY STEP"
+      ],
+      "steps": [
+        {
+          "title": "Refresh",
+          "detail": "Untap, DON!! returns"
+        },
+        {
+          "title": "Draw",
+          "detail": "Draw 1 card"
+        },
+        {
+          "title": "DON!!",
+          "detail": "Add 2 DON!!"
+        },
+        {
+          "title": "Main",
+          "detail": "Play and attack"
+        },
+        {
+          "title": "End",
+          "detail": "Pass the turn"
+        }
+      ],
+      "line": "Screenshot this for your next game."
+    },
+    {
+      "kind": "facts",
+      "label": "WHY IT MATTERS",
+      "headline": [
+        "REMEMBER"
+      ],
+      "art": [
+        "../../../assets/cards/ST08-001.webp"
+      ],
+      "blocks": [
+        {
+          "label": "SAME ORDER",
+          "lines": [
+            "These always happen in the same order."
+          ]
+        }
+      ],
+      "line": "Straight from the official rules."
+    },
+    {
+      "kind": "cta",
+      "label": "NEXT TIME",
+      "headline": [
+        "YOUR QUESTION?"
+      ],
+      "body": [
+        "Which phase confuses you most?",
+        "Comment and we'll explain it next."
+      ],
+      "button": "Save this for later",
+      "source": "Source: Play guide: turn flow",
+      "line": "New rules explainer every week."
+    }
+  ]
+}

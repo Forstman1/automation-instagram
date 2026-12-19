@@ -1,0 +1,87 @@
+{
+  "logo": "../../../Untitled design (3).png",
+  "series": "LEADER SPOTLIGHT #11",
+  "accent": "#F2B544",
+  "handle": "@optcgdeckbuilder",
+  "sources": [
+    "https://en.onepiece-cardgame.com/cardlist/ (card OP04-019)"
+  ],
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "LEADER SPOTLIGHT #11",
+      "headline": [
+        "DOFLAMINGO NEVER",
+        "RUNS DRY"
+      ],
+      "art": [
+        "../../../assets/cards/OP04-019.webp"
+      ],
+      "line": "Donquixote Doflamingo · OP04-019"
+    },
+    {
+      "kind": "facts",
+      "label": "THE LEADER / OP04-019",
+      "headline": [
+        "WHAT DOFLAMINGO",
+        "DOES"
+      ],
+      "art": [
+        "../../../assets/cards/OP04-019.webp"
+      ],
+      "tag": "GREEN/PURPLE · 4 LIFE · 5000",
+      "blocks": [
+        {
+          "label": "LEADER EFFECT",
+          "lines": [
+            "At the end of your turn, set up to 2 of your DON!! cards as active."
+          ]
+        },
+        {
+          "label": "THEN",
+          "lines": [
+            "That leaves DON!! ready during your opponent's turn."
+          ]
+        }
+      ],
+      "line": "Green/Purple · 4 Life"
+    },
+    {
+      "kind": "steps",
+      "label": "KEY TERMS",
+      "headline": [
+        "WORDS ON",
+        "THIS CARD"
+      ],
+      "steps": [
+        {
+          "title": "End of Your Turn",
+          "detail": "As your turn ends"
+        },
+        {
+          "title": "Active",
+          "detail": "Upright, ready to use"
+        }
+      ],
+      "line": "Save this so you can read any card."
+    },
+    {
+      "kind": "cta",
+      "label": "YOUR TURN",
+      "headline": [
+        "WHAT WOULD YOU DO",
+        "WITH 2 OPEN DON!!?"
+      ],
+      "body": [
+        "Tell us in the",
+        "comments below."
+      ],
+      "button": "Save this for later",
+      "art": [
+        "../../../assets/cards/OP04-019.webp"
+      ],
+      "source": "Source: official English card list (OP04-019)",
+      "line": "Tell us in the comments."
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "logo": "../../../Untitled design (3).png",
+  "series": "BEGINNER BASICS #04",
+  "accent": "#3DB9B0",
+  "handle": "@optcgdeckbuilder",
+  "sources": [
+    "https://en.onepiece-cardgame.com/play-guide/",
+    "https://en.onepiece-cardgame.com/pdf/rule_comprehensive.pdf"
+  ],
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "BEGINNER BASICS #04",
+      "headline": [
+        "HOW DON!!",
+        "GROWS"
+      ],
+      "art": [
+        "../../../assets/cards/OP01-031.webp"
+      ],
+      "line": "Learn it once, play it forever."
+    },
+    {
+      "kind": "facts",
+      "label": "HOW DON!! GROWS",
+      "headline": [
+        "THE RULE"
+      ],
+      "art": [
+        "../../../assets/cards/OP01-031.webp"
+      ],
+      "blocks": [
+        {
+          "label": "EVERY TURN",
+          "lines": [
+            "You get 2 DON!! each turn, up to 10 total."
+          ]
+        },
+        {
+          "label": "TURN 1",
+          "lines": [
+            "The player going first only gets 1 on their first turn."
+          ]
+        }
+      ],
+      "line": "Straight from the official rules."
+    },
+    {
+      "kind": "steps",
+      "label": "QUICK RECAP",
+      "headline": [
+        "CHEAT SHEET"
+      ],
+      "steps": [
+        {
+          "title": "Turn 1",
+          "detail": "1 DON!! (going first)"
+        },
+        {
+          "title": "Each turn",
+          "detail": "+2 DON!!"
+        },
+        {
+          "title": "Maximum",
+          "detail": "10 DON!!"
+        }
+      ],
+      "line": "Screenshot this for your next game."
+    },
+    {
+      "kind": "cta",
+      "label": "NEXT TIME",
+      "headline": [
+        "YOUR QUESTION?"
+      ],
+      "body": [
+        "Going first or second?",
+        "Comment and we'll explain it next."
+      ],
+      "button": "Save this for later",
+      "source": "Source: Play guide: DON!! cards",
+      "line": "New rules explainer every week."
+    }
+  ]
+}

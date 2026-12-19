@@ -1,0 +1,87 @@
+{
+  "logo": "../../../Untitled design (3).png",
+  "series": "THIS OR THAT #18",
+  "accent": "#9B87F5",
+  "handle": "@optcgdeckbuilder",
+  "sources": [
+    "https://en.onepiece-cardgame.com/cardlist/ (cards ST03-001, ST38-001)"
+  ],
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "THIS OR THAT #18",
+      "headline": [
+        "THIS",
+        "OR THAT?"
+      ],
+      "art": [
+        "../../../assets/cards/ST03-001.webp",
+        "../../../assets/cards/ST38-001.webp"
+      ],
+      "line": "Vote inside. Swipe."
+    },
+    {
+      "kind": "versus",
+      "label": "WHICH CROCODILE?",
+      "headline": [
+        "A OR B?"
+      ],
+      "art": [
+        "../../../assets/cards/ST03-001.webp",
+        "../../../assets/cards/ST38-001.webp"
+      ],
+      "names": [
+        "Crocodile ST03-001",
+        "Mr.0(Crocodile) ST38-001"
+      ],
+      "line": "Comment A or B."
+    },
+    {
+      "kind": "versus",
+      "label": "THE NUMBERS",
+      "headline": [
+        "SIDE BY",
+        "SIDE"
+      ],
+      "art": [
+        "../../../assets/cards/ST03-001.webp",
+        "../../../assets/cards/ST38-001.webp"
+      ],
+      "names": [
+        "Crocodile ST03-001",
+        "Mr.0(Crocodile) ST38-001"
+      ],
+      "blocks": [
+        {
+          "label": "A / CROCODILE ST03-001",
+          "lines": [
+            "Blue · 5 Life · 5000 power"
+          ]
+        },
+        {
+          "label": "B / MR.0(CROCODILE) ST38-001",
+          "lines": [
+            "Blue/Black · 4 Life · 5000 power"
+          ]
+        }
+      ],
+      "line": "Which one fits your style?"
+    },
+    {
+      "kind": "cta",
+      "label": "YOUR VOTE",
+      "headline": [
+        "VOTE IN THE",
+        "COMMENTS"
+      ],
+      "body": [
+        "Comment A or B and",
+        "tell us why. Best take",
+        "gets featured."
+      ],
+      "button": "Save + share this",
+      "source": "Source: official English card list (ST03-001, ST38-001)",
+      "line": "A or B? Tell us why."
+    }
+  ]
+}

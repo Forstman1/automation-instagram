@@ -1,0 +1,85 @@
+{
+  "logo": "../../../Untitled design (3).png",
+  "series": "BEGINNER BASICS #05",
+  "accent": "#3DB9B0",
+  "handle": "@optcgdeckbuilder",
+  "sources": [
+    "https://en.onepiece-cardgame.com/play-guide/",
+    "https://en.onepiece-cardgame.com/pdf/rule_comprehensive.pdf"
+  ],
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "BEGINNER BASICS #05",
+      "headline": [
+        "GIVING DON!!",
+        "FOR POWER"
+      ],
+      "art": [
+        "../../../assets/cards/ST01-001.webp"
+      ],
+      "line": "Learn it once, play it forever."
+    },
+    {
+      "kind": "facts",
+      "label": "GIVING DON!! FOR POWER",
+      "headline": [
+        "THE RULE"
+      ],
+      "art": [
+        "../../../assets/cards/ST01-001.webp"
+      ],
+      "blocks": [
+        {
+          "label": "GIVE IT",
+          "lines": [
+            "Put an active DON!! under your Leader or a Character."
+          ]
+        },
+        {
+          "label": "+1000 EACH",
+          "lines": [
+            "They gain 1000 power per DON!! during your turn."
+          ]
+        }
+      ],
+      "line": "Straight from the official rules."
+    },
+    {
+      "kind": "steps",
+      "label": "QUICK RECAP",
+      "headline": [
+        "CHEAT SHEET"
+      ],
+      "steps": [
+        {
+          "title": "Give",
+          "detail": "Place under a card"
+        },
+        {
+          "title": "Power",
+          "detail": "+1000 per DON!!"
+        },
+        {
+          "title": "Refresh",
+          "detail": "DON!! comes back"
+        }
+      ],
+      "line": "Screenshot this for your next game."
+    },
+    {
+      "kind": "cta",
+      "label": "NEXT TIME",
+      "headline": [
+        "YOUR QUESTION?"
+      ],
+      "body": [
+        "How many DON!! do you usually give?",
+        "Comment and we'll explain it next."
+      ],
+      "button": "Save this for later",
+      "source": "Source: Comprehensive rules 6-5-5",
+      "line": "New rules explainer every week."
+    }
+  ]
+}

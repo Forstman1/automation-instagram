@@ -1,0 +1,85 @@
+{
+  "logo": "../../../Untitled design (3).png",
+  "series": "BEGINNER BASICS #13",
+  "accent": "#3DB9B0",
+  "handle": "@optcgdeckbuilder",
+  "sources": [
+    "https://en.onepiece-cardgame.com/play-guide/",
+    "https://en.onepiece-cardgame.com/pdf/rule_comprehensive.pdf"
+  ],
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "BEGINNER BASICS #13",
+      "headline": [
+        "COUNTERS SAVE",
+        "YOUR LIFE"
+      ],
+      "art": [
+        "../../../assets/cards/OP04-019.webp"
+      ],
+      "line": "Learn it once, play it forever."
+    },
+    {
+      "kind": "facts",
+      "label": "COUNTERS SAVE YOUR LIFE",
+      "headline": [
+        "THE RULE"
+      ],
+      "art": [
+        "../../../assets/cards/OP04-019.webp"
+      ],
+      "blocks": [
+        {
+          "label": "FREE COUNTERS",
+          "lines": [
+            "Trash a Character with a Counter value from your hand to add that power."
+          ]
+        },
+        {
+          "label": "COUNTER EVENTS",
+          "lines": [
+            "Pay the DON!! cost to use an Event with [Counter]."
+          ]
+        }
+      ],
+      "line": "Straight from the official rules."
+    },
+    {
+      "kind": "steps",
+      "label": "QUICK RECAP",
+      "headline": [
+        "CHEAT SHEET"
+      ],
+      "steps": [
+        {
+          "title": "When",
+          "detail": "Counter Step only"
+        },
+        {
+          "title": "Free",
+          "detail": "Character counters"
+        },
+        {
+          "title": "Costs DON!!",
+          "detail": "Counter Events"
+        }
+      ],
+      "line": "Screenshot this for your next game."
+    },
+    {
+      "kind": "cta",
+      "label": "NEXT TIME",
+      "headline": [
+        "YOUR QUESTION?"
+      ],
+      "body": [
+        "Do you keep DON!! open for Counters?",
+        "Comment and we'll explain it next."
+      ],
+      "button": "Save this for later",
+      "source": "Source: Experienced players page + rules 7-1-3",
+      "line": "New rules explainer every week."
+    }
+  ]
+}

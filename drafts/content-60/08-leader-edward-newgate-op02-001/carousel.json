@@ -1,0 +1,81 @@
+{
+  "logo": "../../../Untitled design (3).png",
+  "series": "LEADER SPOTLIGHT #03",
+  "accent": "#F2B544",
+  "handle": "@optcgdeckbuilder",
+  "sources": [
+    "https://en.onepiece-cardgame.com/cardlist/ (card OP02-001)"
+  ],
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "LEADER SPOTLIGHT #03",
+      "headline": [
+        "WHITEBEARD STARTS WITH",
+        "6 LIFE"
+      ],
+      "art": [
+        "../../../assets/cards/OP02-001.webp"
+      ],
+      "line": "Edward.Newgate · OP02-001"
+    },
+    {
+      "kind": "facts",
+      "label": "THE LEADER / OP02-001",
+      "headline": [
+        "WHAT NEWGATE",
+        "DOES"
+      ],
+      "art": [
+        "../../../assets/cards/OP02-001.webp"
+      ],
+      "tag": "RED · 6 LIFE · 6000",
+      "blocks": [
+        {
+          "label": "LEADER EFFECT",
+          "lines": [
+            "At the end of your turn, add the top card of your Life cards to your hand."
+          ]
+        }
+      ],
+      "line": "He also has 6000 power, more than most Leaders."
+    },
+    {
+      "kind": "steps",
+      "label": "KEY TERMS",
+      "headline": [
+        "WORDS ON",
+        "THIS CARD"
+      ],
+      "steps": [
+        {
+          "title": "End of Your Turn",
+          "detail": "As your turn ends"
+        },
+        {
+          "title": "Life cards",
+          "detail": "Taken into hand on hit"
+        }
+      ],
+      "line": "Save this so you can read any card."
+    },
+    {
+      "kind": "cta",
+      "label": "YOUR TURN",
+      "headline": [
+        "WOULD YOU TRADE LIFE",
+        "FOR CARDS EVERY TURN?"
+      ],
+      "body": [
+        "Tell us in the",
+        "comments below."
+      ],
+      "button": "Save this for later",
+      "art": [
+        "../../../assets/cards/OP02-001.webp"
+      ],
+      "source": "Source: official English card list (OP02-001)",
+      "line": "Tell us in the comments."
+    }
+  ]
+}

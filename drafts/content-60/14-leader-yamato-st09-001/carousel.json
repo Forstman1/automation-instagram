@@ -1,0 +1,85 @@
+{
+  "logo": "../../../Untitled design (3).png",
+  "series": "LEADER SPOTLIGHT #05",
+  "accent": "#F2B544",
+  "handle": "@optcgdeckbuilder",
+  "sources": [
+    "https://en.onepiece-cardgame.com/cardlist/ (card ST09-001)"
+  ],
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "LEADER SPOTLIGHT #05",
+      "headline": [
+        "YAMATO GETS TOUGHER",
+        "WHEN LOW"
+      ],
+      "art": [
+        "../../../assets/cards/ST09-001.webp"
+      ],
+      "line": "Yamato · ST09-001"
+    },
+    {
+      "kind": "facts",
+      "label": "THE LEADER / ST09-001",
+      "headline": [
+        "WHAT YAMATO",
+        "DOES"
+      ],
+      "art": [
+        "../../../assets/cards/ST09-001.webp"
+      ],
+      "tag": "YELLOW · 5 LIFE · 5000",
+      "blocks": [
+        {
+          "label": "LEADER EFFECT",
+          "lines": [
+            "With 1 DON!! given, during your opponent's turn, if you have 2 or fewer Life cards, this Leader gets +1000 power."
+          ]
+        }
+      ],
+      "line": "Plain-English summary of the official card text."
+    },
+    {
+      "kind": "steps",
+      "label": "KEY TERMS",
+      "headline": [
+        "WORDS ON",
+        "THIS CARD"
+      ],
+      "steps": [
+        {
+          "title": "DON!! x1",
+          "detail": "Needs 1 DON!! given"
+        },
+        {
+          "title": "Opponent's Turn",
+          "detail": "Only on their turn"
+        },
+        {
+          "title": "Life cards",
+          "detail": "Taken into hand on hit"
+        }
+      ],
+      "line": "Save this so you can read any card."
+    },
+    {
+      "kind": "cta",
+      "label": "YOUR TURN",
+      "headline": [
+        "DO YOU LIKE",
+        "COMEBACK LEADERS?"
+      ],
+      "body": [
+        "Tell us in the",
+        "comments below."
+      ],
+      "button": "Save this for later",
+      "art": [
+        "../../../assets/cards/ST09-001.webp"
+      ],
+      "source": "Source: official English card list (ST09-001)",
+      "line": "Tell us in the comments."
+    }
+  ]
+}

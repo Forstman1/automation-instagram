@@ -1,0 +1,83 @@
+{
+  "logo": "../../../Untitled design (3).png",
+  "series": "BEGINNER BASICS #11",
+  "accent": "#3DB9B0",
+  "handle": "@optcgdeckbuilder",
+  "sources": [
+    "https://en.onepiece-cardgame.com/play-guide/",
+    "https://en.onepiece-cardgame.com/pdf/rule_comprehensive.pdf"
+  ],
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "BEGINNER BASICS #11",
+      "headline": [
+        "THE 4",
+        "BATTLE STEPS"
+      ],
+      "art": [
+        "../../../assets/cards/OP09-001.webp"
+      ],
+      "line": "Learn it once, play it forever."
+    },
+    {
+      "kind": "steps",
+      "label": "THE 4 BATTLE STEPS",
+      "headline": [
+        "STEP BY STEP"
+      ],
+      "steps": [
+        {
+          "title": "Attack",
+          "detail": "Declare a target"
+        },
+        {
+          "title": "Block",
+          "detail": "They may Blocker"
+        },
+        {
+          "title": "Counter",
+          "detail": "They may Counter"
+        },
+        {
+          "title": "Damage",
+          "detail": "Compare power"
+        }
+      ],
+      "line": "Screenshot this for your next game."
+    },
+    {
+      "kind": "facts",
+      "label": "WHY IT MATTERS",
+      "headline": [
+        "REMEMBER"
+      ],
+      "art": [
+        "../../../assets/cards/OP09-001.webp"
+      ],
+      "blocks": [
+        {
+          "label": "SAME ORDER",
+          "lines": [
+            "These always happen in the same order."
+          ]
+        }
+      ],
+      "line": "Straight from the official rules."
+    },
+    {
+      "kind": "cta",
+      "label": "NEXT TIME",
+      "headline": [
+        "YOUR QUESTION?"
+      ],
+      "body": [
+        "Which step do you forget most?",
+        "Comment and we'll explain it next."
+      ],
+      "button": "Save this for later",
+      "source": "Source: Comprehensive rules 7-1",
+      "line": "New rules explainer every week."
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "logo": "../../../Untitled design (3).png",
+  "series": "LEADER SPOTLIGHT #01",
+  "accent": "#F2B544",
+  "handle": "@optcgdeckbuilder",
+  "sources": [
+    "https://en.onepiece-cardgame.com/cardlist/ (card ST01-001)"
+  ],
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "LEADER SPOTLIGHT #01",
+      "headline": [
+        "THE FIRST",
+        "LUFFY LEADER"
+      ],
+      "art": [
+        "../../../assets/cards/ST01-001.webp"
+      ],
+      "line": "Monkey.D.Luffy · ST01-001"
+    },
+    {
+      "kind": "facts",
+      "label": "THE LEADER / ST01-001",
+      "headline": [
+        "WHAT LUFFY",
+        "DOES"
+      ],
+      "art": [
+        "../../../assets/cards/ST01-001.webp"
+      ],
+      "tag": "RED · 5 LIFE · 5000",
+      "blocks": [
+        {
+          "label": "LEADER EFFECT",
+          "lines": [
+            "Once per turn in your Main Phase, give 1 rested DON!! card to this Leader or 1 of your Characters."
+          ]
+        }
+      ],
+      "line": "Plain-English summary of the official card text."
+    },
+    {
+      "kind": "steps",
+      "label": "KEY TERMS",
+      "headline": [
+        "WORDS ON",
+        "THIS CARD"
+      ],
+      "steps": [
+        {
+          "title": "Activate: Main",
+          "detail": "In your Main Phase"
+        },
+        {
+          "title": "Once Per Turn",
+          "detail": "Only once each turn"
+        },
+        {
+          "title": "Rested",
+          "detail": "Turned sideways, used"
+        }
+      ],
+      "line": "Save this so you can read any card."
+    },
+    {
+      "kind": "cta",
+      "label": "YOUR TURN",
+      "headline": [
+        "WAS THIS YOUR",
+        "FIRST LEADER TOO?"
+      ],
+      "body": [
+        "Tell us in the",
+        "comments below."
+      ],
+      "button": "Save this for later",
+      "art": [
+        "../../../assets/cards/ST01-001.webp"
+      ],
+      "source": "Source: official English card list (ST01-001)",
+      "line": "Tell us in the comments."
+    }
+  ]
+}

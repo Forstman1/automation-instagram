@@ -1,0 +1,89 @@
+{
+  "logo": "../../../Untitled design (3).png",
+  "series": "BEGINNER BASICS #07",
+  "accent": "#3DB9B0",
+  "handle": "@optcgdeckbuilder",
+  "sources": [
+    "https://en.onepiece-cardgame.com/play-guide/",
+    "https://en.onepiece-cardgame.com/pdf/rule_comprehensive.pdf"
+  ],
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "BEGINNER BASICS #07",
+      "headline": [
+        "HOW A",
+        "GAME STARTS"
+      ],
+      "art": [
+        "../../../assets/cards/OP02-001.webp"
+      ],
+      "line": "Learn it once, play it forever."
+    },
+    {
+      "kind": "facts",
+      "label": "HOW A GAME STARTS",
+      "headline": [
+        "THE RULE"
+      ],
+      "art": [
+        "../../../assets/cards/OP02-001.webp"
+      ],
+      "blocks": [
+        {
+          "label": "SETUP",
+          "lines": [
+            "Shuffle, place your Leader face-up, decide who goes first."
+          ]
+        },
+        {
+          "label": "OPENING HAND",
+          "lines": [
+            "Draw 5. You may mulligan (redraw) once."
+          ]
+        }
+      ],
+      "line": "Straight from the official rules."
+    },
+    {
+      "kind": "steps",
+      "label": "QUICK RECAP",
+      "headline": [
+        "CHEAT SHEET"
+      ],
+      "steps": [
+        {
+          "title": "Shuffle",
+          "detail": "Leader face-up"
+        },
+        {
+          "title": "Decide",
+          "detail": "Who goes first"
+        },
+        {
+          "title": "Draw 5",
+          "detail": "Mulligan once"
+        },
+        {
+          "title": "Life",
+          "detail": "= Leader's Life value"
+        }
+      ],
+      "line": "Screenshot this for your next game."
+    },
+    {
+      "kind": "cta",
+      "label": "NEXT TIME",
+      "headline": [
+        "YOUR QUESTION?"
+      ],
+      "body": [
+        "Do you always mulligan a bad hand?",
+        "Comment and we'll explain it next."
+      ],
+      "button": "Save this for later",
+      "source": "Source: Play guide: how to start a game",
+      "line": "New rules explainer every week."
+    }
+  ]
+}

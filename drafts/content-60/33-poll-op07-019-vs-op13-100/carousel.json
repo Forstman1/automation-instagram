@@ -1,0 +1,87 @@
+{
+  "logo": "../../../Untitled design (3).png",
+  "series": "THIS OR THAT #11",
+  "accent": "#9B87F5",
+  "handle": "@optcgdeckbuilder",
+  "sources": [
+    "https://en.onepiece-cardgame.com/cardlist/ (cards OP07-019, OP13-100)"
+  ],
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "THIS OR THAT #11",
+      "headline": [
+        "THIS",
+        "OR THAT?"
+      ],
+      "art": [
+        "../../../assets/cards/OP07-019.webp",
+        "../../../assets/cards/OP13-100.webp"
+      ],
+      "line": "Vote inside. Swipe."
+    },
+    {
+      "kind": "versus",
+      "label": "WHICH BONNEY?",
+      "headline": [
+        "A OR B?"
+      ],
+      "art": [
+        "../../../assets/cards/OP07-019.webp",
+        "../../../assets/cards/OP13-100.webp"
+      ],
+      "names": [
+        "Bonney OP07-019",
+        "Bonney OP13-100"
+      ],
+      "line": "Comment A or B."
+    },
+    {
+      "kind": "versus",
+      "label": "THE NUMBERS",
+      "headline": [
+        "SIDE BY",
+        "SIDE"
+      ],
+      "art": [
+        "../../../assets/cards/OP07-019.webp",
+        "../../../assets/cards/OP13-100.webp"
+      ],
+      "names": [
+        "Bonney OP07-019",
+        "Bonney OP13-100"
+      ],
+      "blocks": [
+        {
+          "label": "A / JEWELRY BONNEY OP07-019",
+          "lines": [
+            "Green · 5 Life · 5000 power"
+          ]
+        },
+        {
+          "label": "B / JEWELRY BONNEY OP13-100",
+          "lines": [
+            "Yellow · 5 Life · 5000 power"
+          ]
+        }
+      ],
+      "line": "Which one fits your style?"
+    },
+    {
+      "kind": "cta",
+      "label": "YOUR VOTE",
+      "headline": [
+        "VOTE IN THE",
+        "COMMENTS"
+      ],
+      "body": [
+        "Comment A or B and",
+        "tell us why. Best take",
+        "gets featured."
+      ],
+      "button": "Save + share this",
+      "source": "Source: official English card list (OP07-019, OP13-100)",
+      "line": "A or B? Tell us why."
+    }
+  ]
+}

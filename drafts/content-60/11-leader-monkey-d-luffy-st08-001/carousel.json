@@ -1,0 +1,85 @@
+{
+  "logo": "../../../Untitled design (3).png",
+  "series": "LEADER SPOTLIGHT #04",
+  "accent": "#F2B544",
+  "handle": "@optcgdeckbuilder",
+  "sources": [
+    "https://en.onepiece-cardgame.com/cardlist/ (card ST08-001)"
+  ],
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "LEADER SPOTLIGHT #04",
+      "headline": [
+        "BLACK LUFFY LOVES",
+        "A K.O."
+      ],
+      "art": [
+        "../../../assets/cards/ST08-001.webp"
+      ],
+      "line": "Monkey.D.Luffy · ST08-001"
+    },
+    {
+      "kind": "facts",
+      "label": "THE LEADER / ST08-001",
+      "headline": [
+        "WHAT LUFFY",
+        "DOES"
+      ],
+      "art": [
+        "../../../assets/cards/ST08-001.webp"
+      ],
+      "tag": "BLACK · 5 LIFE · 5000",
+      "blocks": [
+        {
+          "label": "LEADER EFFECT",
+          "lines": [
+            "During your turn, whenever a Character is K.O.'d, give 1 rested DON!! card to this Leader."
+          ]
+        }
+      ],
+      "line": "Plain-English summary of the official card text."
+    },
+    {
+      "kind": "steps",
+      "label": "KEY TERMS",
+      "headline": [
+        "WORDS ON",
+        "THIS CARD"
+      ],
+      "steps": [
+        {
+          "title": "Your Turn",
+          "detail": "Only during your turn"
+        },
+        {
+          "title": "K.O.",
+          "detail": "Trashed by battle/effect"
+        },
+        {
+          "title": "Rested",
+          "detail": "Turned sideways, used"
+        }
+      ],
+      "line": "Save this so you can read any card."
+    },
+    {
+      "kind": "cta",
+      "label": "YOUR TURN",
+      "headline": [
+        "WHICH LUFFY LEADER",
+        "IS YOUR FAVORITE?"
+      ],
+      "body": [
+        "Tell us in the",
+        "comments below."
+      ],
+      "button": "Save this for later",
+      "art": [
+        "../../../assets/cards/ST08-001.webp"
+      ],
+      "source": "Source: official English card list (ST08-001)",
+      "line": "Tell us in the comments."
+    }
+  ]
+}

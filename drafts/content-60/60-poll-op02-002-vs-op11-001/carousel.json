@@ -1,0 +1,87 @@
+{
+  "logo": "../../../Untitled design (3).png",
+  "series": "THIS OR THAT #20",
+  "accent": "#9B87F5",
+  "handle": "@optcgdeckbuilder",
+  "sources": [
+    "https://en.onepiece-cardgame.com/cardlist/ (cards OP02-002, OP11-001)"
+  ],
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "THIS OR THAT #20",
+      "headline": [
+        "THIS",
+        "OR THAT?"
+      ],
+      "art": [
+        "../../../assets/cards/OP02-002.webp",
+        "../../../assets/cards/OP11-001.webp"
+      ],
+      "line": "Vote inside. Swipe."
+    },
+    {
+      "kind": "versus",
+      "label": "GARP OR KOBY?",
+      "headline": [
+        "A OR B?"
+      ],
+      "art": [
+        "../../../assets/cards/OP02-002.webp",
+        "../../../assets/cards/OP11-001.webp"
+      ],
+      "names": [
+        "Garp OP02-002",
+        "Koby OP11-001"
+      ],
+      "line": "Comment A or B."
+    },
+    {
+      "kind": "versus",
+      "label": "THE NUMBERS",
+      "headline": [
+        "SIDE BY",
+        "SIDE"
+      ],
+      "art": [
+        "../../../assets/cards/OP02-002.webp",
+        "../../../assets/cards/OP11-001.webp"
+      ],
+      "names": [
+        "Garp OP02-002",
+        "Koby OP11-001"
+      ],
+      "blocks": [
+        {
+          "label": "A / MONKEY.D.GARP OP02-002",
+          "lines": [
+            "Red/Black · 4 Life · 5000 power"
+          ]
+        },
+        {
+          "label": "B / KOBY OP11-001",
+          "lines": [
+            "Red/Black · 4 Life · 5000 power"
+          ]
+        }
+      ],
+      "line": "Which one fits your style?"
+    },
+    {
+      "kind": "cta",
+      "label": "YOUR VOTE",
+      "headline": [
+        "VOTE IN THE",
+        "COMMENTS"
+      ],
+      "body": [
+        "Comment A or B and",
+        "tell us why. Best take",
+        "gets featured."
+      ],
+      "button": "Save + share this",
+      "source": "Source: official English card list (OP02-002, OP11-001)",
+      "line": "A or B? Tell us why."
+    }
+  ]
+}

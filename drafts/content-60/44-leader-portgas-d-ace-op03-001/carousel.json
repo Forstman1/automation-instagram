@@ -1,0 +1,87 @@
+{
+  "logo": "../../../Untitled design (3).png",
+  "series": "LEADER SPOTLIGHT #15",
+  "accent": "#F2B544",
+  "handle": "@optcgdeckbuilder",
+  "sources": [
+    "https://en.onepiece-cardgame.com/cardlist/ (card OP03-001)"
+  ],
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "LEADER SPOTLIGHT #15",
+      "headline": [
+        "ACE BURNS EVENTS",
+        "FOR POWER"
+      ],
+      "art": [
+        "../../../assets/cards/OP03-001.webp"
+      ],
+      "line": "Portgas.D.Ace · OP03-001"
+    },
+    {
+      "kind": "facts",
+      "label": "THE LEADER / OP03-001",
+      "headline": [
+        "WHAT ACE",
+        "DOES"
+      ],
+      "art": [
+        "../../../assets/cards/OP03-001.webp"
+      ],
+      "tag": "RED · 5 LIFE · 5000",
+      "blocks": [
+        {
+          "label": "LEADER EFFECT",
+          "lines": [
+            "When he attacks or is attacked, trash any number of Event or Stage cards from your hand."
+          ]
+        },
+        {
+          "label": "THEN",
+          "lines": [
+            "He gets +1000 power for each card trashed, during that battle."
+          ]
+        }
+      ],
+      "line": "Plain-English summary of the official card text."
+    },
+    {
+      "kind": "steps",
+      "label": "KEY TERMS",
+      "headline": [
+        "WORDS ON",
+        "THIS CARD"
+      ],
+      "steps": [
+        {
+          "title": "Trash",
+          "detail": "Your discard pile"
+        },
+        {
+          "title": "This battle",
+          "detail": "Ends with the battle"
+        }
+      ],
+      "line": "Save this so you can read any card."
+    },
+    {
+      "kind": "cta",
+      "label": "YOUR TURN",
+      "headline": [
+        "HOW MANY CARDS",
+        "WOULD YOU BURN?"
+      ],
+      "body": [
+        "Tell us in the",
+        "comments below."
+      ],
+      "button": "Save this for later",
+      "art": [
+        "../../../assets/cards/OP03-001.webp"
+      ],
+      "source": "Source: official English card list (OP03-001)",
+      "line": "Tell us in the comments."
+    }
+  ]
+}

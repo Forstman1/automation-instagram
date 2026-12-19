@@ -1,0 +1,85 @@
+{
+  "logo": "../../../Untitled design (3).png",
+  "series": "BEGINNER BASICS #15",
+  "accent": "#3DB9B0",
+  "handle": "@optcgdeckbuilder",
+  "sources": [
+    "https://en.onepiece-cardgame.com/play-guide/",
+    "https://en.onepiece-cardgame.com/pdf/rule_comprehensive.pdf"
+  ],
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "BEGINNER BASICS #15",
+      "headline": [
+        "WHAT IS",
+        "TRIGGER?"
+      ],
+      "art": [
+        "../../../assets/cards/ST09-001.webp"
+      ],
+      "line": "Learn it once, play it forever."
+    },
+    {
+      "kind": "facts",
+      "label": "WHAT IS TRIGGER?",
+      "headline": [
+        "THE RULE"
+      ],
+      "art": [
+        "../../../assets/cards/ST09-001.webp"
+      ],
+      "blocks": [
+        {
+          "label": "SURPRISE",
+          "lines": [
+            "When a Life card with [Trigger] is hit, you may reveal it and use its effect."
+          ]
+        },
+        {
+          "label": "YOUR CHOICE",
+          "lines": [
+            "Or skip it and add the card to your hand."
+          ]
+        }
+      ],
+      "line": "Straight from the official rules."
+    },
+    {
+      "kind": "steps",
+      "label": "QUICK RECAP",
+      "headline": [
+        "CHEAT SHEET"
+      ],
+      "steps": [
+        {
+          "title": "When",
+          "detail": "On taking damage"
+        },
+        {
+          "title": "Choice",
+          "detail": "Use or add to hand"
+        },
+        {
+          "title": "After",
+          "detail": "Used card is trashed"
+        }
+      ],
+      "line": "Screenshot this for your next game."
+    },
+    {
+      "kind": "cta",
+      "label": "NEXT TIME",
+      "headline": [
+        "YOUR QUESTION?"
+      ],
+      "body": [
+        "Best Trigger you've ever flipped?",
+        "Comment and we'll explain it next."
+      ],
+      "button": "Save this for later",
+      "source": "Source: Comprehensive rules 10-1-5",
+      "line": "New rules explainer every week."
+    }
+  ]
+}

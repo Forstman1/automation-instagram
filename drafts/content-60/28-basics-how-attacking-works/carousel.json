@@ -1,0 +1,86 @@
+{
+  "logo": "../../../Untitled design (3).png",
+  "series": "BEGINNER BASICS #10",
+  "accent": "#3DB9B0",
+  "handle": "@optcgdeckbuilder",
+  "sources": [
+    "https://en.onepiece-cardgame.com/play-guide/",
+    "https://en.onepiece-cardgame.com/pdf/rule_comprehensive.pdf"
+  ],
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "BEGINNER BASICS #10",
+      "headline": [
+        "HOW ATTACKING",
+        "WORKS"
+      ],
+      "art": [
+        "../../../assets/cards/OP01-001.webp"
+      ],
+      "line": "Learn it once, play it forever."
+    },
+    {
+      "kind": "facts",
+      "label": "HOW ATTACKING WORKS",
+      "headline": [
+        "THE RULE"
+      ],
+      "art": [
+        "../../../assets/cards/OP01-001.webp"
+      ],
+      "blocks": [
+        {
+          "label": "TO ATTACK",
+          "lines": [
+            "Rest your active Leader or Character."
+          ]
+        },
+        {
+          "label": "TARGETS",
+          "lines": [
+            "Their Leader, or one of their rested Characters."
+          ]
+        }
+      ],
+      "line": "Straight from the official rules."
+    },
+    {
+      "kind": "steps",
+      "label": "QUICK RECAP",
+      "headline": [
+        "CHEAT SHEET"
+      ],
+      "steps": [
+        {
+          "title": "Rest",
+          "detail": "Turn it sideways"
+        },
+        {
+          "title": "Target",
+          "detail": "Leader or rested"
+        },
+        {
+          "title": "Turn 1",
+          "detail": "No battles at all"
+        }
+      ],
+      "line": "Screenshot this for your next game."
+    },
+    {
+      "kind": "cta",
+      "label": "NEXT TIME",
+      "headline": [
+        "YOUR QUESTION?"
+      ],
+      "body": [
+        "Do you attack Leaders or Characters",
+        "first?",
+        "Comment and we'll explain it next."
+      ],
+      "button": "Save this for later",
+      "source": "Source: Comprehensive rules 7-1, 6-5-6-1",
+      "line": "New rules explainer every week."
+    }
+  ]
+}

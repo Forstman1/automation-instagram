@@ -1,0 +1,87 @@
+{
+  "logo": "../../../Untitled design (3).png",
+  "series": "THIS OR THAT #12",
+  "accent": "#9B87F5",
+  "handle": "@optcgdeckbuilder",
+  "sources": [
+    "https://en.onepiece-cardgame.com/cardlist/ (cards OP01-091, OP08-057)"
+  ],
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "THIS OR THAT #12",
+      "headline": [
+        "THIS",
+        "OR THAT?"
+      ],
+      "art": [
+        "../../../assets/cards/OP01-091.webp",
+        "../../../assets/cards/OP08-057.webp"
+      ],
+      "line": "Vote inside. Swipe."
+    },
+    {
+      "kind": "versus",
+      "label": "WHICH KING?",
+      "headline": [
+        "A OR B?"
+      ],
+      "art": [
+        "../../../assets/cards/OP01-091.webp",
+        "../../../assets/cards/OP08-057.webp"
+      ],
+      "names": [
+        "King OP01-091",
+        "King OP08-057"
+      ],
+      "line": "Comment A or B."
+    },
+    {
+      "kind": "versus",
+      "label": "THE NUMBERS",
+      "headline": [
+        "SIDE BY",
+        "SIDE"
+      ],
+      "art": [
+        "../../../assets/cards/OP01-091.webp",
+        "../../../assets/cards/OP08-057.webp"
+      ],
+      "names": [
+        "King OP01-091",
+        "King OP08-057"
+      ],
+      "blocks": [
+        {
+          "label": "A / KING OP01-091",
+          "lines": [
+            "Purple · 5 Life · 5000 power"
+          ]
+        },
+        {
+          "label": "B / KING OP08-057",
+          "lines": [
+            "Purple/Black · 4 Life · 5000 power"
+          ]
+        }
+      ],
+      "line": "Which one fits your style?"
+    },
+    {
+      "kind": "cta",
+      "label": "YOUR VOTE",
+      "headline": [
+        "VOTE IN THE",
+        "COMMENTS"
+      ],
+      "body": [
+        "Comment A or B and",
+        "tell us why. Best take",
+        "gets featured."
+      ],
+      "button": "Save + share this",
+      "source": "Source: official English card list (OP01-091, OP08-057)",
+      "line": "A or B? Tell us why."
+    }
+  ]
+}

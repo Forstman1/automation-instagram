@@ -1,0 +1,81 @@
+{
+  "logo": "../../../Untitled design (3).png",
+  "series": "LEADER SPOTLIGHT #10",
+  "accent": "#F2B544",
+  "handle": "@optcgdeckbuilder",
+  "sources": [
+    "https://en.onepiece-cardgame.com/cardlist/ (card OP01-091)"
+  ],
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "LEADER SPOTLIGHT #10",
+      "headline": [
+        "KING SHRINKS",
+        "THE BOARD"
+      ],
+      "art": [
+        "../../../assets/cards/OP01-091.webp"
+      ],
+      "line": "King · OP01-091"
+    },
+    {
+      "kind": "facts",
+      "label": "THE LEADER / OP01-091",
+      "headline": [
+        "WHAT KING",
+        "DOES"
+      ],
+      "art": [
+        "../../../assets/cards/OP01-091.webp"
+      ],
+      "tag": "PURPLE · 5 LIFE · 5000",
+      "blocks": [
+        {
+          "label": "LEADER EFFECT",
+          "lines": [
+            "During your turn, if you have 10 DON!! cards on your field, all of your opponent's Characters get -1000 power."
+          ]
+        }
+      ],
+      "line": "10 DON!! is the maximum, so this kicks in late game."
+    },
+    {
+      "kind": "steps",
+      "label": "KEY TERMS",
+      "headline": [
+        "WORDS ON",
+        "THIS CARD"
+      ],
+      "steps": [
+        {
+          "title": "Your Turn",
+          "detail": "Only during your turn"
+        },
+        {
+          "title": "Field",
+          "detail": "Your cards in play"
+        }
+      ],
+      "line": "Save this so you can read any card."
+    },
+    {
+      "kind": "cta",
+      "label": "YOUR TURN",
+      "headline": [
+        "IS A LATE-GAME PAYOFF",
+        "WORTH THE WAIT?"
+      ],
+      "body": [
+        "Tell us in the",
+        "comments below."
+      ],
+      "button": "Save this for later",
+      "art": [
+        "../../../assets/cards/OP01-091.webp"
+      ],
+      "source": "Source: official English card list (OP01-091)",
+      "line": "Tell us in the comments."
+    }
+  ]
+}

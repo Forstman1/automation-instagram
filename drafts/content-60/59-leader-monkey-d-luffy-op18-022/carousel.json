@@ -1,0 +1,91 @@
+{
+  "logo": "../../../Untitled design (3).png",
+  "series": "LEADER SPOTLIGHT #20",
+  "accent": "#F2B544",
+  "handle": "@optcgdeckbuilder",
+  "sources": [
+    "https://en.onepiece-cardgame.com/cardlist/ (card OP18-022)"
+  ],
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "LEADER SPOTLIGHT #20",
+      "headline": [
+        "GREEN LUFFY",
+        "ATTACKS TWICE"
+      ],
+      "art": [
+        "../../../assets/cards/OP18-022.webp"
+      ],
+      "line": "Monkey.D.Luffy · OP18-022"
+    },
+    {
+      "kind": "facts",
+      "label": "THE LEADER / OP18-022",
+      "headline": [
+        "WHAT LUFFY",
+        "DOES"
+      ],
+      "art": [
+        "../../../assets/cards/OP18-022.webp"
+      ],
+      "tag": "GREEN · 5 LIFE · 5000",
+      "blocks": [
+        {
+          "label": "LEADER EFFECT",
+          "lines": [
+            "With 3 DON!! given, once per turn when attacking, you may set this Leader as active again."
+          ]
+        },
+        {
+          "label": "THEN",
+          "lines": [
+            "If you do, it won't become active in your next Refresh Phase."
+          ]
+        }
+      ],
+      "line": "Plain-English summary of the official card text."
+    },
+    {
+      "kind": "steps",
+      "label": "KEY TERMS",
+      "headline": [
+        "WORDS ON",
+        "THIS CARD"
+      ],
+      "steps": [
+        {
+          "title": "DON!! x3",
+          "detail": "Needs 3 DON!! given"
+        },
+        {
+          "title": "When Attacking",
+          "detail": "Fires when you attack"
+        },
+        {
+          "title": "Active",
+          "detail": "Upright, ready to use"
+        }
+      ],
+      "line": "Save this so you can read any card."
+    },
+    {
+      "kind": "cta",
+      "label": "YOUR TURN",
+      "headline": [
+        "TWO ATTACKS NOW, OR",
+        "ONE EVERY TURN?"
+      ],
+      "body": [
+        "Tell us in the",
+        "comments below."
+      ],
+      "button": "Save this for later",
+      "art": [
+        "../../../assets/cards/OP18-022.webp"
+      ],
+      "source": "Source: official English card list (OP18-022)",
+      "line": "Tell us in the comments."
+    }
+  ]
+}

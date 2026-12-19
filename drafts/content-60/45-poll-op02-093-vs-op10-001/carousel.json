@@ -1,0 +1,87 @@
+{
+  "logo": "../../../Untitled design (3).png",
+  "series": "THIS OR THAT #15",
+  "accent": "#9B87F5",
+  "handle": "@optcgdeckbuilder",
+  "sources": [
+    "https://en.onepiece-cardgame.com/cardlist/ (cards OP02-093, OP10-001)"
+  ],
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "THIS OR THAT #15",
+      "headline": [
+        "THIS",
+        "OR THAT?"
+      ],
+      "art": [
+        "../../../assets/cards/OP02-093.webp",
+        "../../../assets/cards/OP10-001.webp"
+      ],
+      "line": "Vote inside. Swipe."
+    },
+    {
+      "kind": "versus",
+      "label": "WHICH SMOKER?",
+      "headline": [
+        "A OR B?"
+      ],
+      "art": [
+        "../../../assets/cards/OP02-093.webp",
+        "../../../assets/cards/OP10-001.webp"
+      ],
+      "names": [
+        "Smoker OP02-093",
+        "Smoker OP10-001"
+      ],
+      "line": "Comment A or B."
+    },
+    {
+      "kind": "versus",
+      "label": "THE NUMBERS",
+      "headline": [
+        "SIDE BY",
+        "SIDE"
+      ],
+      "art": [
+        "../../../assets/cards/OP02-093.webp",
+        "../../../assets/cards/OP10-001.webp"
+      ],
+      "names": [
+        "Smoker OP02-093",
+        "Smoker OP10-001"
+      ],
+      "blocks": [
+        {
+          "label": "A / SMOKER OP02-093",
+          "lines": [
+            "Black · 5 Life · 5000 power"
+          ]
+        },
+        {
+          "label": "B / SMOKER OP10-001",
+          "lines": [
+            "Red/Green · 4 Life · 5000 power"
+          ]
+        }
+      ],
+      "line": "Which one fits your style?"
+    },
+    {
+      "kind": "cta",
+      "label": "YOUR VOTE",
+      "headline": [
+        "VOTE IN THE",
+        "COMMENTS"
+      ],
+      "body": [
+        "Comment A or B and",
+        "tell us why. Best take",
+        "gets featured."
+      ],
+      "button": "Save + share this",
+      "source": "Source: official English card list (OP02-093, OP10-001)",
+      "line": "A or B? Tell us why."
+    }
+  ]
+}

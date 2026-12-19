@@ -1,0 +1,87 @@
+{
+  "logo": "../../../Untitled design (3).png",
+  "series": "THIS OR THAT #16",
+  "accent": "#9B87F5",
+  "handle": "@optcgdeckbuilder",
+  "sources": [
+    "https://en.onepiece-cardgame.com/cardlist/ (cards OP05-098, OP15-058)"
+  ],
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "THIS OR THAT #16",
+      "headline": [
+        "THIS",
+        "OR THAT?"
+      ],
+      "art": [
+        "../../../assets/cards/OP05-098.webp",
+        "../../../assets/cards/OP15-058.webp"
+      ],
+      "line": "Vote inside. Swipe."
+    },
+    {
+      "kind": "versus",
+      "label": "WHICH ENEL?",
+      "headline": [
+        "A OR B?"
+      ],
+      "art": [
+        "../../../assets/cards/OP05-098.webp",
+        "../../../assets/cards/OP15-058.webp"
+      ],
+      "names": [
+        "Enel OP05-098",
+        "Enel OP15-058"
+      ],
+      "line": "Comment A or B."
+    },
+    {
+      "kind": "versus",
+      "label": "THE NUMBERS",
+      "headline": [
+        "SIDE BY",
+        "SIDE"
+      ],
+      "art": [
+        "../../../assets/cards/OP05-098.webp",
+        "../../../assets/cards/OP15-058.webp"
+      ],
+      "names": [
+        "Enel OP05-098",
+        "Enel OP15-058"
+      ],
+      "blocks": [
+        {
+          "label": "A / ENEL OP05-098",
+          "lines": [
+            "Yellow · 4 Life · 5000 power"
+          ]
+        },
+        {
+          "label": "B / ENEL OP15-058",
+          "lines": [
+            "Purple · 5 Life · 5000 power"
+          ]
+        }
+      ],
+      "line": "Which one fits your style?"
+    },
+    {
+      "kind": "cta",
+      "label": "YOUR VOTE",
+      "headline": [
+        "VOTE IN THE",
+        "COMMENTS"
+      ],
+      "body": [
+        "Comment A or B and",
+        "tell us why. Best take",
+        "gets featured."
+      ],
+      "button": "Save + share this",
+      "source": "Source: official English card list (OP05-098, OP15-058)",
+      "line": "A or B? Tell us why."
+    }
+  ]
+}

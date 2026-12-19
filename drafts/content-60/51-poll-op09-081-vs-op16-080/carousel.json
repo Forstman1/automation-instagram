@@ -1,0 +1,87 @@
+{
+  "logo": "../../../Untitled design (3).png",
+  "series": "THIS OR THAT #17",
+  "accent": "#9B87F5",
+  "handle": "@optcgdeckbuilder",
+  "sources": [
+    "https://en.onepiece-cardgame.com/cardlist/ (cards OP09-081, OP16-080)"
+  ],
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "THIS OR THAT #17",
+      "headline": [
+        "THIS",
+        "OR THAT?"
+      ],
+      "art": [
+        "../../../assets/cards/OP09-081.webp",
+        "../../../assets/cards/OP16-080.webp"
+      ],
+      "line": "Vote inside. Swipe."
+    },
+    {
+      "kind": "versus",
+      "label": "WHICH BLACKBEARD?",
+      "headline": [
+        "A OR B?"
+      ],
+      "art": [
+        "../../../assets/cards/OP09-081.webp",
+        "../../../assets/cards/OP16-080.webp"
+      ],
+      "names": [
+        "Teach OP09-081",
+        "Teach OP16-080"
+      ],
+      "line": "Comment A or B."
+    },
+    {
+      "kind": "versus",
+      "label": "THE NUMBERS",
+      "headline": [
+        "SIDE BY",
+        "SIDE"
+      ],
+      "art": [
+        "../../../assets/cards/OP09-081.webp",
+        "../../../assets/cards/OP16-080.webp"
+      ],
+      "names": [
+        "Teach OP09-081",
+        "Teach OP16-080"
+      ],
+      "blocks": [
+        {
+          "label": "A / MARSHALL.D.TEACH OP09-081",
+          "lines": [
+            "Black · 5 Life · 5000 power"
+          ]
+        },
+        {
+          "label": "B / MARSHALL.D.TEACH OP16-080",
+          "lines": [
+            "Black/Yellow · 4 Life · 5000 power"
+          ]
+        }
+      ],
+      "line": "Which one fits your style?"
+    },
+    {
+      "kind": "cta",
+      "label": "YOUR VOTE",
+      "headline": [
+        "VOTE IN THE",
+        "COMMENTS"
+      ],
+      "body": [
+        "Comment A or B and",
+        "tell us why. Best take",
+        "gets featured."
+      ],
+      "button": "Save + share this",
+      "source": "Source: official English card list (OP09-081, OP16-080)",
+      "line": "A or B? Tell us why."
+    }
+  ]
+}

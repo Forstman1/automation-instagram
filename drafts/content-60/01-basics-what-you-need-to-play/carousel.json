@@ -1,0 +1,85 @@
+{
+  "logo": "../../../Untitled design (3).png",
+  "series": "BEGINNER BASICS #01",
+  "accent": "#3DB9B0",
+  "handle": "@optcgdeckbuilder",
+  "sources": [
+    "https://en.onepiece-cardgame.com/play-guide/",
+    "https://en.onepiece-cardgame.com/pdf/rule_comprehensive.pdf"
+  ],
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "BEGINNER BASICS #01",
+      "headline": [
+        "WHAT YOU NEED",
+        "TO PLAY"
+      ],
+      "art": [
+        "../../../assets/cards/ST01-001.webp"
+      ],
+      "line": "Learn it once, play it forever."
+    },
+    {
+      "kind": "facts",
+      "label": "WHAT YOU NEED TO PLAY",
+      "headline": [
+        "THE RULE"
+      ],
+      "art": [
+        "../../../assets/cards/ST01-001.webp"
+      ],
+      "blocks": [
+        {
+          "label": "THE KIT",
+          "lines": [
+            "1 Leader card, a 50-card deck and 10 DON!! cards."
+          ]
+        },
+        {
+          "label": "THAT'S IT",
+          "lines": [
+            "Every Starter Deck includes all of this, ready to play."
+          ]
+        }
+      ],
+      "line": "Straight from the official rules."
+    },
+    {
+      "kind": "steps",
+      "label": "QUICK RECAP",
+      "headline": [
+        "CHEAT SHEET"
+      ],
+      "steps": [
+        {
+          "title": "Leader",
+          "detail": "Sets your colors"
+        },
+        {
+          "title": "Deck",
+          "detail": "Exactly 50 cards"
+        },
+        {
+          "title": "DON!! deck",
+          "detail": "Exactly 10 cards"
+        }
+      ],
+      "line": "Screenshot this for your next game."
+    },
+    {
+      "kind": "cta",
+      "label": "NEXT TIME",
+      "headline": [
+        "YOUR QUESTION?"
+      ],
+      "body": [
+        "What was your first deck?",
+        "Comment and we'll explain it next."
+      ],
+      "button": "Save this for later",
+      "source": "Source: Play guide: what you need to play",
+      "line": "New rules explainer every week."
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "logo": "../../../Untitled design (3).png",
+  "series": "LEADER SPOTLIGHT #06",
+  "accent": "#F2B544",
+  "handle": "@optcgdeckbuilder",
+  "sources": [
+    "https://en.onepiece-cardgame.com/cardlist/ (card OP01-031)"
+  ],
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "LEADER SPOTLIGHT #06",
+      "headline": [
+        "ODEN REFRESHES",
+        "YOUR DON!!"
+      ],
+      "art": [
+        "../../../assets/cards/OP01-031.webp"
+      ],
+      "line": "Kouzuki Oden · OP01-031"
+    },
+    {
+      "kind": "facts",
+      "label": "THE LEADER / OP01-031",
+      "headline": [
+        "WHAT ODEN",
+        "DOES"
+      ],
+      "art": [
+        "../../../assets/cards/OP01-031.webp"
+      ],
+      "tag": "GREEN · 5 LIFE · 5000",
+      "blocks": [
+        {
+          "label": "LEADER EFFECT",
+          "lines": [
+            "Once per turn in your Main Phase, you can trash 1 Land of Wano card from your hand."
+          ]
+        },
+        {
+          "label": "THEN",
+          "lines": [
+            "If you do, set up to 2 of your DON!! cards as active again."
+          ]
+        }
+      ],
+      "line": "Plain-English summary of the official card text."
+    },
+    {
+      "kind": "steps",
+      "label": "KEY TERMS",
+      "headline": [
+        "WORDS ON",
+        "THIS CARD"
+      ],
+      "steps": [
+        {
+          "title": "Activate: Main",
+          "detail": "In your Main Phase"
+        },
+        {
+          "title": "Active",
+          "detail": "Upright, ready to use"
+        },
+        {
+          "title": "Trash",
+          "detail": "Your discard pile"
+        }
+      ],
+      "line": "Save this so you can read any card."
+    },
+    {
+      "kind": "cta",
+      "label": "YOUR TURN",
+      "headline": [
+        "WHAT WOULD YOU SPEND",
+        "THE EXTRA DON!! ON?"
+      ],
+      "body": [
+        "Tell us in the",
+        "comments below."
+      ],
+      "button": "Save this for later",
+      "art": [
+        "../../../assets/cards/OP01-031.webp"
+      ],
+      "source": "Source: official English card list (OP01-031)",
+      "line": "Tell us in the comments."
+    }
+  ]
+}

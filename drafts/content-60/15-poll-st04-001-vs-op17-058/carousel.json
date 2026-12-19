@@ -1,0 +1,87 @@
+{
+  "logo": "../../../Untitled design (3).png",
+  "series": "THIS OR THAT #05",
+  "accent": "#9B87F5",
+  "handle": "@optcgdeckbuilder",
+  "sources": [
+    "https://en.onepiece-cardgame.com/cardlist/ (cards ST04-001, OP17-058)"
+  ],
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "THIS OR THAT #05",
+      "headline": [
+        "THIS",
+        "OR THAT?"
+      ],
+      "art": [
+        "../../../assets/cards/ST04-001.webp",
+        "../../../assets/cards/OP17-058.webp"
+      ],
+      "line": "Vote inside. Swipe."
+    },
+    {
+      "kind": "versus",
+      "label": "WHICH KAIDO?",
+      "headline": [
+        "A OR B?"
+      ],
+      "art": [
+        "../../../assets/cards/ST04-001.webp",
+        "../../../assets/cards/OP17-058.webp"
+      ],
+      "names": [
+        "Kaido ST04-001",
+        "Kaido OP17-058"
+      ],
+      "line": "Comment A or B."
+    },
+    {
+      "kind": "versus",
+      "label": "THE NUMBERS",
+      "headline": [
+        "SIDE BY",
+        "SIDE"
+      ],
+      "art": [
+        "../../../assets/cards/ST04-001.webp",
+        "../../../assets/cards/OP17-058.webp"
+      ],
+      "names": [
+        "Kaido ST04-001",
+        "Kaido OP17-058"
+      ],
+      "blocks": [
+        {
+          "label": "A / KAIDO ST04-001",
+          "lines": [
+            "Purple · 5 Life · 5000 power"
+          ]
+        },
+        {
+          "label": "B / KAIDO OP17-058",
+          "lines": [
+            "Purple · 5 Life · 5000 power"
+          ]
+        }
+      ],
+      "line": "Which one fits your style?"
+    },
+    {
+      "kind": "cta",
+      "label": "YOUR VOTE",
+      "headline": [
+        "VOTE IN THE",
+        "COMMENTS"
+      ],
+      "body": [
+        "Comment A or B and",
+        "tell us why. Best take",
+        "gets featured."
+      ],
+      "button": "Save + share this",
+      "source": "Source: official English card list (ST04-001, OP17-058)",
+      "line": "A or B? Tell us why."
+    }
+  ]
+}

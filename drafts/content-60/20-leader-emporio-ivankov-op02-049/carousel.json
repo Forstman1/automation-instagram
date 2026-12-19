@@ -1,0 +1,81 @@
+{
+  "logo": "../../../Untitled design (3).png",
+  "series": "LEADER SPOTLIGHT #07",
+  "accent": "#F2B544",
+  "handle": "@optcgdeckbuilder",
+  "sources": [
+    "https://en.onepiece-cardgame.com/cardlist/ (card OP02-049)"
+  ],
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "LEADER SPOTLIGHT #07",
+      "headline": [
+        "IVANKOV REWARDS AN",
+        "EMPTY HAND"
+      ],
+      "art": [
+        "../../../assets/cards/OP02-049.webp"
+      ],
+      "line": "Emporio.Ivankov · OP02-049"
+    },
+    {
+      "kind": "facts",
+      "label": "THE LEADER / OP02-049",
+      "headline": [
+        "WHAT IVANKOV",
+        "DOES"
+      ],
+      "art": [
+        "../../../assets/cards/OP02-049.webp"
+      ],
+      "tag": "BLUE · 5 LIFE · 5000",
+      "blocks": [
+        {
+          "label": "LEADER EFFECT",
+          "lines": [
+            "At the end of your turn, if you have 0 cards in your hand, draw 2 cards."
+          ]
+        }
+      ],
+      "line": "Plain-English summary of the official card text."
+    },
+    {
+      "kind": "steps",
+      "label": "KEY TERMS",
+      "headline": [
+        "WORDS ON",
+        "THIS CARD"
+      ],
+      "steps": [
+        {
+          "title": "End of Your Turn",
+          "detail": "As your turn ends"
+        },
+        {
+          "title": "Draw",
+          "detail": "Top card to your hand"
+        }
+      ],
+      "line": "Save this so you can read any card."
+    },
+    {
+      "kind": "cta",
+      "label": "YOUR TURN",
+      "headline": [
+        "COULD YOU EMPTY YOUR",
+        "HAND EVERY TURN?"
+      ],
+      "body": [
+        "Tell us in the",
+        "comments below."
+      ],
+      "button": "Save this for later",
+      "art": [
+        "../../../assets/cards/OP02-049.webp"
+      ],
+      "source": "Source: official English card list (OP02-049)",
+      "line": "Tell us in the comments."
+    }
+  ]
+}

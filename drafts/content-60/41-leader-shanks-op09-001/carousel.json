@@ -1,0 +1,81 @@
+{
+  "logo": "../../../Untitled design (3).png",
+  "series": "LEADER SPOTLIGHT #14",
+  "accent": "#F2B544",
+  "handle": "@optcgdeckbuilder",
+  "sources": [
+    "https://en.onepiece-cardgame.com/cardlist/ (card OP09-001)"
+  ],
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "LEADER SPOTLIGHT #14",
+      "headline": [
+        "SHANKS PUNISHES",
+        "EVERY ATTACK"
+      ],
+      "art": [
+        "../../../assets/cards/OP09-001.webp"
+      ],
+      "line": "Shanks · OP09-001"
+    },
+    {
+      "kind": "facts",
+      "label": "THE LEADER / OP09-001",
+      "headline": [
+        "WHAT SHANKS",
+        "DOES"
+      ],
+      "art": [
+        "../../../assets/cards/OP09-001.webp"
+      ],
+      "tag": "RED · 5 LIFE · 5000",
+      "blocks": [
+        {
+          "label": "LEADER EFFECT",
+          "lines": [
+            "Once per turn, when your opponent attacks, give 1 of their Leader or Characters -1000 power this turn."
+          ]
+        }
+      ],
+      "line": "Plain-English summary of the official card text."
+    },
+    {
+      "kind": "steps",
+      "label": "KEY TERMS",
+      "headline": [
+        "WORDS ON",
+        "THIS CARD"
+      ],
+      "steps": [
+        {
+          "title": "Once Per Turn",
+          "detail": "Only once each turn"
+        },
+        {
+          "title": "This turn",
+          "detail": "Ends with the turn"
+        }
+      ],
+      "line": "Save this so you can read any card."
+    },
+    {
+      "kind": "cta",
+      "label": "YOUR TURN",
+      "headline": [
+        "WOULD YOU RATHER",
+        "DEFEND OR ATTACK?"
+      ],
+      "body": [
+        "Tell us in the",
+        "comments below."
+      ],
+      "button": "Save this for later",
+      "art": [
+        "../../../assets/cards/OP09-001.webp"
+      ],
+      "source": "Source: official English card list (OP09-001)",
+      "line": "Tell us in the comments."
+    }
+  ]
+}

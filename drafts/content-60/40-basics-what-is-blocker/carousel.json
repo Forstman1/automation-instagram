@@ -1,0 +1,85 @@
+{
+  "logo": "../../../Untitled design (3).png",
+  "series": "BEGINNER BASICS #14",
+  "accent": "#3DB9B0",
+  "handle": "@optcgdeckbuilder",
+  "sources": [
+    "https://en.onepiece-cardgame.com/play-guide/",
+    "https://en.onepiece-cardgame.com/pdf/rule_comprehensive.pdf"
+  ],
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "BEGINNER BASICS #14",
+      "headline": [
+        "WHAT IS",
+        "BLOCKER?"
+      ],
+      "art": [
+        "../../../assets/cards/OP07-038.webp"
+      ],
+      "line": "Learn it once, play it forever."
+    },
+    {
+      "kind": "facts",
+      "label": "WHAT IS BLOCKER?",
+      "headline": [
+        "THE RULE"
+      ],
+      "art": [
+        "../../../assets/cards/OP07-038.webp"
+      ],
+      "blocks": [
+        {
+          "label": "STEP IN",
+          "lines": [
+            "Rest your [Blocker] to take the attack instead of the target."
+          ]
+        },
+        {
+          "label": "ONCE",
+          "lines": [
+            "Only one Blocker can be used per battle."
+          ]
+        }
+      ],
+      "line": "Straight from the official rules."
+    },
+    {
+      "kind": "steps",
+      "label": "QUICK RECAP",
+      "headline": [
+        "CHEAT SHEET"
+      ],
+      "steps": [
+        {
+          "title": "Timing",
+          "detail": "Block Step"
+        },
+        {
+          "title": "Cost",
+          "detail": "Rest the Blocker"
+        },
+        {
+          "title": "Limit",
+          "detail": "1 per battle"
+        }
+      ],
+      "line": "Screenshot this for your next game."
+    },
+    {
+      "kind": "cta",
+      "label": "NEXT TIME",
+      "headline": [
+        "YOUR QUESTION?"
+      ],
+      "body": [
+        "Who is your favorite Blocker?",
+        "Comment and we'll explain it next."
+      ],
+      "button": "Save this for later",
+      "source": "Source: Comprehensive rules 10-1-4, 7-1-2",
+      "line": "New rules explainer every week."
+    }
+  ]
+}

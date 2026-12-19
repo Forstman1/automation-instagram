@@ -1,0 +1,93 @@
+{
+  "logo": "../../../Untitled design (3).png",
+  "series": "BEGINNER BASICS #03",
+  "accent": "#3DB9B0",
+  "handle": "@optcgdeckbuilder",
+  "sources": [
+    "https://en.onepiece-cardgame.com/play-guide/",
+    "https://en.onepiece-cardgame.com/pdf/rule_comprehensive.pdf"
+  ],
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "BEGINNER BASICS #03",
+      "headline": [
+        "THE 5",
+        "CARD TYPES"
+      ],
+      "art": [
+        "../../../assets/cards/ST09-001.webp"
+      ],
+      "line": "Learn it once, play it forever."
+    },
+    {
+      "kind": "facts",
+      "label": "THE 5 CARD TYPES",
+      "headline": [
+        "THE RULE"
+      ],
+      "art": [
+        "../../../assets/cards/ST09-001.webp"
+      ],
+      "blocks": [
+        {
+          "label": "LEADER + DON!!",
+          "lines": [
+            "Your Leader starts on the field. DON!! cards pay costs."
+          ]
+        },
+        {
+          "label": "DECK CARDS",
+          "lines": [
+            "Characters fight, Events are one-shot, Stages stay on the field."
+          ]
+        }
+      ],
+      "line": "Straight from the official rules."
+    },
+    {
+      "kind": "steps",
+      "label": "QUICK RECAP",
+      "headline": [
+        "CHEAT SHEET"
+      ],
+      "steps": [
+        {
+          "title": "Leader",
+          "detail": "Attacks, sets Life"
+        },
+        {
+          "title": "Character",
+          "detail": "Core of your board"
+        },
+        {
+          "title": "Event",
+          "detail": "One-time effect"
+        },
+        {
+          "title": "Stage",
+          "detail": "Ongoing effect"
+        },
+        {
+          "title": "DON!!",
+          "detail": "Pays costs, adds power"
+        }
+      ],
+      "line": "Screenshot this for your next game."
+    },
+    {
+      "kind": "cta",
+      "label": "NEXT TIME",
+      "headline": [
+        "YOUR QUESTION?"
+      ],
+      "body": [
+        "Which card type do you love most?",
+        "Comment and we'll explain it next."
+      ],
+      "button": "Save this for later",
+      "source": "Source: Play guide: card types",
+      "line": "New rules explainer every week."
+    }
+  ]
+}

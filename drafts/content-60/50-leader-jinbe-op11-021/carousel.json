@@ -1,0 +1,87 @@
+{
+  "logo": "../../../Untitled design (3).png",
+  "series": "LEADER SPOTLIGHT #17",
+  "accent": "#F2B544",
+  "handle": "@optcgdeckbuilder",
+  "sources": [
+    "https://en.onepiece-cardgame.com/cardlist/ (card OP11-021)"
+  ],
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "LEADER SPOTLIGHT #17",
+      "headline": [
+        "JINBE WAKES UP",
+        "HIS CREW"
+      ],
+      "art": [
+        "../../../assets/cards/OP11-021.webp"
+      ],
+      "line": "Jinbe · OP11-021"
+    },
+    {
+      "kind": "facts",
+      "label": "THE LEADER / OP11-021",
+      "headline": [
+        "WHAT JINBE",
+        "DOES"
+      ],
+      "art": [
+        "../../../assets/cards/OP11-021.webp"
+      ],
+      "tag": "GREEN · 5 LIFE · 5000",
+      "blocks": [
+        {
+          "label": "LEADER EFFECT",
+          "lines": [
+            "At the end of your turn, if you have 6 or fewer cards in hand:"
+          ]
+        },
+        {
+          "label": "THEN",
+          "lines": [
+            "Set up to 1 Fish-Man or Merfolk Character and up to 1 DON!! as active."
+          ]
+        }
+      ],
+      "line": "Plain-English summary of the official card text."
+    },
+    {
+      "kind": "steps",
+      "label": "KEY TERMS",
+      "headline": [
+        "WORDS ON",
+        "THIS CARD"
+      ],
+      "steps": [
+        {
+          "title": "End of Your Turn",
+          "detail": "As your turn ends"
+        },
+        {
+          "title": "Active",
+          "detail": "Upright, ready to use"
+        }
+      ],
+      "line": "Save this so you can read any card."
+    },
+    {
+      "kind": "cta",
+      "label": "YOUR TURN",
+      "headline": [
+        "FISH-MAN FANS, WHERE",
+        "ARE YOU?"
+      ],
+      "body": [
+        "Tell us in the",
+        "comments below."
+      ],
+      "button": "Save this for later",
+      "art": [
+        "../../../assets/cards/OP11-021.webp"
+      ],
+      "source": "Source: official English card list (OP11-021)",
+      "line": "Tell us in the comments."
+    }
+  ]
+}

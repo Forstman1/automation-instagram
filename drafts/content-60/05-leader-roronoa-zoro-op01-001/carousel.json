@@ -1,0 +1,80 @@
+{
+  "logo": "../../../Untitled design (3).png",
+  "series": "LEADER SPOTLIGHT #02",
+  "accent": "#F2B544",
+  "handle": "@optcgdeckbuilder",
+  "sources": [
+    "https://en.onepiece-cardgame.com/cardlist/ (card OP01-001)"
+  ],
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "LEADER SPOTLIGHT #02",
+      "headline": [
+        "RED ZORO POWERS",
+        "UP EVERYONE"
+      ],
+      "art": [
+        "../../../assets/cards/OP01-001.webp"
+      ],
+      "line": "Roronoa Zoro · OP01-001"
+    },
+    {
+      "kind": "facts",
+      "label": "THE LEADER / OP01-001",
+      "headline": [
+        "WHAT IT DOES"
+      ],
+      "art": [
+        "../../../assets/cards/OP01-001.webp"
+      ],
+      "tag": "RED · 5 LIFE · 5000",
+      "blocks": [
+        {
+          "label": "LEADER EFFECT",
+          "lines": [
+            "With 1 DON!! given to him, all of your Characters get +1000 power during your turn."
+          ]
+        }
+      ],
+      "line": "Plain-English summary of the official card text."
+    },
+    {
+      "kind": "steps",
+      "label": "KEY TERMS",
+      "headline": [
+        "WORDS ON",
+        "THIS CARD"
+      ],
+      "steps": [
+        {
+          "title": "DON!! x1",
+          "detail": "Needs 1 DON!! given"
+        },
+        {
+          "title": "Your Turn",
+          "detail": "Only during your turn"
+        }
+      ],
+      "line": "Save this so you can read any card."
+    },
+    {
+      "kind": "cta",
+      "label": "YOUR TURN",
+      "headline": [
+        "DOES A WHOLE-BOARD BUFF",
+        "BEAT ONE BIG HITTER?"
+      ],
+      "body": [
+        "Tell us in the",
+        "comments below."
+      ],
+      "button": "Save this for later",
+      "art": [
+        "../../../assets/cards/OP01-001.webp"
+      ],
+      "source": "Source: official English card list (OP01-001)",
+      "line": "Tell us in the comments."
+    }
+  ]
+}

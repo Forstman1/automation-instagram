@@ -1,0 +1,91 @@
+{
+  "logo": "../../../Untitled design (3).png",
+  "series": "LEADER SPOTLIGHT #16",
+  "accent": "#F2B544",
+  "handle": "@optcgdeckbuilder",
+  "sources": [
+    "https://en.onepiece-cardgame.com/cardlist/ (card OP17-058)"
+  ],
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "LEADER SPOTLIGHT #16",
+      "headline": [
+        "KAIDO WEAKENS ON",
+        "BOTH TURNS"
+      ],
+      "art": [
+        "../../../assets/cards/OP17-058.webp"
+      ],
+      "line": "Kaido · OP17-058"
+    },
+    {
+      "kind": "facts",
+      "label": "THE LEADER / OP17-058",
+      "headline": [
+        "WHAT KAIDO",
+        "DOES"
+      ],
+      "art": [
+        "../../../assets/cards/OP17-058.webp"
+      ],
+      "tag": "PURPLE · 5 LIFE · 5000",
+      "blocks": [
+        {
+          "label": "LEADER EFFECT",
+          "lines": [
+            "Once per turn, when attacking or when your opponent attacks, return 1 DON!! to your DON!! deck."
+          ]
+        },
+        {
+          "label": "THEN",
+          "lines": [
+            "Give 1 opposing Character -2000 power this turn."
+          ]
+        }
+      ],
+      "line": "Plain-English summary of the official card text."
+    },
+    {
+      "kind": "steps",
+      "label": "KEY TERMS",
+      "headline": [
+        "WORDS ON",
+        "THIS CARD"
+      ],
+      "steps": [
+        {
+          "title": "DON!! -1",
+          "detail": "Return 1 DON!! to deck"
+        },
+        {
+          "title": "Once Per Turn",
+          "detail": "Only once each turn"
+        },
+        {
+          "title": "When Attacking",
+          "detail": "Fires when you attack"
+        }
+      ],
+      "line": "Save this so you can read any card."
+    },
+    {
+      "kind": "cta",
+      "label": "YOUR TURN",
+      "headline": [
+        "IS -2000 WORTH",
+        "A DON!!?"
+      ],
+      "body": [
+        "Tell us in the",
+        "comments below."
+      ],
+      "button": "Save this for later",
+      "art": [
+        "../../../assets/cards/OP17-058.webp"
+      ],
+      "source": "Source: official English card list (OP17-058)",
+      "line": "Tell us in the comments."
+    }
+  ]
+}

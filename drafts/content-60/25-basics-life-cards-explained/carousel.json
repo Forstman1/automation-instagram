@@ -1,0 +1,85 @@
+{
+  "logo": "../../../Untitled design (3).png",
+  "series": "BEGINNER BASICS #09",
+  "accent": "#3DB9B0",
+  "handle": "@optcgdeckbuilder",
+  "sources": [
+    "https://en.onepiece-cardgame.com/play-guide/",
+    "https://en.onepiece-cardgame.com/pdf/rule_comprehensive.pdf"
+  ],
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "BEGINNER BASICS #09",
+      "headline": [
+        "LIFE CARDS",
+        "EXPLAINED"
+      ],
+      "art": [
+        "../../../assets/cards/ST29-001.webp"
+      ],
+      "line": "Learn it once, play it forever."
+    },
+    {
+      "kind": "facts",
+      "label": "LIFE CARDS EXPLAINED",
+      "headline": [
+        "THE RULE"
+      ],
+      "art": [
+        "../../../assets/cards/ST29-001.webp"
+      ],
+      "blocks": [
+        {
+          "label": "YOUR HEALTH",
+          "lines": [
+            "Your Leader's Life value = how many Life cards you start with."
+          ]
+        },
+        {
+          "label": "TAKING HITS",
+          "lines": [
+            "Each hit moves your top Life card into your hand."
+          ]
+        }
+      ],
+      "line": "Straight from the official rules."
+    },
+    {
+      "kind": "steps",
+      "label": "QUICK RECAP",
+      "headline": [
+        "CHEAT SHEET"
+      ],
+      "steps": [
+        {
+          "title": "Start",
+          "detail": "Cards = Life value"
+        },
+        {
+          "title": "Hit",
+          "detail": "Top card to hand"
+        },
+        {
+          "title": "At 0",
+          "detail": "Next hit loses"
+        }
+      ],
+      "line": "Screenshot this for your next game."
+    },
+    {
+      "kind": "cta",
+      "label": "NEXT TIME",
+      "headline": [
+        "YOUR QUESTION?"
+      ],
+      "body": [
+        "Is losing Life secretly good?",
+        "Comment and we'll explain it next."
+      ],
+      "button": "Save this for later",
+      "source": "Source: Play guide + comprehensive rules 7-1-4",
+      "line": "New rules explainer every week."
+    }
+  ]
+}

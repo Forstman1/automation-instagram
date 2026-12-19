@@ -1,0 +1,81 @@
+{
+  "logo": "../../../Untitled design (3).png",
+  "series": "BEGINNER BASICS #20",
+  "accent": "#3DB9B0",
+  "handle": "@optcgdeckbuilder",
+  "sources": [
+    "https://en.onepiece-cardgame.com/play-guide/",
+    "https://en.onepiece-cardgame.com/pdf/rule_comprehensive.pdf"
+  ],
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "BEGINNER BASICS #20",
+      "headline": [
+        "DON!! xX VS",
+        "DON!! -X"
+      ],
+      "art": [
+        "../../../assets/cards/OP01-091.webp"
+      ],
+      "line": "Learn it once, play it forever."
+    },
+    {
+      "kind": "facts",
+      "label": "DON!! xX VS DON!! -X",
+      "headline": [
+        "THE RULE"
+      ],
+      "art": [
+        "../../../assets/cards/OP01-091.webp"
+      ],
+      "blocks": [
+        {
+          "label": "[DON!! xX]",
+          "lines": [
+            "A condition: the card needs X or more DON!! given to it."
+          ]
+        },
+        {
+          "label": "DON!! -X",
+          "lines": [
+            "A cost: return X DON!! from your field to your DON!! deck."
+          ]
+        }
+      ],
+      "line": "Straight from the official rules."
+    },
+    {
+      "kind": "steps",
+      "label": "QUICK RECAP",
+      "headline": [
+        "CHEAT SHEET"
+      ],
+      "steps": [
+        {
+          "title": "DON!! x1",
+          "detail": "Needs 1 given"
+        },
+        {
+          "title": "DON!! -1",
+          "detail": "Return 1 DON!!"
+        }
+      ],
+      "line": "Screenshot this for your next game."
+    },
+    {
+      "kind": "cta",
+      "label": "NEXT TIME",
+      "headline": [
+        "YOUR QUESTION?"
+      ],
+      "body": [
+        "Which one did you think it was?",
+        "Comment and we'll explain it next."
+      ],
+      "button": "Save this for later",
+      "source": "Source: Comprehensive rules 10-2-9, 10-2-10",
+      "line": "New rules explainer every week."
+    }
+  ]
+}

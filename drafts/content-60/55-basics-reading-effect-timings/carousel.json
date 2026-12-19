@@ -1,0 +1,87 @@
+{
+  "logo": "../../../Untitled design (3).png",
+  "series": "BEGINNER BASICS #19",
+  "accent": "#3DB9B0",
+  "handle": "@optcgdeckbuilder",
+  "sources": [
+    "https://en.onepiece-cardgame.com/play-guide/",
+    "https://en.onepiece-cardgame.com/pdf/rule_comprehensive.pdf"
+  ],
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "BEGINNER BASICS #19",
+      "headline": [
+        "READING EFFECT",
+        "TIMINGS"
+      ],
+      "art": [
+        "../../../assets/cards/OP17-058.webp"
+      ],
+      "line": "Learn it once, play it forever."
+    },
+    {
+      "kind": "steps",
+      "label": "READING EFFECT TIMINGS",
+      "headline": [
+        "STEP BY STEP"
+      ],
+      "steps": [
+        {
+          "title": "On Play",
+          "detail": "When it is played"
+        },
+        {
+          "title": "When Attacking",
+          "detail": "When you attack"
+        },
+        {
+          "title": "Activate: Main",
+          "detail": "Your Main Phase"
+        },
+        {
+          "title": "Once Per Turn",
+          "detail": "Once each turn"
+        },
+        {
+          "title": "End of Turn",
+          "detail": "As the turn ends"
+        }
+      ],
+      "line": "Screenshot this for your next game."
+    },
+    {
+      "kind": "facts",
+      "label": "WHY IT MATTERS",
+      "headline": [
+        "REMEMBER"
+      ],
+      "art": [
+        "../../../assets/cards/OP17-058.webp"
+      ],
+      "blocks": [
+        {
+          "label": "SAME ORDER",
+          "lines": [
+            "These always happen in the same order."
+          ]
+        }
+      ],
+      "line": "Straight from the official rules."
+    },
+    {
+      "kind": "cta",
+      "label": "NEXT TIME",
+      "headline": [
+        "YOUR QUESTION?"
+      ],
+      "body": [
+        "Which timing do you mix up?",
+        "Comment and we'll explain it next."
+      ],
+      "button": "Save this for later",
+      "source": "Source: Comprehensive rules 10-2",
+      "line": "New rules explainer every week."
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "logo": "../../../Untitled design (3).png",
+  "series": "BEGINNER BASICS #18",
+  "accent": "#3DB9B0",
+  "handle": "@optcgdeckbuilder",
+  "sources": [
+    "https://en.onepiece-cardgame.com/play-guide/",
+    "https://en.onepiece-cardgame.com/pdf/rule_comprehensive.pdf"
+  ],
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "BEGINNER BASICS #18",
+      "headline": [
+        "WHAT K.O.",
+        "REALLY MEANS"
+      ],
+      "art": [
+        "../../../assets/cards/ST38-001.webp"
+      ],
+      "line": "Learn it once, play it forever."
+    },
+    {
+      "kind": "facts",
+      "label": "WHAT K.O. REALLY MEANS",
+      "headline": [
+        "THE RULE"
+      ],
+      "art": [
+        "../../../assets/cards/ST38-001.webp"
+      ],
+      "blocks": [
+        {
+          "label": "K.O.",
+          "lines": [
+            "A Character trashed by losing a battle or by a card effect."
+          ]
+        },
+        {
+          "label": "NOT EVERY TRASH",
+          "lines": [
+            "Trashed some other way? It isn't a K.O., so On K.O. effects don't fire."
+          ]
+        }
+      ],
+      "line": "Straight from the official rules."
+    },
+    {
+      "kind": "steps",
+      "label": "QUICK RECAP",
+      "headline": [
+        "CHEAT SHEET"
+      ],
+      "steps": [
+        {
+          "title": "Battle loss",
+          "detail": "Counts as K.O."
+        },
+        {
+          "title": "Effect K.O.",
+          "detail": "Counts as K.O."
+        },
+        {
+          "title": "Other trash",
+          "detail": "Not a K.O."
+        }
+      ],
+      "line": "Screenshot this for your next game."
+    },
+    {
+      "kind": "cta",
+      "label": "NEXT TIME",
+      "headline": [
+        "YOUR QUESTION?"
+      ],
+      "body": [
+        "Did this rule ever surprise you?",
+        "Comment and we'll explain it next."
+      ],
+      "button": "Save this for later",
+      "source": "Source: Comprehensive rules 10-2-1",
+      "line": "New rules explainer every week."
+    }
+  ]
+}

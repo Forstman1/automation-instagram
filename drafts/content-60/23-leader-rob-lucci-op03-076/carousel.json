@@ -1,0 +1,91 @@
+{
+  "logo": "../../../Untitled design (3).png",
+  "series": "LEADER SPOTLIGHT #08",
+  "accent": "#F2B544",
+  "handle": "@optcgdeckbuilder",
+  "sources": [
+    "https://en.onepiece-cardgame.com/cardlist/ (card OP03-076)"
+  ],
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "LEADER SPOTLIGHT #08",
+      "headline": [
+        "LUCCI ATTACKS",
+        "AGAIN"
+      ],
+      "art": [
+        "../../../assets/cards/OP03-076.webp"
+      ],
+      "line": "Rob Lucci · OP03-076"
+    },
+    {
+      "kind": "facts",
+      "label": "THE LEADER / OP03-076",
+      "headline": [
+        "WHAT ROB",
+        "LUCCI DOES"
+      ],
+      "art": [
+        "../../../assets/cards/OP03-076.webp"
+      ],
+      "tag": "BLACK · 5 LIFE · 5000",
+      "blocks": [
+        {
+          "label": "LEADER EFFECT",
+          "lines": [
+            "Once per turn on your turn: when an opponent's Character is K.O.'d, you may trash 2 cards from your hand."
+          ]
+        },
+        {
+          "label": "THEN",
+          "lines": [
+            "If you do, set this Leader as active, ready to attack again."
+          ]
+        }
+      ],
+      "line": "Plain-English summary of the official card text."
+    },
+    {
+      "kind": "steps",
+      "label": "KEY TERMS",
+      "headline": [
+        "WORDS ON",
+        "THIS CARD"
+      ],
+      "steps": [
+        {
+          "title": "Your Turn",
+          "detail": "Only during your turn"
+        },
+        {
+          "title": "Once Per Turn",
+          "detail": "Only once each turn"
+        },
+        {
+          "title": "K.O.",
+          "detail": "Trashed by battle/effect"
+        }
+      ],
+      "line": "Save this so you can read any card."
+    },
+    {
+      "kind": "cta",
+      "label": "YOUR TURN",
+      "headline": [
+        "IS A SECOND LEADER",
+        "ATTACK WORTH 2 CARDS?"
+      ],
+      "body": [
+        "Tell us in the",
+        "comments below."
+      ],
+      "button": "Save this for later",
+      "art": [
+        "../../../assets/cards/OP03-076.webp"
+      ],
+      "source": "Source: official English card list (OP03-076)",
+      "line": "Tell us in the comments."
+    }
+  ]
+}
