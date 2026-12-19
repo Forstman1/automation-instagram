@@ -14,7 +14,8 @@
     "publish": "tsx src/cli/publish.ts",
     "ig:whoami": "node --import tsx src/cli/whoami.ts",
     "ig:refresh-token": "tsx src/cli/refresh-token.ts",
-    "render:carousel": "node --import tsx src/cli/render-carousel.ts"
+    "render:carousel": "node --import tsx src/cli/render-carousel.ts",
+    "render:series": "node --import tsx src/cli/render-series.ts"
   },
   "dependencies": {
     "sharp": "^0.35.6",
