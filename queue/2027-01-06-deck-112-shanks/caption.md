@@ -1,0 +1,22 @@
+SHANKS: NEW OFFICIAL DECK GUIDE (Green)
+
+Overwhelm rested Characters with your extraordinary Haki in this {Red Haired Pirates} deck!
+
+Bandai published this Shanks recommended deck on August 28, 2026. Here is the full list, the key cards and how it plays.
+
+Game plan:
+• Early: Pay 1 DON!! or 1 card: a rested rival Character does not become active in their next Refresh Phase.
+• Mid: Yasopp draws 1 and rests a rival Character with cost 8 or less.
+• Late: Shanks (OP17-022) rests all their Characters, sets 2 DON!! active and has Rush.
+
+Build cost: about $42.37 for all 51 cards using the cheapest printing of each card. The priciest piece is Kouzuki Oden (ST32-002) at $4.82 each.
+
+New to the game? The Leader is the card that starts on the field and sets your deck colors. DON!! cards are your energy: you get more each turn and spend them to play cards or power up attacks.
+
+Would you play this deck? Tell us below 👇
+
+Source: https://en.onepiece-cardgame.com/feature/deck/deck_112.php
+Prices: TCGplayer market price (USD) as listed on Limitless TCG, checked December 20, 2026. Prices change fast, so they may differ today.
+Fan page, not affiliated with Bandai. Card images from the official ONE PIECE CARD GAME site.
+
+#OnePieceCardGame #OPTCG #OnePieceTCG #TradingCardGame #OPTCGDeckBuilder
