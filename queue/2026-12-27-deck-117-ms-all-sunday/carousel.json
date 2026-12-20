@@ -1,0 +1,172 @@
+{
+  "background": "OP18-041",
+  "slides": [
+    {
+      "layout": "hero",
+      "headline": "MS. ALL SUNDAY",
+      "card": "OP18-041",
+      "bottom": [
+        "OFFICIAL DECK · BLUE",
+        "Baroque Works power each other up"
+      ]
+    },
+    {
+      "layout": "grid",
+      "headline": "DECKLIST",
+      "cards": [
+        [
+          "OP18-041",
+          "1"
+        ],
+        [
+          "OP09-056",
+          "4"
+        ],
+        [
+          "OP18-047",
+          "2"
+        ],
+        [
+          "OP18-051",
+          "4"
+        ],
+        [
+          "OP18-053",
+          "2"
+        ],
+        [
+          "OP18-054",
+          "4"
+        ],
+        [
+          "OP18-044",
+          "4"
+        ],
+        [
+          "OP18-055",
+          "4"
+        ],
+        [
+          "OP16-056",
+          "4"
+        ],
+        [
+          "OP18-049",
+          "4"
+        ],
+        [
+          "OP18-050",
+          "4"
+        ],
+        [
+          "OP18-052",
+          "4"
+        ],
+        [
+          "OP18-048",
+          "4"
+        ],
+        [
+          "OP18-046",
+          "4"
+        ],
+        [
+          "OP18-059",
+          "2"
+        ]
+      ],
+      "bottom": [
+        "Official list · December 4, 2026",
+        "Leader + 50 cards"
+      ]
+    },
+    {
+      "layout": "fan",
+      "headline": "KEY CARDS",
+      "cards": [
+        "OP18-048",
+        "OP18-049",
+        "OP18-046"
+      ],
+      "bottom": [
+        "Mr.1 & Doublefinger · Mr.2 Bon Kurei · Mr.0 & All Sunday"
+      ]
+    },
+    {
+      "layout": "panel",
+      "headline": "GAME PLAN",
+      "card": "OP18-041",
+      "rows": [
+        [
+          "EARLY",
+          "Baroque Works Characters get extra power from DON!!. Give them DON!! and attack early."
+        ],
+        [
+          "MID",
+          "Mr.1 & Miss Doublefinger plays more Baroque Works and has Rush. Mr.2 draws and gives DON!!."
+        ],
+        [
+          "LATE",
+          "Mr.0 & Ms. All Sunday draws 2 and gives your Leader and every Character up to 2 rested DON!!."
+        ]
+      ]
+    },
+    {
+      "layout": "price",
+      "headline": "BUILD COST",
+      "rows": [
+        {
+          "card": "OP16-056",
+          "name": "Mr.3(Galdino)",
+          "sub": "OP16-056 · x4 · $11.76 each",
+          "price": "$47.04"
+        },
+        {
+          "card": "OP18-046",
+          "name": "Mr.0 & All Sunday",
+          "sub": "OP18-046 · x4 · $1.95 each",
+          "price": "$7.80"
+        },
+        {
+          "card": "OP18-048",
+          "name": "Mr.1 & Doublefinger",
+          "sub": "OP18-048 · x4 · $0.67 each",
+          "price": "$2.68"
+        },
+        {
+          "card": "OP09-056",
+          "name": "Mr.3(Galdino)",
+          "sub": "OP09-056 · x4 · $0.42 each",
+          "price": "$1.68"
+        }
+      ],
+      "bottom": [
+        "FULL DECK ≈ $64.47",
+        "Cheapest prints · TCGplayer · Dec 20, 2026"
+      ]
+    },
+    {
+      "layout": "cta",
+      "headline": [
+        "WOULD YOU",
+        "PLAY MS. ALL SUNDAY?"
+      ],
+      "card": "OP18-041",
+      "bottom": [
+        "Build it in OP TCG: Deck Builder"
+      ]
+    },
+    {
+      "layout": "scan",
+      "headline": [
+        "SCAN YOUR CARDS",
+        "WITH YOUR PHONE CAMERA"
+      ],
+      "card": "OP18-041",
+      "bottom": [
+        "FREE APP · LINK IN OUR BIO",
+        "Tap @optcgdeckbuilder"
+      ]
+    }
+  ]
+}

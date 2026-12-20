@@ -1,0 +1,172 @@
+{
+  "background": "OP17-039",
+  "slides": [
+    {
+      "layout": "hero",
+      "headline": "XEBEC",
+      "card": "OP17-039",
+      "bottom": [
+        "OFFICIAL DECK · BLUE",
+        "Draw big, then play two at once"
+      ]
+    },
+    {
+      "layout": "grid",
+      "headline": "DECKLIST",
+      "cards": [
+        [
+          "OP17-039",
+          "1"
+        ],
+        [
+          "OP17-050",
+          "2"
+        ],
+        [
+          "OP17-045",
+          "2"
+        ],
+        [
+          "OP17-052",
+          "2"
+        ],
+        [
+          "OP17-054",
+          "4"
+        ],
+        [
+          "OP17-042",
+          "4"
+        ],
+        [
+          "OP17-044",
+          "4"
+        ],
+        [
+          "OP17-046",
+          "4"
+        ],
+        [
+          "OP17-049",
+          "4"
+        ],
+        [
+          "OP17-040",
+          "4"
+        ],
+        [
+          "OP17-048",
+          "4"
+        ],
+        [
+          "OP17-118",
+          "4"
+        ],
+        [
+          "OP17-055",
+          "4"
+        ],
+        [
+          "OP17-056",
+          "4"
+        ],
+        [
+          "OP17-057",
+          "4"
+        ]
+      ],
+      "bottom": [
+        "Official list · August 28, 2026",
+        "Leader + 50 cards"
+      ]
+    },
+    {
+      "layout": "fan",
+      "headline": "KEY CARDS",
+      "cards": [
+        "OP17-040",
+        "OP17-049",
+        "OP17-118"
+      ],
+      "bottom": [
+        "Edward.Newgate · Charlotte Linlin · Rocks.D.Xebec"
+      ]
+    },
+    {
+      "layout": "panel",
+      "headline": "GAME PLAN",
+      "card": "OP17-039",
+      "rows": [
+        [
+          "EARLY",
+          "When your Leader attacks: trash 1, reveal the top card, draw 2 if it is Rocks Pirates."
+        ],
+        [
+          "MID",
+          "Newgate (OP17-040) gives your Leader +3000 when it attacks or is attacked."
+        ],
+        [
+          "LATE",
+          "Xebec (OP17-118) draws 1 and plays 2 Rocks Pirates with different names (total cost 9 or less)."
+        ]
+      ]
+    },
+    {
+      "layout": "price",
+      "headline": "BUILD COST",
+      "rows": [
+        {
+          "card": "OP17-118",
+          "name": "Rocks.D.Xebec",
+          "sub": "OP17-118 · x4 · $8.62 each",
+          "price": "$34.48"
+        },
+        {
+          "card": "OP17-046",
+          "name": "Gloriosa",
+          "sub": "OP17-046 · x4 · $1.34 each",
+          "price": "$5.36"
+        },
+        {
+          "card": "OP17-048",
+          "name": "Shiki",
+          "sub": "OP17-048 · x4 · $0.61 each",
+          "price": "$2.44"
+        },
+        {
+          "card": "OP17-049",
+          "name": "Charlotte Linlin",
+          "sub": "OP17-049 · x4 · $0.28 each",
+          "price": "$1.12"
+        }
+      ],
+      "bottom": [
+        "FULL DECK ≈ $48.73",
+        "Cheapest prints · TCGplayer · Dec 20, 2026"
+      ]
+    },
+    {
+      "layout": "cta",
+      "headline": [
+        "WOULD YOU",
+        "PLAY XEBEC?"
+      ],
+      "card": "OP17-039",
+      "bottom": [
+        "Build it in OP TCG: Deck Builder"
+      ]
+    },
+    {
+      "layout": "scan",
+      "headline": [
+        "SCAN YOUR CARDS",
+        "WITH YOUR PHONE CAMERA"
+      ],
+      "card": "OP17-039",
+      "bottom": [
+        "FREE APP · LINK IN OUR BIO",
+        "Tap @optcgdeckbuilder"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "background": "OP18-079",
+  "slides": [
+    {
+      "layout": "hero",
+      "headline": [
+        "OP-18 DECKS",
+        "PRICE CHECK"
+      ],
+      "card": "OP18-079",
+      "bottom": [
+        "6 NEW OFFICIAL DECKS",
+        "What does each one cost to build?"
+      ]
+    },
+    {
+      "layout": "price",
+      "headline": "MOST TO LEAST",
+      "rows": [
+        {
+          "card": "OP18-079",
+          "name": "Spandam",
+          "sub": "Black/Yellow",
+          "price": "$208.09"
+        },
+        {
+          "card": "OP18-022",
+          "name": "Luffy",
+          "sub": "Green",
+          "price": "$107.12"
+        },
+        {
+          "card": "OP18-001",
+          "name": "Karoo",
+          "sub": "Red/Blue",
+          "price": "$90.75"
+        },
+        {
+          "card": "OP18-060",
+          "name": "Saint Gunko",
+          "sub": "Purple/Black",
+          "price": "$82.90"
+        },
+        {
+          "card": "OP18-021",
+          "name": "Franky",
+          "sub": "Green/Purple",
+          "price": "$71.97"
+        },
+        {
+          "card": "OP18-041",
+          "name": "Ms. All Sunday",
+          "sub": "Blue",
+          "price": "$64.47"
+        }
+      ],
+      "bottom": [
+        "Full 51 cards, cheapest prints",
+        "TCGplayer market · Dec 20, 2026"
+      ]
+    },
+    {
+      "layout": "tag",
+      "headline": "PRICIEST",
+      "card": "OP18-079",
+      "kicker": "SPANDAM · BLACK/YELLOW",
+      "price": "$208.09",
+      "lines": [
+        "Most of it is two cards:",
+        "4x Borsalino EB04-058 ($102.92)",
+        "3x Teach OP16-119 ($86.13)"
+      ],
+      "bottom": [
+        "Two staples drive the price"
+      ]
+    },
+    {
+      "layout": "tag",
+      "headline": "BEST VALUE",
+      "card": "OP18-041",
+      "kicker": "MS. ALL SUNDAY · BLUE",
+      "price": "$64.47",
+      "lines": [
+        "4x Mr.3 OP16-056 is $47.04 of that.",
+        "Most other cards cost under $2."
+      ],
+      "bottom": [
+        "Cheapest of the six"
+      ]
+    },
+    {
+      "layout": "cta",
+      "headline": [
+        "WHICH ONE",
+        "ARE YOU BUILDING?"
+      ],
+      "card": "OP18-060",
+      "bottom": [
+        "Build it in OP TCG: Deck Builder"
+      ]
+    },
+    {
+      "layout": "scan",
+      "headline": [
+        "SCAN YOUR CARDS",
+        "WITH YOUR PHONE CAMERA"
+      ],
+      "card": "OP18-060",
+      "bottom": [
+        "FREE APP · LINK IN OUR BIO",
+        "Tap @optcgdeckbuilder"
+      ]
+    }
+  ]
+}

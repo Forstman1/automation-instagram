@@ -1,0 +1,172 @@
+{
+  "background": "OP16-080",
+  "slides": [
+    {
+      "layout": "hero",
+      "headline": "BLACKBEARD",
+      "card": "OP16-080",
+      "bottom": [
+        "OFFICIAL DECK · BLACK/YELLOW",
+        "Redirect attacks, then flip the game"
+      ]
+    },
+    {
+      "layout": "grid",
+      "headline": "DECKLIST",
+      "cards": [
+        [
+          "OP16-080",
+          "1"
+        ],
+        [
+          "OP16-102",
+          "2"
+        ],
+        [
+          "OP16-103",
+          "2"
+        ],
+        [
+          "OP16-109",
+          "4"
+        ],
+        [
+          "OP16-110",
+          "4"
+        ],
+        [
+          "OP16-114",
+          "2"
+        ],
+        [
+          "OP09-086",
+          "4"
+        ],
+        [
+          "OP16-104",
+          "4"
+        ],
+        [
+          "OP16-106",
+          "4"
+        ],
+        [
+          "OP16-108",
+          "4"
+        ],
+        [
+          "OP16-119",
+          "4"
+        ],
+        [
+          "OP09-093",
+          "4"
+        ],
+        [
+          "OP09-096",
+          "4"
+        ],
+        [
+          "OP16-116",
+          "4"
+        ],
+        [
+          "OP09-099",
+          "4"
+        ]
+      ],
+      "bottom": [
+        "Official list · June 12, 2026",
+        "Leader + 50 cards"
+      ]
+    },
+    {
+      "layout": "fan",
+      "headline": "KEY CARDS",
+      "cards": [
+        "OP16-108",
+        "OP16-116",
+        "OP16-119"
+      ],
+      "bottom": [
+        "Shiryu · Zehahahahaha! · Teach"
+      ]
+    },
+    {
+      "layout": "panel",
+      "headline": "GAME PLAN",
+      "card": "OP16-080",
+      "rows": [
+        [
+          "EARLY",
+          "Trash a [Trigger] card to redirect an attack to a Blackbeard Pirate. On K.O. Characters love that."
+        ],
+        [
+          "MID",
+          "Shiryu puts a Blackbeard Pirates card from your trash on top of your Life."
+        ],
+        [
+          "LATE",
+          "At 10 DON!!, Zehahahahaha! plays a Teach from hand and sends 1 of their Life cards to their hand."
+        ]
+      ]
+    },
+    {
+      "layout": "price",
+      "headline": "BUILD COST",
+      "rows": [
+        {
+          "card": "OP16-119",
+          "name": "Teach",
+          "sub": "OP16-119 · x4 · $28.71 each",
+          "price": "$114.84"
+        },
+        {
+          "card": "OP09-093",
+          "name": "Teach",
+          "sub": "OP09-093 · x4 · $0.83 each",
+          "price": "$3.32"
+        },
+        {
+          "card": "OP09-096",
+          "name": "My Era...Begins!!",
+          "sub": "OP09-096 · x4 · $0.33 each",
+          "price": "$1.32"
+        },
+        {
+          "card": "OP16-108",
+          "name": "Shiryu",
+          "sub": "OP16-108 · x4 · $0.30 each",
+          "price": "$1.20"
+        }
+      ],
+      "bottom": [
+        "FULL DECK ≈ $124.21",
+        "Cheapest prints · TCGplayer · Dec 20, 2026"
+      ]
+    },
+    {
+      "layout": "cta",
+      "headline": [
+        "WOULD YOU",
+        "PLAY BLACKBEARD?"
+      ],
+      "card": "OP16-080",
+      "bottom": [
+        "Build it in OP TCG: Deck Builder"
+      ]
+    },
+    {
+      "layout": "scan",
+      "headline": [
+        "SCAN YOUR CARDS",
+        "WITH YOUR PHONE CAMERA"
+      ],
+      "card": "OP16-080",
+      "bottom": [
+        "FREE APP · LINK IN OUR BIO",
+        "Tap @optcgdeckbuilder"
+      ]
+    }
+  ]
+}

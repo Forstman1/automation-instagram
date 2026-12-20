@@ -1,0 +1,176 @@
+{
+  "background": "OP18-022",
+  "slides": [
+    {
+      "layout": "hero",
+      "headline": "LUFFY",
+      "card": "OP18-022",
+      "bottom": [
+        "OFFICIAL DECK · GREEN",
+        "A Gear 3 Leader that attacks again and again"
+      ]
+    },
+    {
+      "layout": "grid",
+      "headline": "DECKLIST",
+      "cards": [
+        [
+          "OP18-022",
+          "1"
+        ],
+        [
+          "EB02-017",
+          "4"
+        ],
+        [
+          "EB05-018",
+          "4"
+        ],
+        [
+          "OP18-026",
+          "4"
+        ],
+        [
+          "OP18-036",
+          "4"
+        ],
+        [
+          "OP13-037",
+          "2"
+        ],
+        [
+          "OP18-031",
+          "4"
+        ],
+        [
+          "OP13-027",
+          "2"
+        ],
+        [
+          "OP18-027",
+          "4"
+        ],
+        [
+          "OP18-034",
+          "4"
+        ],
+        [
+          "OP18-029",
+          "2"
+        ],
+        [
+          "OP18-118",
+          "4"
+        ],
+        [
+          "OP17-038",
+          "2"
+        ],
+        [
+          "OP12-037",
+          "3"
+        ],
+        [
+          "OP13-040",
+          "3"
+        ],
+        [
+          "OP18-039",
+          "4"
+        ]
+      ],
+      "bottom": [
+        "Official list · December 4, 2026",
+        "Leader + 50 cards"
+      ]
+    },
+    {
+      "layout": "fan",
+      "headline": "KEY CARDS",
+      "cards": [
+        "OP18-034",
+        "OP18-027",
+        "OP18-118"
+      ],
+      "bottom": [
+        "Franky · Zoro & Sogeking · Luffy"
+      ]
+    },
+    {
+      "layout": "panel",
+      "headline": "GAME PLAN",
+      "card": "OP18-022",
+      "rows": [
+        [
+          "EARLY",
+          "With 3+ DON!!, your Leader attacks again but stays rested next turn. Nami (EB02-017) finds Robin to fix that."
+        ],
+        [
+          "MID",
+          "Franky (OP18-034) plays Zoro & Sogeking, which sets 2 DON!! active."
+        ],
+        [
+          "LATE",
+          "Luffy (OP18-118) and Chopper make the DON!! you need for more Leader attacks."
+        ]
+      ]
+    },
+    {
+      "layout": "price",
+      "headline": "BUILD COST",
+      "rows": [
+        {
+          "card": "EB02-017",
+          "name": "Nami",
+          "sub": "EB02-017 · x4 · $11.16 each",
+          "price": "$44.64"
+        },
+        {
+          "card": "OP18-118",
+          "name": "Luffy",
+          "sub": "OP18-118 · x4 · $8.42 each",
+          "price": "$33.68"
+        },
+        {
+          "card": "OP12-037",
+          "name": "Asura Blades Drawn",
+          "sub": "OP12-037 · x3 · $3.43 each",
+          "price": "$10.29"
+        },
+        {
+          "card": "OP18-031",
+          "name": "Nico Robin",
+          "sub": "OP18-031 · x4 · $2.32 each",
+          "price": "$9.28"
+        }
+      ],
+      "bottom": [
+        "FULL DECK ≈ $107.12",
+        "Cheapest prints · TCGplayer · Dec 20, 2026"
+      ]
+    },
+    {
+      "layout": "cta",
+      "headline": [
+        "WOULD YOU",
+        "PLAY LUFFY?"
+      ],
+      "card": "OP18-022",
+      "bottom": [
+        "Build it in OP TCG: Deck Builder"
+      ]
+    },
+    {
+      "layout": "scan",
+      "headline": [
+        "SCAN YOUR CARDS",
+        "WITH YOUR PHONE CAMERA"
+      ],
+      "card": "OP18-022",
+      "bottom": [
+        "FREE APP · LINK IN OUR BIO",
+        "Tap @optcgdeckbuilder"
+      ]
+    }
+  ]
+}

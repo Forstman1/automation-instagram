@@ -1,0 +1,168 @@
+{
+  "background": "OP18-001",
+  "slides": [
+    {
+      "layout": "hero",
+      "headline": "KAROO",
+      "card": "OP18-001",
+      "bottom": [
+        "OFFICIAL DECK · RED/BLUE",
+        "A [Rush] deck built for speed"
+      ]
+    },
+    {
+      "layout": "grid",
+      "headline": "DECKLIST",
+      "cards": [
+        [
+          "OP18-001",
+          "1"
+        ],
+        [
+          "OP13-012",
+          "4"
+        ],
+        [
+          "OP18-002",
+          "4"
+        ],
+        [
+          "OP18-015",
+          "4"
+        ],
+        [
+          "OP18-011",
+          "4"
+        ],
+        [
+          "EB05-061",
+          "4"
+        ],
+        [
+          "OP18-004",
+          "4"
+        ],
+        [
+          "OP18-009",
+          "4"
+        ],
+        [
+          "OP18-010",
+          "4"
+        ],
+        [
+          "EB02-001",
+          "4"
+        ],
+        [
+          "EB03-024",
+          "4"
+        ],
+        [
+          "OP18-008",
+          "4"
+        ],
+        [
+          "OP18-013",
+          "4"
+        ],
+        [
+          "OP18-019",
+          "2"
+        ]
+      ],
+      "bottom": [
+        "Official list · December 4, 2026",
+        "Leader + 50 cards"
+      ]
+    },
+    {
+      "layout": "fan",
+      "headline": "KEY CARDS",
+      "cards": [
+        "EB03-024",
+        "OP18-013",
+        "OP18-009"
+      ],
+      "bottom": [
+        "Nefeltari Vivi · Pell · Duck Troops"
+      ]
+    },
+    {
+      "layout": "panel",
+      "headline": "GAME PLAN",
+      "card": "OP18-001",
+      "rows": [
+        [
+          "EARLY",
+          "Your Leader gives [Rush] and +1000 to Alabasta Animal Characters. Get Vivi (OP18-011) out early."
+        ],
+        [
+          "MID",
+          "Vivi (EB03-024) plays more Characters. Pell and Chaka already have Rush."
+        ],
+        [
+          "LATE",
+          "Duck Troops attacks right away, then at 9+ DON!! swaps for Karoo (EB02-001), who also gets Rush."
+        ]
+      ]
+    },
+    {
+      "layout": "price",
+      "headline": "BUILD COST",
+      "rows": [
+        {
+          "card": "EB03-024",
+          "name": "Nefeltari Vivi",
+          "sub": "EB03-024 · x4 · $15.85 each",
+          "price": "$63.40"
+        },
+        {
+          "card": "EB05-061",
+          "name": "Nami",
+          "sub": "EB05-061 · x4 · $3.88 each",
+          "price": "$15.52"
+        },
+        {
+          "card": "OP18-011",
+          "name": "Nefeltari Vivi",
+          "sub": "OP18-011 · x4 · $0.90 each",
+          "price": "$3.60"
+        },
+        {
+          "card": "EB02-001",
+          "name": "Karoo",
+          "sub": "EB02-001 · x4 · $0.83 each",
+          "price": "$3.32"
+        }
+      ],
+      "bottom": [
+        "FULL DECK ≈ $90.75",
+        "Cheapest prints · TCGplayer · Dec 20, 2026"
+      ]
+    },
+    {
+      "layout": "cta",
+      "headline": [
+        "WOULD YOU",
+        "PLAY KAROO?"
+      ],
+      "card": "OP18-001",
+      "bottom": [
+        "Build it in OP TCG: Deck Builder"
+      ]
+    },
+    {
+      "layout": "scan",
+      "headline": [
+        "SCAN YOUR CARDS",
+        "WITH YOUR PHONE CAMERA"
+      ],
+      "card": "OP18-001",
+      "bottom": [
+        "FREE APP · LINK IN OUR BIO",
+        "Tap @optcgdeckbuilder"
+      ]
+    }
+  ]
+}
