@@ -1,0 +1,176 @@
+{
+  "background": "OP18-079",
+  "slides": [
+    {
+      "layout": "hero",
+      "headline": "SPANDAM",
+      "card": "OP18-079",
+      "bottom": [
+        "OFFICIAL DECK · BLACK/YELLOW",
+        "A [Trigger] deck that shuts down their board"
+      ]
+    },
+    {
+      "layout": "grid",
+      "headline": "DECKLIST",
+      "cards": [
+        [
+          "OP18-079",
+          "1"
+        ],
+        [
+          "OP18-105",
+          "4"
+        ],
+        [
+          "OP18-108",
+          "4"
+        ],
+        [
+          "OP18-110",
+          "4"
+        ],
+        [
+          "OP17-109",
+          "4"
+        ],
+        [
+          "EB04-058",
+          "4"
+        ],
+        [
+          "OP18-109",
+          "2"
+        ],
+        [
+          "OP18-100",
+          "4"
+        ],
+        [
+          "OP18-103",
+          "4"
+        ],
+        [
+          "OP18-098",
+          "1"
+        ],
+        [
+          "OP18-099",
+          "4"
+        ],
+        [
+          "OP18-104",
+          "1"
+        ],
+        [
+          "OP18-106",
+          "1"
+        ],
+        [
+          "OP18-111",
+          "1"
+        ],
+        [
+          "OP18-112",
+          "1"
+        ],
+        [
+          "OP16-119",
+          "3"
+        ],
+        [
+          "OP18-113",
+          "4"
+        ],
+        [
+          "OP18-116",
+          "2"
+        ],
+        [
+          "OP18-117",
+          "2"
+        ]
+      ],
+      "bottom": [
+        "Official list · December 4, 2026",
+        "Leader + 50 cards"
+      ]
+    },
+    {
+      "layout": "fan",
+      "headline": "KEY CARDS",
+      "cards": [
+        "OP18-100",
+        "OP18-099",
+        "OP18-113"
+      ],
+      "bottom": [
+        "Kalifa · Kaku · Rob Lucci"
+      ]
+    },
+    {
+      "layout": "panel",
+      "headline": "GAME PLAN",
+      "card": "OP18-079",
+      "rows": [
+        [
+          "EARLY",
+          "With 2+ DON!!, your Leader adds to your Life, so more [Trigger] effects go off."
+        ],
+        [
+          "MID",
+          "Kalifa and Kaku put CP cards with strong Triggers into your Life face-up."
+        ],
+        [
+          "LATE",
+          "Rob Lucci (OP18-113) trashes 1 of their Life cards on play, with 10000 power."
+        ]
+      ]
+    },
+    {
+      "layout": "price",
+      "headline": "BUILD COST",
+      "rows": [
+        {
+          "card": "EB04-058",
+          "name": "Borsalino",
+          "sub": "EB04-058 · x4 · $25.73 each",
+          "price": "$102.92"
+        },
+        {
+          "card": "OP16-119",
+          "name": "Teach",
+          "sub": "OP16-119 · x3 · $28.71 each",
+          "price": "$86.13"
+        },
+        {
+          "card": "OP17-109",
+          "name": "Charlotte Pudding",
+          "sub": "OP17-109 · x4 · $2.24 each",
+          "price": "$8.96"
+        },
+        {
+          "card": "OP18-113",
+          "name": "Rob Lucci",
+          "sub": "OP18-113 · x4 · $0.84 each",
+          "price": "$3.36"
+        }
+      ],
+      "bottom": [
+        "FULL DECK ≈ $208.09",
+        "Cheapest prints · TCGplayer · Dec 20, 2026"
+      ]
+    },
+    {
+      "layout": "cta",
+      "headline": [
+        "WOULD YOU",
+        "PLAY SPANDAM?"
+      ],
+      "card": "OP18-079",
+      "bottom": [
+        "Build it in OP TCG: Deck Builder"
+      ]
+    }
+  ]
+}

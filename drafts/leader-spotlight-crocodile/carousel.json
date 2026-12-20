@@ -1,0 +1,91 @@
+{
+  "logo": "../../Untitled design (3).png",
+  "series": "LEADER SPOTLIGHT #01",
+  "accent": "#F2B544",
+  "handle": "@optcgdeckbuilder",
+  "slides": [
+    {
+      "kind": "hero",
+      "label": "LEADER SPOTLIGHT #01",
+      "headline": [
+        "IS CROCODILE",
+        "WORTH PLAYING?"
+      ],
+      "art": [
+        "../../assets/st38/leader.webp"
+      ],
+      "line": "One minute: what he does and how he plays."
+    },
+    {
+      "kind": "facts",
+      "label": "THE LEADER / ST38-001",
+      "headline": [
+        "CROCODILE'S",
+        "PLAYBOOK"
+      ],
+      "art": [
+        "../../assets/st38/leader.webp"
+      ],
+      "tag": "BLUE / BLACK",
+      "blocks": [
+        {
+          "label": "WHEN ATTACKING",
+          "lines": [
+            "Trash 1 card from your hand to draw 1."
+          ]
+        },
+        {
+          "label": "MAIN / ONCE PER TURN",
+          "lines": [
+            "K.O. one of your Baroque Works characters with base cost 3+ to draw 1."
+          ]
+        }
+      ],
+      "line": "He turns your own K.O.s into card draw."
+    },
+    {
+      "kind": "facts",
+      "label": "HOW HE PLAYS",
+      "headline": [
+        "ONE K.O.,",
+        "THREE DRAWS"
+      ],
+      "art": [
+        "../../assets/st38/valentine.png"
+      ],
+      "blocks": [
+        {
+          "label": "1 / USE CROCODILE",
+          "lines": [
+            "K.O. your Miss Valentine to draw 1."
+          ]
+        },
+        {
+          "label": "2 / TRIGGER ON K.O.",
+          "lines": [
+            "Miss Valentine draws you 2 more cards."
+          ]
+        }
+      ],
+      "line": "Choose a character with an On K.O. effect."
+    },
+    {
+      "kind": "cta",
+      "label": "YOUR TURN",
+      "headline": [
+        "WOULD YOU",
+        "PLAY HIM?"
+      ],
+      "body": [
+        "Drop your favorite",
+        "Leader in the comments."
+      ],
+      "button": "Save this for later",
+      "art": [
+        "../../assets/st38/leader.webp"
+      ],
+      "source": "Source: official English OPCG site (verify date before posting)",
+      "line": "Tell us your favorite Leader below."
+    }
+  ]
+}

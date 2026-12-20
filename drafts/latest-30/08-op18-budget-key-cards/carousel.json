@@ -1,0 +1,86 @@
+{
+  "background": "OP18-113",
+  "slides": [
+    {
+      "layout": "hero",
+      "headline": [
+        "OP-18 UNDER $1"
+      ],
+      "card": "OP18-113",
+      "bottom": [
+        "KEY CARDS ON A BUDGET",
+        "Strong cards from the new decks"
+      ]
+    },
+    {
+      "layout": "price",
+      "headline": "UNDER $1 EACH",
+      "rows": [
+        {
+          "card": "OP18-011",
+          "name": "Nefeltari Vivi",
+          "sub": "Karoo deck early play",
+          "price": "$0.90"
+        },
+        {
+          "card": "OP18-113",
+          "name": "Rob Lucci",
+          "sub": "Spandam deck finisher",
+          "price": "$0.84"
+        },
+        {
+          "card": "OP18-034",
+          "name": "Franky",
+          "sub": "Luffy + Franky decks",
+          "price": "$0.76"
+        },
+        {
+          "card": "OP18-100",
+          "name": "Kalifa",
+          "sub": "Spandam deck key card",
+          "price": "$0.61"
+        },
+        {
+          "card": "OP18-065",
+          "name": "Saint Gunko",
+          "sub": "Gunko deck Blocker",
+          "price": "$0.58"
+        }
+      ],
+      "bottom": [
+        "Regular prints · TCGplayer · Dec 20, 2026",
+        "A playset of 4 costs under $4"
+      ]
+    },
+    {
+      "layout": "panel",
+      "headline": "WHY THEY MATTER",
+      "card": "OP18-113",
+      "rows": [
+        [
+          "ROB LUCCI",
+          "Trashes 1 of their Life cards on play, and again when K.O.'d."
+        ],
+        [
+          "KALIFA",
+          "Puts a CP card with a strong [Trigger] into your Life face-up."
+        ],
+        [
+          "FRANKY",
+          "Plays a Straw Hat or Franky Family card from your hand."
+        ]
+      ]
+    },
+    {
+      "layout": "cta",
+      "headline": [
+        "BUDGET DECKS",
+        "STILL WIN"
+      ],
+      "card": "OP18-100",
+      "bottom": [
+        "Build it in OP TCG: Deck Builder"
+      ]
+    }
+  ]
+}

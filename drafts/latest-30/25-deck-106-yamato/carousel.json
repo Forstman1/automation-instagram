@@ -1,0 +1,156 @@
+{
+  "background": "OP16-079",
+  "slides": [
+    {
+      "layout": "hero",
+      "headline": "YAMATO",
+      "card": "OP16-079",
+      "bottom": [
+        "OFFICIAL DECK · BLACK",
+        "Replay Wano Characters from the trash"
+      ]
+    },
+    {
+      "layout": "grid",
+      "headline": "DECKLIST",
+      "cards": [
+        [
+          "OP16-079",
+          "1"
+        ],
+        [
+          "OP16-091",
+          "4"
+        ],
+        [
+          "OP16-092",
+          "4"
+        ],
+        [
+          "OP16-087",
+          "4"
+        ],
+        [
+          "OP16-088",
+          "2"
+        ],
+        [
+          "OP16-095",
+          "4"
+        ],
+        [
+          "OP16-082",
+          "4"
+        ],
+        [
+          "OP16-094",
+          "4"
+        ],
+        [
+          "OP16-084",
+          "4"
+        ],
+        [
+          "OP16-098",
+          "4"
+        ],
+        [
+          "OP16-096",
+          "4"
+        ],
+        [
+          "OP16-097",
+          "4"
+        ],
+        [
+          "OP16-085",
+          "4"
+        ],
+        [
+          "OP16-099",
+          "4"
+        ]
+      ],
+      "bottom": [
+        "Official list · June 12, 2026",
+        "Leader + 50 cards"
+      ]
+    },
+    {
+      "layout": "fan",
+      "headline": "KEY CARDS",
+      "cards": [
+        "OP16-098",
+        "OP16-084",
+        "OP16-085"
+      ],
+      "bottom": [
+        "Yamato · Momonosuke 084 · Momonosuke 085"
+      ]
+    },
+    {
+      "layout": "panel",
+      "headline": "GAME PLAN",
+      "card": "OP16-079",
+      "rows": [
+        [
+          "EARLY",
+          "Characters you play from your trash gain [Rush]. Nami and Robin help fill the trash."
+        ],
+        [
+          "MID",
+          "Yamato (OP16-098) swaps itself for an 8-cost Yamato from your trash, which gets Rush."
+        ],
+        [
+          "LATE",
+          "At 9+ DON!!, Momonosuke swaps for the 9-cost Momonosuke, who replays a Wano Character."
+        ]
+      ]
+    },
+    {
+      "layout": "price",
+      "headline": "BUILD COST",
+      "rows": [
+        {
+          "card": "OP16-098",
+          "name": "Yamato",
+          "sub": "OP16-098 · x4 · $0.55 each",
+          "price": "$2.20"
+        },
+        {
+          "card": "OP16-082",
+          "name": "Kin'emon",
+          "sub": "OP16-082 · x4 · $0.44 each",
+          "price": "$1.76"
+        },
+        {
+          "card": "OP16-091",
+          "name": "Nami",
+          "sub": "OP16-091 · x4 · $0.34 each",
+          "price": "$1.36"
+        },
+        {
+          "card": "OP16-096",
+          "name": "Yamato",
+          "sub": "OP16-096 · x4 · $0.24 each",
+          "price": "$0.96"
+        }
+      ],
+      "bottom": [
+        "FULL DECK ≈ $11.52",
+        "Cheapest prints · TCGplayer · Dec 20, 2026"
+      ]
+    },
+    {
+      "layout": "cta",
+      "headline": [
+        "WOULD YOU",
+        "PLAY YAMATO?"
+      ],
+      "card": "OP16-079",
+      "bottom": [
+        "Build it in OP TCG: Deck Builder"
+      ]
+    }
+  ]
+}

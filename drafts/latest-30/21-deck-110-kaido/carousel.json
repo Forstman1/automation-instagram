@@ -1,0 +1,160 @@
+{
+  "background": "OP17-058",
+  "slides": [
+    {
+      "layout": "hero",
+      "headline": "KAIDO",
+      "card": "OP17-058",
+      "bottom": [
+        "OFFICIAL DECK · PURPLE",
+        "Ramp DON!! and drop giants"
+      ]
+    },
+    {
+      "layout": "grid",
+      "headline": "DECKLIST",
+      "cards": [
+        [
+          "OP17-058",
+          "1"
+        ],
+        [
+          "EB04-032",
+          "4"
+        ],
+        [
+          "OP17-075",
+          "4"
+        ],
+        [
+          "OP17-068",
+          "4"
+        ],
+        [
+          "OP17-073",
+          "4"
+        ],
+        [
+          "OP17-074",
+          "4"
+        ],
+        [
+          "EB04-031",
+          "4"
+        ],
+        [
+          "OP17-060",
+          "4"
+        ],
+        [
+          "OP17-061",
+          "4"
+        ],
+        [
+          "OP17-065",
+          "3"
+        ],
+        [
+          "OP17-069",
+          "3"
+        ],
+        [
+          "OP17-062",
+          "4"
+        ],
+        [
+          "OP17-063",
+          "4"
+        ],
+        [
+          "OP17-076",
+          "2"
+        ],
+        [
+          "OP17-078",
+          "2"
+        ]
+      ],
+      "bottom": [
+        "Official list · August 28, 2026",
+        "Leader + 50 cards"
+      ]
+    },
+    {
+      "layout": "fan",
+      "headline": "KEY CARDS",
+      "cards": [
+        "OP17-060",
+        "EB04-031",
+        "OP17-062"
+      ],
+      "bottom": [
+        "Ulti & Page One · King · Kaido"
+      ]
+    },
+    {
+      "layout": "panel",
+      "headline": "GAME PLAN",
+      "card": "OP17-058",
+      "rows": [
+        [
+          "EARLY",
+          "Give DON!! to Leader Kaido early. Yamato and Queen help you ramp DON!!."
+        ],
+        [
+          "MID",
+          "Ulti & Page One adds 1 active DON!! and K.O.s a 3000-power Character. King adds 2 DON!!."
+        ],
+        [
+          "LATE",
+          "Kaido (OP17-062) keeps making active DON!! and is a 12000-power [Blocker]."
+        ]
+      ]
+    },
+    {
+      "layout": "price",
+      "headline": "BUILD COST",
+      "rows": [
+        {
+          "card": "OP17-074",
+          "name": "Yamato",
+          "sub": "OP17-074 · x4 · $0.98 each",
+          "price": "$3.92"
+        },
+        {
+          "card": "EB04-032",
+          "name": "Queen",
+          "sub": "EB04-032 · x4 · $0.61 each",
+          "price": "$2.44"
+        },
+        {
+          "card": "OP17-062",
+          "name": "Kaido",
+          "sub": "OP17-062 · x4 · $0.40 each",
+          "price": "$1.60"
+        },
+        {
+          "card": "OP17-063",
+          "name": "Kaido",
+          "sub": "OP17-063 · x4 · $0.31 each",
+          "price": "$1.24"
+        }
+      ],
+      "bottom": [
+        "FULL DECK ≈ $13.22",
+        "Cheapest prints · TCGplayer · Dec 20, 2026"
+      ]
+    },
+    {
+      "layout": "cta",
+      "headline": [
+        "WOULD YOU",
+        "PLAY KAIDO?"
+      ],
+      "card": "OP17-058",
+      "bottom": [
+        "Build it in OP TCG: Deck Builder"
+      ]
+    }
+  ]
+}
