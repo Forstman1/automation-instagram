@@ -1,0 +1,82 @@
+{
+  "background": "EB04-058",
+  "slides": [
+    {
+      "layout": "hero",
+      "headline": [
+        "PRICIEST",
+        "STAPLES"
+      ],
+      "card": "EB04-058",
+      "bottom": [
+        "THE CARDS THAT COST THE MOST",
+        "Even in their cheapest print"
+      ]
+    },
+    {
+      "layout": "price",
+      "headline": "PER COPY",
+      "rows": [
+        {
+          "card": "OP15-078",
+          "name": "Mamaragan",
+          "sub": "Sengoku deck",
+          "price": "$30.52"
+        },
+        {
+          "card": "OP16-119",
+          "name": "Marshall.D.Teach",
+          "sub": "Teach + Spandam decks",
+          "price": "$28.71"
+        },
+        {
+          "card": "EB04-058",
+          "name": "Borsalino",
+          "sub": "Bonney, Robin, Spandam decks",
+          "price": "$25.73"
+        },
+        {
+          "card": "EB04-007",
+          "name": "Roronoa Zoro",
+          "sub": "Bonney deck",
+          "price": "$17.71"
+        },
+        {
+          "card": "EB03-024",
+          "name": "Nefeltari Vivi",
+          "sub": "Karoo deck",
+          "price": "$15.85"
+        }
+      ],
+      "bottom": [
+        "Cheapest print of each card",
+        "TCGplayer market · Dec 20, 2026"
+      ]
+    },
+    {
+      "layout": "tag",
+      "headline": "BORSALINO",
+      "card": "EB04-058",
+      "kicker": "EB04-058 · IN 3 OFFICIAL DECKS",
+      "price": "$102.92",
+      "lines": [
+        "That's the price of a playset (4 copies).",
+        "Bonney, Robin and Spandam decks all run 4."
+      ],
+      "bottom": [
+        "Buy once, use in 3 decks"
+      ]
+    },
+    {
+      "layout": "cta",
+      "headline": [
+        "WHICH CARD",
+        "SHOULD WE TRACK?"
+      ],
+      "card": "OP16-119",
+      "bottom": [
+        "Build decks in OP TCG: Deck Builder"
+      ]
+    }
+  ]
+}

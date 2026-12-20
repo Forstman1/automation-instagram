@@ -1,0 +1,94 @@
+{
+  "background": "OP18-021_p1",
+  "slides": [
+    {
+      "layout": "hero",
+      "headline": [
+        "OP-18",
+        "LEADER ALT ARTS"
+      ],
+      "card": "OP18-021_p1",
+      "bottom": [
+        "6 NEW LEADERS",
+        "Regular prints cost pennies. Alt arts do not."
+      ]
+    },
+    {
+      "layout": "price",
+      "headline": "ALT ART PRICES",
+      "rows": [
+        {
+          "card": "OP18-060_p1",
+          "name": "Saint Gunko",
+          "sub": "OP18-060 · regular $0.13",
+          "price": "$45.21"
+        },
+        {
+          "card": "OP18-041_p1",
+          "name": "Ms. All Sunday",
+          "sub": "OP18-041 · regular $0.13",
+          "price": "$43.63"
+        },
+        {
+          "card": "OP18-021_p1",
+          "name": "Franky",
+          "sub": "OP18-021 · regular $0.09",
+          "price": "$41.04"
+        },
+        {
+          "card": "OP18-022_p1",
+          "name": "Luffy",
+          "sub": "OP18-022 · regular $0.11",
+          "price": "$25.58"
+        },
+        {
+          "card": "OP18-001_p1",
+          "name": "Karoo",
+          "sub": "OP18-001 · regular $0.09",
+          "price": "$22.36"
+        },
+        {
+          "card": "OP18-079_p1",
+          "name": "Spandam",
+          "sub": "OP18-079 · regular $0.11",
+          "price": "$21.54"
+        }
+      ],
+      "bottom": [
+        "TCGplayer market · Dec 20, 2026",
+        "Regular prints are all $0.09 to $0.13"
+      ]
+    },
+    {
+      "layout": "versions",
+      "headline": "FRANKY",
+      "cards": [
+        [
+          "OP18-021",
+          "REGULAR",
+          "$0.09"
+        ],
+        [
+          "OP18-021_p1",
+          "ALT ART",
+          "$41.04"
+        ]
+      ],
+      "bottom": [
+        "Same Leader, same effect",
+        "You only pay for the art"
+      ]
+    },
+    {
+      "layout": "cta",
+      "headline": [
+        "WHICH ART",
+        "IS YOUR FAVORITE?"
+      ],
+      "card": "OP18-060_p1",
+      "bottom": [
+        "Build decks in OP TCG: Deck Builder"
+      ]
+    }
+  ]
+}

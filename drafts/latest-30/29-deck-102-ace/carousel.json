@@ -1,0 +1,156 @@
+{
+  "background": "OP16-001",
+  "slides": [
+    {
+      "layout": "hero",
+      "headline": "ACE",
+      "card": "OP16-001",
+      "bottom": [
+        "OFFICIAL DECK · RED",
+        "Give your big Characters [Rush]"
+      ]
+    },
+    {
+      "layout": "grid",
+      "headline": "DECKLIST",
+      "cards": [
+        [
+          "OP16-001",
+          "1"
+        ],
+        [
+          "OP13-007",
+          "4"
+        ],
+        [
+          "OP13-016",
+          "4"
+        ],
+        [
+          "OP16-010",
+          "4"
+        ],
+        [
+          "OP16-015",
+          "4"
+        ],
+        [
+          "OP16-017",
+          "4"
+        ],
+        [
+          "OP16-118",
+          "4"
+        ],
+        [
+          "OP16-011",
+          "4"
+        ],
+        [
+          "OP16-014",
+          "4"
+        ],
+        [
+          "OP16-016",
+          "2"
+        ],
+        [
+          "OP16-004",
+          "4"
+        ],
+        [
+          "OP16-003",
+          "4"
+        ],
+        [
+          "OP16-005",
+          "4"
+        ],
+        [
+          "OP16-021",
+          "4"
+        ]
+      ],
+      "bottom": [
+        "Official list · June 12, 2026",
+        "Leader + 50 cards"
+      ]
+    },
+    {
+      "layout": "fan",
+      "headline": "KEY CARDS",
+      "cards": [
+        "OP16-015",
+        "OP16-118",
+        "OP16-003"
+      ],
+      "bottom": [
+        "Luffy · Ace · Edward.Newgate"
+      ]
+    },
+    {
+      "layout": "panel",
+      "headline": "GAME PLAN",
+      "card": "OP16-001",
+      "rows": [
+        [
+          "EARLY",
+          "Your Leader gives [Rush] to a Luffy or Whitebeard Pirates Character with 8000+ power."
+        ],
+        [
+          "MID",
+          "Luffy (OP16-015) and Ace (OP16-118) use the big Characters in your hand to defend."
+        ],
+        [
+          "LATE",
+          "At 8+ DON!!, Newgate (OP16-003) hits with 10000 power and gives a rival Character -6000."
+        ]
+      ]
+    },
+    {
+      "layout": "price",
+      "headline": "BUILD COST",
+      "rows": [
+        {
+          "card": "OP16-118",
+          "name": "Ace",
+          "sub": "OP16-118 · x4 · $4.86 each",
+          "price": "$19.44"
+        },
+        {
+          "card": "OP13-007",
+          "name": "Ace & Sabo & Luffy",
+          "sub": "OP13-007 · x4 · $1.12 each",
+          "price": "$4.48"
+        },
+        {
+          "card": "OP16-015",
+          "name": "Luffy",
+          "sub": "OP16-015 · x4 · $0.41 each",
+          "price": "$1.64"
+        },
+        {
+          "card": "OP16-003",
+          "name": "Edward.Newgate",
+          "sub": "OP16-003 · x4 · $0.36 each",
+          "price": "$1.44"
+        }
+      ],
+      "bottom": [
+        "FULL DECK ≈ $31.34",
+        "Cheapest prints · TCGplayer · Dec 20, 2026"
+      ]
+    },
+    {
+      "layout": "cta",
+      "headline": [
+        "WOULD YOU",
+        "PLAY ACE?"
+      ],
+      "card": "OP16-001",
+      "bottom": [
+        "Build it in OP TCG: Deck Builder"
+      ]
+    }
+  ]
+}
