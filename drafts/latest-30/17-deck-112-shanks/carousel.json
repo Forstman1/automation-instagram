@@ -1,0 +1,168 @@
+{
+  "background": "OP17-020",
+  "slides": [
+    {
+      "layout": "hero",
+      "headline": "SHANKS",
+      "card": "OP17-020",
+      "bottom": [
+        "OFFICIAL DECK · GREEN",
+        "Rest their Characters, then lock them"
+      ]
+    },
+    {
+      "layout": "grid",
+      "headline": "DECKLIST",
+      "cards": [
+        [
+          "OP17-020",
+          "1"
+        ],
+        [
+          "OP17-021",
+          "2"
+        ],
+        [
+          "OP17-026",
+          "2"
+        ],
+        [
+          "OP17-032",
+          "4"
+        ],
+        [
+          "OP17-025",
+          "4"
+        ],
+        [
+          "OP17-029",
+          "4"
+        ],
+        [
+          "OP17-033",
+          "4"
+        ],
+        [
+          "OP17-031",
+          "4"
+        ],
+        [
+          "ST32-002",
+          "4"
+        ],
+        [
+          "OP17-027",
+          "4"
+        ],
+        [
+          "OP17-024",
+          "2"
+        ],
+        [
+          "ST16-004",
+          "2"
+        ],
+        [
+          "OP17-022",
+          "4"
+        ],
+        [
+          "ST24-004",
+          "2"
+        ],
+        [
+          "OP17-038",
+          "2"
+        ],
+        [
+          "OP17-036",
+          "2"
+        ],
+        [
+          "OP17-037",
+          "4"
+        ]
+      ],
+      "bottom": [
+        "Official list · August 28, 2026",
+        "Leader + 50 cards"
+      ]
+    },
+    {
+      "layout": "fan",
+      "headline": "KEY CARDS",
+      "cards": [
+        "OP17-031",
+        "OP17-027",
+        "OP17-022"
+      ],
+      "bottom": [
+        "Yasopp · Benn.Beckman · Shanks"
+      ]
+    },
+    {
+      "layout": "panel",
+      "headline": "GAME PLAN",
+      "card": "OP17-020",
+      "rows": [
+        [
+          "EARLY",
+          "Pay 1 DON!! or 1 card: a rested rival Character does not become active in their next Refresh Phase."
+        ],
+        [
+          "MID",
+          "Yasopp draws 1 and rests a rival Character with cost 8 or less."
+        ],
+        [
+          "LATE",
+          "Shanks (OP17-022) rests all their Characters, sets 2 DON!! active and has Rush."
+        ]
+      ]
+    },
+    {
+      "layout": "price",
+      "headline": "BUILD COST",
+      "rows": [
+        {
+          "card": "ST32-002",
+          "name": "Kouzuki Oden",
+          "sub": "ST32-002 · x4 · $4.82 each",
+          "price": "$19.28"
+        },
+        {
+          "card": "OP17-022",
+          "name": "Shanks",
+          "sub": "OP17-022 · x4 · $2.64 each",
+          "price": "$10.56"
+        },
+        {
+          "card": "ST16-004",
+          "name": "Shanks",
+          "sub": "ST16-004 · x2 · $2.19 each",
+          "price": "$4.38"
+        },
+        {
+          "card": "ST24-004",
+          "name": "Law & Bepo",
+          "sub": "ST24-004 · x2 · $1.21 each",
+          "price": "$2.42"
+        }
+      ],
+      "bottom": [
+        "FULL DECK ≈ $42.37",
+        "Cheapest prints · TCGplayer · Dec 20, 2026"
+      ]
+    },
+    {
+      "layout": "cta",
+      "headline": [
+        "WOULD YOU",
+        "PLAY SHANKS?"
+      ],
+      "card": "OP17-020",
+      "bottom": [
+        "Build it in OP TCG: Deck Builder"
+      ]
+    }
+  ]
+}

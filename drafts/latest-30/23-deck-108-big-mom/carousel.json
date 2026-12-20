@@ -1,0 +1,156 @@
+{
+  "background": "OP17-099",
+  "slides": [
+    {
+      "layout": "hero",
+      "headline": "BIG MOM",
+      "card": "OP17-099",
+      "bottom": [
+        "OFFICIAL DECK · YELLOW",
+        "\"Your hand or your Life!\" [Trigger] deck"
+      ]
+    },
+    {
+      "layout": "grid",
+      "headline": "DECKLIST",
+      "cards": [
+        [
+          "OP17-099",
+          "1"
+        ],
+        [
+          "OP17-113",
+          "4"
+        ],
+        [
+          "OP17-104",
+          "4"
+        ],
+        [
+          "OP17-107",
+          "4"
+        ],
+        [
+          "OP17-109",
+          "4"
+        ],
+        [
+          "OP17-111",
+          "4"
+        ],
+        [
+          "ST20-003",
+          "4"
+        ],
+        [
+          "OP17-102",
+          "4"
+        ],
+        [
+          "OP17-106",
+          "4"
+        ],
+        [
+          "OP17-103",
+          "4"
+        ],
+        [
+          "OP17-114",
+          "4"
+        ],
+        [
+          "OP17-110",
+          "4"
+        ],
+        [
+          "OP17-112",
+          "4"
+        ],
+        [
+          "OP17-115",
+          "2"
+        ]
+      ],
+      "bottom": [
+        "Official list · August 28, 2026",
+        "Leader + 50 cards"
+      ]
+    },
+    {
+      "layout": "fan",
+      "headline": "KEY CARDS",
+      "cards": [
+        "OP17-104",
+        "OP17-106",
+        "OP17-112"
+      ],
+      "bottom": [
+        "Charlotte Cracker · Charlotte Smoothie · Charlotte Linlin"
+      ]
+    },
+    {
+      "layout": "panel",
+      "headline": "GAME PLAN",
+      "card": "OP17-099",
+      "rows": [
+        [
+          "EARLY",
+          "Play 4000-power Big Mom Pirates with [Trigger] from hand and Life. Pudding is a strong opener."
+        ],
+        [
+          "MID",
+          "Cracker and Smoothie rest DON!! to add to your Life, for more Trigger chances."
+        ],
+        [
+          "LATE",
+          "Linlin (OP17-112) makes those 4000-power Trigger Characters 8000 base power on your turn."
+        ]
+      ]
+    },
+    {
+      "layout": "price",
+      "headline": "BUILD COST",
+      "rows": [
+        {
+          "card": "OP17-109",
+          "name": "Charlotte Pudding",
+          "sub": "OP17-109 · x4 · $2.24 each",
+          "price": "$8.96"
+        },
+        {
+          "card": "OP17-112",
+          "name": "Charlotte Linlin",
+          "sub": "OP17-112 · x4 · $0.93 each",
+          "price": "$3.72"
+        },
+        {
+          "card": "OP17-114",
+          "name": "Sweet 3 Generals",
+          "sub": "OP17-114 · x4 · $0.29 each",
+          "price": "$1.16"
+        },
+        {
+          "card": "OP17-107",
+          "name": "Charlotte Daifuku",
+          "sub": "OP17-107 · x4 · $0.18 each",
+          "price": "$0.72"
+        }
+      ],
+      "bottom": [
+        "FULL DECK ≈ $18.55",
+        "Cheapest prints · TCGplayer · Dec 20, 2026"
+      ]
+    },
+    {
+      "layout": "cta",
+      "headline": [
+        "WOULD YOU",
+        "PLAY BIG MOM?"
+      ],
+      "card": "OP17-099",
+      "bottom": [
+        "Build it in OP TCG: Deck Builder"
+      ]
+    }
+  ]
+}

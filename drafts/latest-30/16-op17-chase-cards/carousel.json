@@ -1,0 +1,94 @@
+{
+  "background": "OP17-118_p2",
+  "slides": [
+    {
+      "layout": "hero",
+      "headline": [
+        "OP-17",
+        "CHASE CARDS"
+      ],
+      "card": "OP17-118_p2",
+      "bottom": [
+        "THE WORLD'S STRONGEST WARRIORS",
+        "The top prices right now"
+      ]
+    },
+    {
+      "layout": "price",
+      "headline": "TOP 5",
+      "rows": [
+        {
+          "card": "OP17-118_p2",
+          "name": "Rocks.D.Xebec",
+          "sub": "OP17-118 · manga art",
+          "price": "$6,100"
+        },
+        {
+          "card": "OP17-022_p2",
+          "name": "Shanks",
+          "sub": "OP17-022 · manga art",
+          "price": "$1,177"
+        },
+        {
+          "card": "OP17-062_p2",
+          "name": "Kaido",
+          "sub": "OP17-062 · manga art",
+          "price": "$889.31"
+        },
+        {
+          "card": "OP17-005_p2",
+          "name": "Edward.Newgate",
+          "sub": "OP17-005 · manga art",
+          "price": "$861.82"
+        },
+        {
+          "card": "OP17-079_p2",
+          "name": "Luffy (Leader)",
+          "sub": "OP17-079 · manga art",
+          "price": "$763.53"
+        }
+      ],
+      "bottom": [
+        "TCGplayer market · Dec 20, 2026",
+        "Single cards, USD"
+      ]
+    },
+    {
+      "layout": "tag",
+      "headline": "#1 XEBEC",
+      "card": "OP17-118_p2",
+      "kicker": "MANGA ART · OP17-118",
+      "price": "$6,100",
+      "lines": [
+        "The finisher of the official Xebec deck.",
+        "Regular print: $8.62"
+      ],
+      "bottom": [
+        "One of the priciest cards in the game"
+      ]
+    },
+    {
+      "layout": "fan",
+      "headline": "THE EMPERORS",
+      "cards": [
+        "OP17-022_p2",
+        "OP17-062_p2",
+        "OP17-005_p2"
+      ],
+      "bottom": [
+        "Shanks · Kaido · Newgate"
+      ]
+    },
+    {
+      "layout": "cta",
+      "headline": [
+        "WHICH MANGA",
+        "ART IS BEST?"
+      ],
+      "card": "OP17-022_p2",
+      "bottom": [
+        "Build decks in OP TCG: Deck Builder"
+      ]
+    }
+  ]
+}
