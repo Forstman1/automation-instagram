@@ -12,6 +12,8 @@ What is a "manga" or "alt art" card? It is the same card with the same effect, p
 
 Which one would you want to pull? 👇
 
+📲 Free deck builder app: link in our bio (@optcgdeckbuilder).
+
 Source: https://onepiece.limitlesstcg.com/cards/OP18-065
 Source: https://onepiece.limitlesstcg.com/cards/OP18-031
 Source: https://onepiece.limitlesstcg.com/cards/OP18-119

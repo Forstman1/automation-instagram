@@ -12,6 +12,8 @@ A reprint is the same card (same number and effect) printed again in a newer set
 
 Which Leader would you pick? 👇
 
+📲 Free deck builder app: link in our bio (@optcgdeckbuilder).
+
 Source: https://onepiece.limitlesstcg.com/cards/OP11-041
 Source: https://onepiece.limitlesstcg.com/cards/EB03-001
 Source: https://onepiece.limitlesstcg.com/cards/OP11-022

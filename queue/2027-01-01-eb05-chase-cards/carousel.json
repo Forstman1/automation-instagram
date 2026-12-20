@@ -96,6 +96,18 @@
       "bottom": [
         "Build decks in OP TCG: Deck Builder"
       ]
+    },
+    {
+      "layout": "scan",
+      "headline": [
+        "SCAN YOUR CARDS",
+        "WITH YOUR PHONE CAMERA"
+      ],
+      "card": "EB05-014_p2",
+      "bottom": [
+        "FREE APP · LINK IN OUR BIO",
+        "Tap @optcgdeckbuilder"
+      ]
     }
   ]
 }

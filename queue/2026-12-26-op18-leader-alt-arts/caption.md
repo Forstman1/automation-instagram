@@ -13,6 +13,8 @@ Alt art = the same card with the same effect, but with special artwork that is m
 
 Which art is your favorite? 👇
 
+📲 Free deck builder app: link in our bio (@optcgdeckbuilder).
+
 Source: https://onepiece.limitlesstcg.com/cards/OP18-060
 Source: https://onepiece.limitlesstcg.com/cards/OP18-041
 Source: https://onepiece.limitlesstcg.com/cards/OP18-021

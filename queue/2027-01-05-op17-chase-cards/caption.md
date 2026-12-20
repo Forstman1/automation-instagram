@@ -12,6 +12,8 @@ The regular Xebec OP17-118 is $8.62. Manga art cards are ultra rare versions wit
 
 Which manga art is the best? 👇
 
+📲 Free deck builder app: link in our bio (@optcgdeckbuilder).
+
 Source: https://onepiece.limitlesstcg.com/cards/OP17-118
 Source: https://onepiece.limitlesstcg.com/cards/OP17-022
 Source: https://onepiece.limitlesstcg.com/cards/OP17-062

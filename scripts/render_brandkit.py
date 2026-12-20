@@ -4,7 +4,7 @@
 Usage: python3 scripts/render_brandkit.py drafts/<folder>/carousel.json
 
 The manifest lists slides; each slide has a layout (hero, grid, fan, panel,
-price, tag, versions, cta). Output goes to media/01.jpg, 02.jpg, ... next to the manifest.
+price, tag, versions, cta, scan). Output goes to media/01.jpg, 02.jpg, ... next to the manifest.
 It never touches queue/ or publishing.
 """
 import json
@@ -25,6 +25,7 @@ KIT = ROOT / "assets" / "brandkit"
 LOGO = Image.open(ROOT / "Untitled design (3).png").convert("RGBA")
 HAND = Image.open(KIT / "swipe-hand.png").convert("RGBA")
 BADGE = Image.open(KIT / "google-play-badge.png").convert("RGBA")
+APP_LOGO = Image.open(KIT / "app-logo.png").convert("RGBA")
 
 
 def anton(size):
@@ -291,7 +292,30 @@ def versions(img, s):
         d.text((x + w // 2, y + 102), cost, font=fit(cost, anton, w - 20, 70, 36), fill=WHITE, anchor="mm")
 
 
-LAYOUTS = {"hero": hero, "grid": grid, "fan": fan, "panel": panel, "price": price, "cta": cta, "tag": tag, "versions": versions}
+def scan(img, s):
+    """App call to action: the post's card in a scanner frame with the app logo."""
+    cw = 470
+    ch = int(cw * 1.396)
+    x, y = (W - cw) // 2, 385
+    paste_card(img, s["card"], x, y, cw)
+    ly = y + int(ch * 0.42)
+    glow = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(glow).rectangle([x - 40, ly - 30, x + cw + 40, ly + 30], fill=(255, 200, 90, 120))
+    img.alpha_composite(glow.filter(ImageFilter.GaussianBlur(18)))
+    d = ImageDraw.Draw(img)
+    d.rectangle([x - 40, ly - 3, x + cw + 40, ly + 3], fill=(255, 214, 120, 255))
+    m, arm, t = 36, 90, 12
+    for cx, cy, sx, sy in [(x - m, y - m, 1, 1), (x + cw + m, y - m, -1, 1), (x - m, y + ch + m, 1, -1), (x + cw + m, y + ch + m, -1, -1)]:
+        d.rectangle([min(cx, cx + sx * arm), min(cy, cy + sy * t), max(cx, cx + sx * arm), max(cy, cy + sy * t)], fill=WHITE)
+        d.rectangle([min(cx, cx + sx * t), min(cy, cy + sy * arm), max(cx, cx + sx * t), max(cy, cy + sy * arm)], fill=WHITE)
+    logo = APP_LOGO.resize((210, 210), Image.LANCZOS)
+    shadow = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    shadow.paste((60, 25, 0, 150), (x + cw - 70, y + ch - 190), logo)
+    img.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(10)))
+    img.alpha_composite(logo, (x + cw - 75, y + ch - 200))
+
+
+LAYOUTS = {"hero": hero, "grid": grid, "fan": fan, "panel": panel, "price": price, "cta": cta, "tag": tag, "versions": versions, "scan": scan}
 
 
 def render(manifest_path):

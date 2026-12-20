@@ -12,6 +12,8 @@ A "playset" means 4 copies, the most you can run of one card.
 
 What's your favorite budget card? 👇
 
+📲 Free deck builder app: link in our bio (@optcgdeckbuilder).
+
 Source: https://onepiece.limitlesstcg.com/cards/OP18-011
 Source: https://onepiece.limitlesstcg.com/cards/OP18-113
 Source: https://onepiece.limitlesstcg.com/cards/OP18-034
