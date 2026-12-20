@@ -15,6 +15,8 @@ New to the game? The Leader is the card that starts on the field and sets your d
 
 Would you play this deck? Tell us below 👇
 
+📲 Free deck builder app: link in our bio (@optcgdeckbuilder).
+
 Source: https://en.onepiece-cardgame.com/feature/deck/deck_115.php
 Prices: TCGplayer market price (USD) as listed on Limitless TCG, checked December 20, 2026. Prices change fast, so they may differ today.
 Fan page, not affiliated with Bandai. Card images from the official ONE PIECE CARD GAME site.

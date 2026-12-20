@@ -12,6 +12,8 @@ A "staple" is a card that shows up in many decks. Buying one playset can cover s
 
 Which card should we track next? 👇
 
+📲 Free deck builder app: link in our bio (@optcgdeckbuilder).
+
 Source: https://onepiece.limitlesstcg.com/cards/OP15-078
 Source: https://onepiece.limitlesstcg.com/cards/OP16-119
 Source: https://onepiece.limitlesstcg.com/cards/EB04-058

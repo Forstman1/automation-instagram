@@ -12,6 +12,8 @@ In each one, just 1 to 3 cards make up most of the price.
 
 Would you pay that for a deck? 👇
 
+📲 Free deck builder app: link in our bio (@optcgdeckbuilder).
+
 Source: https://en.onepiece-cardgame.com/feature/deck/deck_101.php
 Source: https://en.onepiece-cardgame.com/feature/deck/deck_120.php
 Source: https://en.onepiece-cardgame.com/feature/deck/deck_114.php

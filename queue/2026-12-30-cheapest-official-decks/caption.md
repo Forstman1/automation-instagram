@@ -12,6 +12,8 @@ Perfect if you want a full, tested deck without spending much.
 
 Which would be your first deck? 👇
 
+📲 Free deck builder app: link in our bio (@optcgdeckbuilder).
+
 Source: https://en.onepiece-cardgame.com/feature/deck/deck_106.php
 Source: https://en.onepiece-cardgame.com/feature/deck/deck_110.php
 Source: https://en.onepiece-cardgame.com/feature/deck/deck_108.php

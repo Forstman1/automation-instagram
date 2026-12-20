@@ -11,6 +11,8 @@ The regular Robin Leader EB05-010 is only $0.15. Manga and alt art versions have
 
 Who is your favorite heroine? 👇
 
+📲 Free deck builder app: link in our bio (@optcgdeckbuilder).
+
 Source: https://onepiece.limitlesstcg.com/cards/EB05-055
 Source: https://onepiece.limitlesstcg.com/cards/EB05-010
 Source: https://onepiece.limitlesstcg.com/cards/EB05-014
