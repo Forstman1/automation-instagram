@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render a carousel in the OP TCG News brand-kit style.
 
-Usage: python3 scripts/render_brandkit.py drafts/<folder>/carousel.json
+Usage: python3 scripts/render_brandkit.py queue/<folder>/carousel.json
 
 The manifest lists slides; each slide has a layout (hero, grid, fan, panel,
 <<<<<<< HEAD
@@ -347,5 +347,5 @@ def render(manifest_path):
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
-        sys.exit("Usage: python3 scripts/render_brandkit.py drafts/<folder>/carousel.json")
+        sys.exit("Usage: python3 scripts/render_brandkit.py queue/<folder>/carousel.json")
     render(sys.argv[1])
