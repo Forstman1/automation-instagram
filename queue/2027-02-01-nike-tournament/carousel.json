@@ -1,0 +1,73 @@
+{
+  "background": "P-099-BG",
+  "theme": "PURPLE",
+  "slides": [
+    {
+      "layout": "cover",
+      "cards": [
+        "P-099",
+        "NIKE-DON"
+      ],
+      "kicker": "ONE PIECE CARD GAME",
+      "headline": "NIKE COLLABORATION",
+      "sub": "TOURNAMENT STARTS TODAY"
+    },
+    {
+      "layout": "facts",
+      "headline": "THE DETAILS",
+      "rows": [
+        [
+          "WHEN",
+          "February 1 to April 30, 2027"
+        ],
+        [
+          "BRING",
+          "Your favorite deck and your Nike sneakers."
+        ],
+        [
+          "WHERE",
+          "Local game stores. Find one on Bandai TCG+. Spots are first come, first served."
+        ]
+      ],
+      "note": null
+    },
+    {
+      "layout": "show",
+      "headline": "YOU GET",
+      "items": [
+        [
+          "P-099",
+          "PROMO LUFFY",
+          "P-099 Monkey.D.Luffy"
+        ],
+        [
+          "NIKE-DON",
+          "NIKE DON!!",
+          "A special energy card"
+        ]
+      ],
+      "bottom": [
+        "Participation prizes"
+      ]
+    },
+    {
+      "layout": "facts",
+      "headline": "NEXT SIGN-UPS",
+      "rows": [
+        [
+          "MARCH EVENTS",
+          "Registration opens February 18"
+        ],
+        [
+          "APRIL EVENTS",
+          "Registration opens March 18"
+        ],
+        [
+          "TIME",
+          "11:00 AM PST / 2:00 PM EST / 7:00 PM GMT"
+        ]
+      ],
+      "note": "Which sneakers are you bringing?"
+    }
+  ]
+}

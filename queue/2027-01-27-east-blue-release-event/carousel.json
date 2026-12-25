@@ -1,0 +1,71 @@
+{
+  "background": "EB02-017",
+  "theme": "GREEN",
+  "slides": [
+    {
+      "layout": "cover",
+      "art": "EB02-017",
+      "focus": 0.0,
+      "kicker": "EAST BLUE \u00b7 EB-06",
+      "headline": "RELEASE EVENT",
+      "sub": "JAN 29 TO FEB 4"
+    },
+    {
+      "layout": "facts",
+      "headline": "THE DETAILS",
+      "rows": [
+        [
+          "WHEN",
+          "January 29 to February 4, 2027"
+        ],
+        [
+          "WHERE",
+          "Your local game store. Find one on the Bandai TCG+ app."
+        ],
+        [
+          "FORMAT",
+          "The store picks: Sealed (build from packs) or Constructed Standard (bring a deck)."
+        ]
+      ],
+      "note": null
+    },
+    {
+      "layout": "show",
+      "headline": "NAMI PRIZES",
+      "items": [
+        [
+          "EB02-017_prize",
+          "PLAY",
+          "Nami for taking part"
+        ],
+        [
+          "EB02-017_win",
+          "WIN",
+          "Silver foil and gold stamp"
+        ]
+      ],
+      "bottom": [
+        "EB02-017 Nami"
+      ]
+    },
+    {
+      "layout": "facts",
+      "headline": "HOW TO JOIN",
+      "rows": [
+        [
+          "1. GET AN ID",
+          "You need a Bandai Namco ID to register on TCG+."
+        ],
+        [
+          "2. APPLY",
+          "Applications opened January 15, 2027 on TCG+."
+        ],
+        [
+          "3. CHECK",
+          "Stores handle sign-ups differently, so confirm with yours."
+        ]
+      ],
+      "note": "Are you going? Tell us below"
+    }
+  ]
+}

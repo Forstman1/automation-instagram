@@ -18,12 +18,40 @@ export type PublishDeps = {
 
 export type PublishResult = { mediaId?: string; permalink?: string; resumed: boolean };
 
-/** Approved posts whose time has come, oldest first, at most `max` */
-export function selectDue(posts: Post[], now: Date, max: number): Post[] {
-  return posts
+/** A story this late is skipped: "new post" and "N days to go" would be wrong by then */
+const STORY_LIFETIME_MS = 12 * 60 * 60_000;
+
+const isStory = (p: Post) => p.media.type === 'story';
+
+/**
+ * Approved posts whose time has come, oldest first: at most `max` feed posts, then at most one story.
+ * A story with `after` waits until that post is published or is going out in this same run.
+ */
+export function selectDue(posts: Post[], now: Date, max: number, published: ReadonlySet<string> = new Set()): Post[] {
+  const due = posts
     .filter((p) => p.approved && Date.parse(p.scheduledAt) <= now.getTime())
-    .sort((a, b) => Date.parse(a.scheduledAt) - Date.parse(b.scheduledAt) || a.id.localeCompare(b.id))
-    .slice(0, max);
+    .sort((a, b) => Date.parse(a.scheduledAt) - Date.parse(b.scheduledAt) || a.id.localeCompare(b.id));
+  const feed = due.filter((p) => !isStory(p)).slice(0, max);
+  const going = new Set([...published, ...feed.map((p) => p.id)]);
+  const story = due.find(
+    (p) =>
+      p.media.type === 'story' &&
+      now.getTime() - Date.parse(p.scheduledAt) <= STORY_LIFETIME_MS &&
+      (!p.media.after || going.has(p.media.after)),
+  );
+  return story ? [...feed, story] : feed;
+}
+
+/**
+ * Seconds until the next approved post is due, or null if none is due within the window.
+ * Overdue posts don't count: the publish step that follows the wait picks them up.
+ */
+export function secondsUntilNextDue(posts: Post[], now: Date, windowSeconds: number): number | null {
+  const waits = posts
+    .filter((p) => p.approved)
+    .map((p) => Math.ceil((Date.parse(p.scheduledAt) - now.getTime()) / 1000))
+    .filter((s) => s > 0 && s <= windowSeconds);
+  return waits.length ? Math.min(...waits) : null;
 }
 
 export async function publishPost(post: Post, deps: PublishDeps): Promise<PublishResult> {
@@ -67,6 +95,10 @@ async function createContainer(post: Post, deps: PublishDeps): Promise<string> {
   const caption = fullCaption(post);
 
   switch (post.media.type) {
+    case 'story':
+      return api.createStory(
+        post.media.file.endsWith('.mp4') ? { videoUrl: mediaUrl(post.media.file) } : { imageUrl: mediaUrl(post.media.file) },
+      );
     case 'image':
       return api.createImage({ imageUrl: mediaUrl(post.media.file), caption, altText: post.altText });
     case 'carousel': {

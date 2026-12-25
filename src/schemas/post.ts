@@ -20,6 +20,13 @@ const reelMedia = z.object({
   shareToFeed: z.boolean().default(true),
 });
 
+// A story has no caption. `after` holds it back until that post is really live (for "new post" teasers).
+const storyMedia = z.object({
+  type: z.literal('story'),
+  file: mediaPath,
+  after: z.string().min(1).optional(),
+});
+
 export const postSchema = z
   .object({
     id: z.string().regex(/^\d{4}-\d{2}-\d{2}-[a-z0-9-]+$/, 'id is <YYYY-MM-DD>-<slug>, same as its folder name'),
@@ -27,8 +34,8 @@ export const postSchema = z
     scheduledAt: z.iso.datetime({ offset: true }),
     // Merged posts publish only when approved.
     approved: z.boolean().default(false),
-    media: z.discriminatedUnion('type', [imageMedia, carouselMedia, reelMedia]),
-    caption: z.string().min(1),
+    media: z.discriminatedUnion('type', [imageMedia, carouselMedia, reelMedia, storyMedia]),
+    caption: z.string().default(''),
     hashtags: z
       .array(z.string().regex(/^#[\p{L}\p{N}_]+$/u, 'hashtag must start with # and contain no spaces'))
       .max(INSTAGRAM_LIMITS.hashtagsMax)
@@ -44,6 +51,7 @@ export const postSchema = z
       })
       .optional(),
   })
+  .refine((p) => p.media.type === 'story' || p.caption.length > 0, { message: 'caption is required', path: ['caption'] })
   .refine((p) => fullCaption(p).length <= INSTAGRAM_LIMITS.captionMaxChars, {
     message: `caption + hashtags exceed ${INSTAGRAM_LIMITS.captionMaxChars} characters`,
     path: ['caption'],
@@ -58,6 +66,7 @@ export function fullCaption(post: { caption: string; hashtags: string[] }): stri
 export function mediaFiles(post: Post): string[] {
   switch (post.media.type) {
     case 'image':
+    case 'story':
       return [post.media.file];
     case 'carousel':
       return post.media.files;

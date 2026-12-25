@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import type { Post } from '../schemas/post.js';
 import { InstagramApiError, type ContainerStatus, type InstagramApi } from './instagram.js';
-import { publishPost, selectDue, type InstagramState, type PublishDeps } from './publish-post.js';
+import { publishPost, secondsUntilNextDue, selectDue, type InstagramState, type PublishDeps } from './publish-post.js';
 
 const NOW = new Date('2026-11-10T12:00:00Z');
 
@@ -33,6 +33,10 @@ class FakeApi implements InstagramApi {
   }
   async createCarousel(p: { children: string[]; caption: string }) {
     this.calls.push(`carousel ${p.children.join(',')}`);
+    return this.next('c');
+  }
+  async createStory(p: { imageUrl: string } | { videoUrl: string }) {
+    this.calls.push('videoUrl' in p ? `story video ${p.videoUrl}` : `story ${p.imageUrl}`);
     return this.next('c');
   }
   async createReel(p: { videoUrl: string; coverUrl?: string }) {
@@ -203,5 +207,45 @@ describe('publishPost — flaky network', () => {
     };
     await assert.rejects(publishPost(post(), deps(api)), /Invalid parameter/);
     assert.ok(!api.calls.some((c) => c.startsWith('publish')));
+  });
+});
+
+describe('secondsUntilNextDue', () => {
+  const at = (scheduledAt: string, approved = true) => post({ scheduledAt, approved });
+
+  it('returns the wait for the earliest approved post in the window', () => {
+    const posts = [at('2026-11-10T15:00:00Z'), at('2026-11-10T13:00:00Z'), at('2026-11-10T12:30:00Z', false)];
+    assert.equal(secondsUntilNextDue(posts, NOW, 19_800), 3600);
+  });
+
+  it('ignores overdue posts and posts beyond the window', () => {
+    assert.equal(secondsUntilNextDue([at('2026-11-10T11:00:00Z'), at('2026-11-10T20:00:00Z')], NOW, 19_800), null);
+  });
+});
+
+describe('stories', () => {
+  const story = (after?: string, scheduledAt = '2026-11-10T11:00:00Z') =>
+    post({ id: '2026-11-10-story', scheduledAt, caption: '', hashtags: [], media: { type: 'story', file: 'media/01.jpg', after } });
+
+  it('waits for the post it announces, and never takes a feed slot', () => {
+    assert.deepEqual(selectDue([story('2026-11-09-gone')], NOW, 2), []);
+    assert.equal(selectDue([story('2026-11-09-out')], NOW, 2, new Set(['2026-11-09-out'])).length, 1);
+    assert.deepEqual(selectDue([story('2026-11-02-test'), post()], NOW, 1).map((p) => p.id), ['2026-11-02-test', '2026-11-10-story']);
+  });
+
+  it('is skipped when more than 12 hours late', () => {
+    assert.deepEqual(selectDue([story(undefined, '2026-11-09T23:00:00Z')], NOW, 2), []);
+  });
+
+  it('publishes as a story container', async () => {
+    const api = new FakeApi();
+    await publishPost(story(), deps(api));
+    assert.equal(api.calls[0], 'story https://cdn.test/media/01.jpg');
+  });
+
+  it('sends an mp4 story as a video', async () => {
+    const api = new FakeApi();
+    await publishPost({ ...story(), media: { type: 'story', file: 'media/01.mp4' } }, deps(api));
+    assert.equal(api.calls[0], 'story video https://cdn.test/media/01.mp4');
   });
 });

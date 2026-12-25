@@ -1,0 +1,13 @@
+{
+  "id": "2026-12-26-reel-yamato-deck",
+  "scheduledAt": "2026-12-26T23:00:00+00:00",
+  "approved": true,
+  "media": {
+    "type": "reel",
+    "video": "media/reel.mp4",
+    "cover": "media/cover.jpg",
+    "shareToFeed": true
+  },
+  "caption": "A full official deck for about $11 👀 (prices Dec 25)\nSave this for your first deck. 📌",
+  "hashtags": []
+}

@@ -2,8 +2,9 @@ name: Publish due posts
 
 on:
   schedule:
-    # Hourly at :17 — the top of the hour is when GitHub's scheduler is busiest and delays runs
-    - cron: '17 * * * *'
+    # GitHub starts scheduled runs hours late, so runs start often and then wait for the exact post time.
+    # Off the top of the hour, when GitHub's scheduler is busiest.
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -23,9 +24,19 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # Up to 5.5 h of waiting plus publishing; GitHub's limit for a job is 6 h
+    timeout-minutes: 360
+    # Legs run one after another, so a single run can cover every post time left in the UTC day
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        leg: ${{ fromJSON(inputs.mode == 'dry-run' && '[1]' || '[1,2,3,4,5]') }}
     steps:
+      # The branch tip, not the commit that started the run: an earlier leg or run may have published since
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
 
       - uses: actions/setup-node@v7
         with:
@@ -33,6 +44,29 @@ jobs:
           cache: npm
 
       - run: npm ci
+
+      # Sleeps until the next post's exact time, as long as one is left today (UTC). If it is more than
+      # 5.5 h away, the next leg takes over. The queue is pulled again every 5 minutes, so moving or
+      # unapproving a post takes effect while this run is waiting.
+      - name: Wait for the next post
+        if: github.event_name == 'schedule' || inputs.mode == 'live'
+        env:
+          LEG: ${{ matrix.leg }}
+        run: |
+          end=$(( $(date +%s) + 19800 ))
+          midnight=$(( ($(date +%s) / 86400 + 1) * 86400 ))
+          future=''
+          if [ "$LEG" -gt 1 ]; then future='--future'; fi
+          while [ "$(date +%s)" -lt "$end" ]; do
+            git pull --ff-only --quiet || echo "Could not refresh the queue, will retry"
+            left=$(( midnight - $(date +%s) ))
+            wait=$(npx tsx src/cli/next-due.ts $(( left > 0 ? left : 0 )) $future)
+            [ "$wait" -gt 0 ] || break
+            echo "Next post in ${wait}s"
+            nap=$(( wait < 300 ? wait : 300 ))
+            left=$(( end - $(date +%s) ))
+            sleep $(( nap < left ? nap : (left > 0 ? left : 0) ))
+          done
 
       - name: Publish
         env:

@@ -1,0 +1,13 @@
+{
+  "id": "2027-01-05-reel-48cents-or-2400",
+  "scheduledAt": "2027-01-05T20:00:00+00:00",
+  "approved": true,
+  "media": {
+    "type": "reel",
+    "video": "media/reel.mp4",
+    "cover": "media/cover.jpg",
+    "shareToFeed": true
+  },
+  "caption": "Same card: 48¢ or about $2,400 👀 (prices Dec 25)\nSend this to someone who just opened OP-18. 📤",
+  "hashtags": []
+}

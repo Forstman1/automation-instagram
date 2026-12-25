@@ -1,0 +1,17 @@
+{
+  "style": "versus",
+  "theme": "RED",
+  "art": "OP16-001",
+  "headline": "THIS OR THAT?",
+  "cards": [
+    [
+      "OP16-001",
+      "ACE"
+    ],
+    [
+      "OP16-041",
+      "BUGGY"
+    ]
+  ],
+  "music": "track-2"
+}

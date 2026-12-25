@@ -1,0 +1,13 @@
+{
+  "id": "2027-01-23-reel-deck-rules",
+  "scheduledAt": "2027-01-23T20:00:00+00:00",
+  "approved": true,
+  "media": {
+    "type": "reel",
+    "video": "media/reel.mp4",
+    "cover": "media/cover.jpg",
+    "shareToFeed": true
+  },
+  "caption": "Your first deck: 3 rules.\nBuild yours in our free app: link in bio. 📲",
+  "hashtags": []
+}

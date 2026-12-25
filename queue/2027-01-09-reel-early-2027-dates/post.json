@@ -1,0 +1,13 @@
+{
+  "id": "2027-01-09-reel-early-2027-dates",
+  "scheduledAt": "2027-01-09T13:00:00+00:00",
+  "approved": true,
+  "media": {
+    "type": "reel",
+    "video": "media/reel.mp4",
+    "cover": "media/cover.jpg",
+    "shareToFeed": true
+  },
+  "caption": "3 dates for early 2027 🗓️\nSend this to your crew so they can save up. 📤",
+  "hashtags": []
+}

@@ -1,0 +1,13 @@
+{
+  "id": "2027-01-11-reel-don-basics",
+  "scheduledAt": "2027-01-11T23:00:00+00:00",
+  "approved": true,
+  "media": {
+    "type": "reel",
+    "video": "media/reel.mp4",
+    "cover": "media/cover.jpg",
+    "shareToFeed": true
+  },
+  "caption": "DON!! cards in 20 seconds.\nSave this for your first game. 📌",
+  "hashtags": []
+}
