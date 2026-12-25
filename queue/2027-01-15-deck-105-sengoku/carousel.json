@@ -1,5 +1,6 @@
 {
   "background": "OP16-060",
+  "art": "OP16-060",
   "slides": [
     {
       "layout": "hero",
@@ -95,16 +96,21 @@
       "rows": [
         [
           "EARLY",
-          "Leader: return 8 active DON!! to play 3 Navy Characters (cost 7 or less, different names)."
+          "Leader: return 8 active DON!! to play up to 3 Admiral Characters with different names from your hand."
         ],
         [
           "MID",
-          "Garp and Sengoku (OP16-066) add 2 DON!! at once, so you reach 8 fast."
+          "With a Navy Leader, Sengoku (OP16-066) adds 2 rested DON!!, then draws 2 and trashes 2."
         ],
         [
           "LATE",
-          "Drop Sakazuki, Kuzan and Borsalino together. Each one adds 2 DON!! back."
+          "Sakazuki (OP16-065) rests 1 DON!! to add 2 more DON!! as active, once per turn, if your Leader is Navy."
         ]
+      ],
+      "thumbs": [
+        "OP16-060",
+        "OP16-066",
+        "OP16-065"
       ]
     },
     {

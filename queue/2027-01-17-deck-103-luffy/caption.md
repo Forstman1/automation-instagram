@@ -5,9 +5,9 @@ Race through Impel Down alongside your comrades with this fast-paced prisoner de
 Bandai published this Monkey.D.Luffy recommended deck on June 12, 2026. Here is the full list, the key cards and how it plays.
 
 Game plan:
-• Early: With only Impel Down Characters out, your Leader sets 2 DON!! active. Start with Mr.1 and Mr.2.
+• Early: With only Impel Down Characters out, your Leader sets up to 2 DON!! active, once per turn.
 • Mid: Buggy and Ivankov play extra Characters when they come in.
-• Late: Mr.3 (OP16-056) draws 2 and stops a rival Character (cost 9 or less) from attacking.
+• Late: Mr.3 (OP16-056) trashes itself to draw 2 and stop a rival Character (cost 9 or less) from attacking.
 
 Build cost: about $70.56 for all 51 cards using the cheapest printing of each card. The priciest piece is Mr.3(Galdino) (OP16-056) at $11.76 each.
 

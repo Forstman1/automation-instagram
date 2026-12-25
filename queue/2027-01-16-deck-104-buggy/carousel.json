@@ -1,5 +1,6 @@
 {
   "background": "OP16-041",
+  "art": "OP16-041",
   "slides": [
     {
       "layout": "hero",
@@ -87,11 +88,11 @@
         ],
         [
           "MID",
-          "Crocodile and Miss Olive return your own Characters to hand, which sets off your Leader."
+          "Crocodile returns 1 of your Characters costing 2 or more to hand, then plays an Impel Down Character costing 2 or less."
         ],
         [
           "LATE",
-          "Fill the board, then The Prisoners Are Rioting!! makes every Prisoner 7000 base power."
+          "At 10 DON!!, The Prisoners Are Rioting!! makes every Prisoner 7000 base power this turn."
         ]
       ]
     },

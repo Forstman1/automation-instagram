@@ -5,9 +5,9 @@ A fast-paced deck that uses familial bonds as a beacon to burn through your oppo
 Bandai published this Portgas.D.Ace recommended deck on June 12, 2026. Here is the full list, the key cards and how it plays.
 
 Game plan:
-• Early: Your Leader gives [Rush] to a Luffy or Whitebeard Pirates Character with 8000+ power.
-• Mid: Luffy (OP16-015) and Ace (OP16-118) use the big Characters in your hand to defend.
-• Late: At 8+ DON!!, Newgate (OP16-003) hits with 10000 power and gives a rival Character -6000.
+• Early: Your Leader gives [Rush] to a Monkey.D.Luffy or Whitebeard Pirates Character with 8000+ power, once per turn.
+• Mid: Luffy (OP16-015) trashes an 8000-power Character from hand when you're attacked, dropping itself and your Leader to 7000 base power. Ace (OP16-118) gives 8000-power cards in hand +2000 counter.
+• Late: Edward.Newgate (OP16-003) has 10000 power. On play, reveal 2 cards with 8000 power from hand to give a rival Character -6000 power.
 
 Build cost: about $31.34 for all 51 cards using the cheapest printing of each card. The priciest piece is Ace (OP16-118) at $4.86 each.
 

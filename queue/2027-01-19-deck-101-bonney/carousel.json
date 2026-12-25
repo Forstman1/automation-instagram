@@ -1,5 +1,6 @@
 {
   "background": "EB04-001",
+  "art": "EB04-001",
   "slides": [
     {
       "layout": "hero",
@@ -82,10 +83,10 @@
       "cards": [
         "EB04-058",
         "EB04-054",
-        "EB04-061"
+        "EB04-007"
       ],
       "bottom": [
-        "Borsalino · Bartholomew Kuma · Luffy"
+        "Borsalino · Bartholomew Kuma · Zoro"
       ]
     },
     {
@@ -95,16 +96,21 @@
       "rows": [
         [
           "EARLY",
-          "At 1 Life or less, your Leader has 7000 power on their turn. Gather your low-Life cards."
+          "At 1 Life or less, your Leader gains +2000 power on your opponent's turn."
         ],
         [
           "MID",
-          "Borsalino and Kuma add a card from your deck to your Life when you have 2 or less."
+          "Borsalino and Kuma (EB04-054) add a card from your deck to your Life when you have 2 or less."
         ],
         [
           "LATE",
-          "Zoro and Luffy (EB04) give your Leader +2000 until the end of their next turn."
+          "Zoro (EB04-007) gives your Leader +2000 until the end of your opponent's next End Phase."
         ]
+      ],
+      "thumbs": [
+        "EB04-001",
+        "EB04-058",
+        "EB04-007"
       ]
     },
     {

@@ -1,5 +1,6 @@
 {
   "background": "OP16-022",
+  "art": "OP16-022",
   "slides": [
     {
       "layout": "hero",
@@ -91,7 +92,7 @@
       "rows": [
         [
           "EARLY",
-          "With only Impel Down Characters out, your Leader sets 2 DON!! active. Start with Mr.1 and Mr.2."
+          "With only Impel Down Characters out, your Leader sets up to 2 DON!! active, once per turn."
         ],
         [
           "MID",
@@ -99,7 +100,7 @@
         ],
         [
           "LATE",
-          "Mr.3 (OP16-056) draws 2 and stops a rival Character (cost 9 or less) from attacking."
+          "Mr.3 (OP16-056) trashes itself to draw 2 and stop a rival Character (cost 9 or less) from attacking."
         ]
       ]
     },

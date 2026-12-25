@@ -5,9 +5,9 @@ Introducing Bonney in her Nika form! Seize victory by amping up your Leader's po
 Bandai published this Jewelry Bonney recommended deck on April 3, 2026. Here is the full list, the key cards and how it plays.
 
 Game plan:
-• Early: At 1 Life or less, your Leader has 7000 power on their turn. Gather your low-Life cards.
-• Mid: Borsalino and Kuma add a card from your deck to your Life when you have 2 or less.
-• Late: Zoro and Luffy (EB04) give your Leader +2000 until the end of their next turn.
+• Early: At 1 Life or less, your Leader gains +2000 power on your opponent's turn.
+• Mid: Borsalino and Kuma (EB04-054) add a card from your deck to your Life when you have 2 or less.
+• Late: Zoro (EB04-007) gives your Leader +2000 until the end of your opponent's next End Phase.
 
 Build cost: about $274.90 for all 51 cards using the cheapest printing of each card. The priciest piece is Borsalino (EB04-058) at $25.73 each.
 

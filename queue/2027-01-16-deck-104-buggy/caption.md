@@ -6,8 +6,8 @@ Bandai published this Buggy recommended deck on June 12, 2026. Here is the full 
 
 Game plan:
 • Early: When an Impel Down Character leaves the field, Buggy (with 1 DON!!) plays a Prisoner from hand.
-• Mid: Crocodile and Miss Olive return your own Characters to hand, which sets off your Leader.
-• Late: Fill the board, then The Prisoners Are Rioting!! makes every Prisoner 7000 base power.
+• Mid: Crocodile returns 1 of your Characters costing 2 or more to hand, then plays an Impel Down Character costing 2 or less.
+• Late: At 10 DON!!, The Prisoners Are Rioting!! makes every Prisoner 7000 base power this turn.
 
 Build cost: about $68.48 for all 51 cards using the cheapest printing of each card. The priciest piece is Mr.3(Galdino) (OP16-056) at $11.76 each.
 

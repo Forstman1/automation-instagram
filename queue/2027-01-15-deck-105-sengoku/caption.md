@@ -5,9 +5,9 @@ The Three Admirals stand tall together in this high-cost deck under the command 
 Bandai published this Sengoku recommended deck on June 12, 2026. Here is the full list, the key cards and how it plays.
 
 Game plan:
-• Early: Leader: return 8 active DON!! to play 3 Navy Characters (cost 7 or less, different names).
-• Mid: Garp and Sengoku (OP16-066) add 2 DON!! at once, so you reach 8 fast.
-• Late: Drop Sakazuki, Kuzan and Borsalino together. Each one adds 2 DON!! back.
+• Early: Leader: return 8 active DON!! to play up to 3 Admiral Characters with different names from your hand.
+• Mid: With a Navy Leader, Sengoku (OP16-066) adds 2 rested DON!!, then draws 2 and trashes 2.
+• Late: Sakazuki (OP16-065) rests 1 DON!! to add 2 more DON!! as active, once per turn, if your Leader is Navy.
 
 Build cost: about $127.12 for all 51 cards using the cheapest printing of each card. The priciest piece is Mamaragan (OP15-078) at $30.52 each.
 

@@ -1,5 +1,6 @@
 {
   "background": "OP16-001",
+  "art": "OP16-001",
   "slides": [
     {
       "layout": "hero",
@@ -95,15 +96,15 @@
       "rows": [
         [
           "EARLY",
-          "Your Leader gives [Rush] to a Luffy or Whitebeard Pirates Character with 8000+ power."
+          "Your Leader gives [Rush] to a Monkey.D.Luffy or Whitebeard Pirates Character with 8000+ power, once per turn."
         ],
         [
           "MID",
-          "Luffy (OP16-015) and Ace (OP16-118) use the big Characters in your hand to defend."
+          "Luffy (OP16-015) trashes an 8000-power Character from hand when you're attacked, dropping itself and your Leader to 7000 base power. Ace (OP16-118) gives 8000-power cards in hand +2000 counter."
         ],
         [
           "LATE",
-          "At 8+ DON!!, Newgate (OP16-003) hits with 10000 power and gives a rival Character -6000."
+          "Edward.Newgate (OP16-003) has 10000 power. On play, reveal 2 cards with 8000 power from hand to give a rival Character -6000 power."
         ]
       ]
     },
