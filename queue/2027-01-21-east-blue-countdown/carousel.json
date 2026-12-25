@@ -1,0 +1,51 @@
+{
+  "background": "EB06-KEY",
+  "theme": "BLUE",
+  "slides": [
+    {
+      "layout": "cover",
+      "art": "EB06-KEY",
+      "focus": 0.15,
+      "kicker": "EXTRA BOOSTER \u00b7 EB-06",
+      "headline": "EAST BLUE",
+      "sub": "8 DAYS TO GO"
+    },
+    {
+      "layout": "facts",
+      "headline": "THE BASICS",
+      "rows": [
+        [
+          "RELEASE DATE",
+          "January 29, 2027"
+        ],
+        [
+          "PRICE",
+          "$4.99 per pack (official US list price)"
+        ],
+        [
+          "SET SIZE",
+          "67+1 card types, 12 cards in each pack"
+        ],
+        [
+          "THEME",
+          "Characters from the East Blue, where the adventure began"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "layout": "ask",
+      "headline": [
+        "PACKS, BOX",
+        "OR SINGLES?"
+      ],
+      "cards": [
+        "EB06-PACK"
+      ],
+      "bottom": [
+        "How are you buying East Blue?",
+        "Tell us in the comments"
+      ]
+    }
+  ]
+}

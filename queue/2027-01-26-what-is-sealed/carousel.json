@@ -1,0 +1,66 @@
+{
+  "background": "EB06-KEY",
+  "theme": "BLUE",
+  "slides": [
+    {
+      "layout": "cover",
+      "art": "EB06-LUFFY",
+      "focus": 0.0,
+      "kicker": "BEGINNER GUIDE",
+      "headline": "SEALED?",
+      "sub": "PLAY WHAT YOU OPEN"
+    },
+    {
+      "layout": "facts",
+      "headline": "HOW IT WORKS",
+      "rows": [
+        [
+          "1. OPEN",
+          "Everyone opens the same number of packs. The official rules suggest 6."
+        ],
+        [
+          "2. BUILD",
+          "Make a 40-card deck from your cards, plus 10 DON!! cards (your energy in the game)."
+        ],
+        [
+          "3. LEADER",
+          "Bring your own Leader, the card that leads your deck. Older sets are fine."
+        ]
+      ],
+      "note": null
+    },
+    {
+      "layout": "facts",
+      "headline": "WHAT CHANGES",
+      "rows": [
+        [
+          "ANY COLOR",
+          "Your Leader does not limit deck colors. Text on your cards still applies."
+        ],
+        [
+          "NO LIMITS",
+          "No banned or restricted cards, and no 4-copy limit."
+        ],
+        [
+          "KEEP YOUR CARDS",
+          "Everything you open is yours."
+        ]
+      ],
+      "note": "Rules linked on the East Blue release event page. Stores may differ."
+    },
+    {
+      "layout": "ask",
+      "headline": [
+        "TRIED SEALED",
+        "YET?"
+      ],
+      "cards": [
+        "EB06-PACK"
+      ],
+      "bottom": [
+        "East Blue release events: Jan 29 to Feb 4",
+        "Some stores run them as Sealed"
+      ]
+    }
+  ]
+}

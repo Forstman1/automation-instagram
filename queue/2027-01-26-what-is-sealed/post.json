@@ -1,0 +1,23 @@
+{
+  "id": "2027-01-26-what-is-sealed",
+  "scheduledAt": "2027-01-26T18:00:00+00:00",
+  "approved": true,
+  "media": {
+    "type": "carousel",
+    "files": [
+      "media/01.jpg",
+      "media/02.jpg",
+      "media/03.jpg",
+      "media/04.jpg"
+    ]
+  },
+  "caption": "What is SEALED? 📦\n\nYou open booster packs and build your deck from only what you find, so nobody needs an expensive deck to join.\n\nThe official sealed rules suggest 6 packs per player and a 40-card deck plus 10 DON!! cards. You bring your own Leader, deck colors are not limited by it, there is no 4-copy limit, and you keep the cards. Stores may run it differently, so ask first.\n\nStores can run East Blue release events (January 29 to February 4) as Sealed or Constructed.\n\nHave you played Sealed? 👇\n\nSource: https://en.onepiece-cardgame.com/events/store-tournament-eb06.html\nSealed rules linked there: https://en.onepiece-cardgame.com/pdf/tournament_rules_manual_op02.pdf\nFan page, not affiliated with Bandai. Images from the official ONE PIECE CARD GAME site.",
+  "hashtags": [
+    "#OnePieceCardGame",
+    "#OPTCG",
+    "#OnePieceTCG",
+    "#TradingCardGame",
+    "#OPTCGDeckBuilder"
+  ],
+  "altText": "Beginner guide: what is Sealed?. Carousel by OP TCG News."
+}

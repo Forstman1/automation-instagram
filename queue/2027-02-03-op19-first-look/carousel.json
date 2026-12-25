@@ -1,0 +1,71 @@
+{
+  "background": "OP19-KEY",
+  "theme": "YELLOW",
+  "slides": [
+    {
+      "layout": "cover",
+      "art": "OP19-KEY",
+      "focus": 0.0,
+      "height": 710,
+      "kicker": "NEXT BOOSTER \u00b7 OP-19",
+      "headline": "COME IN, WORLD",
+      "sub": "OUT MARCH 5"
+    },
+    {
+      "layout": "facts",
+      "headline": "SAVE THE DATES",
+      "rows": [
+        [
+          "PRE-RELEASE",
+          "February 26, 2027"
+        ],
+        [
+          "RELEASE",
+          "March 5, 2027"
+        ],
+        [
+          "PRICE",
+          "$4.99 per pack (official US list price)"
+        ],
+        [
+          "SET SIZE",
+          "126+1 card types"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "layout": "facts",
+      "headline": "WHAT WE KNOW",
+      "rows": [
+        [
+          "THEME",
+          "Egghead, the island of the scientist Vegapunk."
+        ],
+        [
+          "LEADERS",
+          "New Leaders introduced in the Egghead story. A Leader is the card that leads your deck."
+        ],
+        [
+          "THE TEASER",
+          "\"What will the genius scientist Vegapunk reveal...?\""
+        ]
+      ],
+      "note": null
+    },
+    {
+      "layout": "ask",
+      "headline": [
+        "WHO MUST BE",
+        "IN THIS SET?"
+      ],
+      "cards": [
+        "OP19-PACK"
+      ],
+      "bottom": [
+        "Name your Egghead wishlist",
+        "Comment below"
+      ]
+    }
+  ]
+}
