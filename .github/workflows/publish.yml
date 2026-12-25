@@ -2,8 +2,9 @@ name: Publish due posts
 
 on:
   schedule:
-    # Hourly at :17 — the top of the hour is when GitHub's scheduler is busiest and delays runs
-    - cron: '17 * * * *'
+    # GitHub starts scheduled runs hours late, so runs start often and then wait for the exact post time.
+    # Off the top of the hour, when GitHub's scheduler is busiest.
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -23,7 +24,8 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # Up to 5.5 h of waiting plus publishing; GitHub's limit for a job is 6 h
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v7
 
@@ -33,6 +35,20 @@ jobs:
           cache: npm
 
       - run: npm ci
+
+      # Sleeps until the next post's exact time if it is within 5.5 h. The queue is pulled again every
+      # 5 minutes, so moving or unapproving a post takes effect while this run is waiting.
+      - name: Wait for the next post
+        if: github.event_name == 'schedule'
+        run: |
+          end=$(( $(date +%s) + 19800 ))
+          while true; do
+            git pull --ff-only --quiet || echo "Could not refresh the queue, will retry"
+            wait=$(npx tsx src/cli/next-due.ts $(( end - $(date +%s) )))
+            [ "$wait" -gt 0 ] || break
+            echo "Next post in ${wait}s"
+            sleep $(( wait < 300 ? wait : 300 ))
+          done
 
       - name: Publish
         env:

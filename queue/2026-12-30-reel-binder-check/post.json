@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-30-reel-binder-check",
+  "scheduledAt": "2026-12-30T13:00:00+00:00",
+  "approved": true,
+  "media": {
+    "type": "reel",
+    "video": "media/reel.mp4",
+    "cover": "media/cover.jpg",
+    "shareToFeed": true
+  },
+  "caption": "Don't trade your binder yet ✋\nThese cards look ordinary, but they aren't cheap (TCGplayer prices, Dec 25).\n\nScan your binder with our free app: link in bio. 📲",
+  "hashtags": [
+    "#OnePieceCardGame",
+    "#OPTCG",
+    "#OnePieceTCG"
+  ]
+}

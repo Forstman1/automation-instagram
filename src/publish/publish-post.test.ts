@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import type { Post } from '../schemas/post.js';
 import { InstagramApiError, type ContainerStatus, type InstagramApi } from './instagram.js';
-import { publishPost, selectDue, type InstagramState, type PublishDeps } from './publish-post.js';
+import { publishPost, secondsUntilNextDue, selectDue, type InstagramState, type PublishDeps } from './publish-post.js';
 
 const NOW = new Date('2026-11-10T12:00:00Z');
 
@@ -203,5 +203,18 @@ describe('publishPost — flaky network', () => {
     };
     await assert.rejects(publishPost(post(), deps(api)), /Invalid parameter/);
     assert.ok(!api.calls.some((c) => c.startsWith('publish')));
+  });
+});
+
+describe('secondsUntilNextDue', () => {
+  const at = (scheduledAt: string, approved = true) => post({ scheduledAt, approved });
+
+  it('returns the wait for the earliest approved post in the window', () => {
+    const posts = [at('2026-11-10T15:00:00Z'), at('2026-11-10T13:00:00Z'), at('2026-11-10T12:30:00Z', false)];
+    assert.equal(secondsUntilNextDue(posts, NOW, 19_800), 3600);
+  });
+
+  it('ignores overdue posts and posts beyond the window', () => {
+    assert.equal(secondsUntilNextDue([at('2026-11-10T11:00:00Z'), at('2026-11-10T20:00:00Z')], NOW, 19_800), null);
   });
 });

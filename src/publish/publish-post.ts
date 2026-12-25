@@ -26,6 +26,18 @@ export function selectDue(posts: Post[], now: Date, max: number): Post[] {
     .slice(0, max);
 }
 
+/**
+ * Seconds until the next approved post is due, or null if none is due within the window.
+ * Overdue posts don't count: the publish step that follows the wait picks them up.
+ */
+export function secondsUntilNextDue(posts: Post[], now: Date, windowSeconds: number): number | null {
+  const waits = posts
+    .filter((p) => p.approved)
+    .map((p) => Math.ceil((Date.parse(p.scheduledAt) - now.getTime()) / 1000))
+    .filter((s) => s > 0 && s <= windowSeconds);
+  return waits.length ? Math.min(...waits) : null;
+}
+
 export async function publishPost(post: Post, deps: PublishDeps): Promise<PublishResult> {
   const { api } = deps;
   let state: InstagramState = { ...post.instagram };
