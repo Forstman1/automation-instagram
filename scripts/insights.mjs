@@ -18,6 +18,14 @@ await get(`${user}/content_publishing_limit`, { fields: 'quota_usage' }).then(
   (err) => console.log(`publishing access: ${err.message}`),
 );
 
+// Tells an app-wide block apart from a problem with the Instagram token alone
+const { FACEBOOK_PAGE_ID: page, FACEBOOK_ACCESS_TOKEN: pageToken } = process.env;
+if (page && pageToken) {
+  const res = await fetch(`https://graph.facebook.com/${version}/${page}?fields=name`, { headers: { Authorization: `Bearer ${pageToken}` } });
+  const body = await res.json();
+  console.log(`facebook page access: ${res.ok ? 'ok' : `${body.error?.message} (code ${body.error?.code})`}`);
+}
+
 const account = await get(user, { fields: 'followers_count,media_count' });
 console.log(`followers ${account.followers_count} · posts ${account.media_count}`);
 
