@@ -222,7 +222,7 @@ def make_post(story, product, target, now):
         subprocess.run(["npm", "run", "render:carousel", "--", str(directory / "carousel.json")], check=True)
         details = "\n".join(f"{label} — {', '.join(lines)}" for label, lines in facts)
         post = {
-            "id": target.name, "scheduledAt": now.isoformat(timespec="seconds"), "approved": True,
+            "id": target.name, "scheduledAt": now.isoformat(timespec="seconds"), "approved": False,
             "media": {"type": "carousel", "files": [f"media/{i:02}.jpg" for i in range(1, len(slides) + 1)]},
             "caption": f"Bandai announced {title}.\n\n{details}\n\nOfficial product page: {story.source}",
             "hashtags": ["#OnePieceCardGame", "#OPTCG"],
