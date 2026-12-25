@@ -5,8 +5,8 @@ Use Characters with a penchant for transforming to attack at high speed! A Land 
 Bandai published this Yamato recommended deck on June 12, 2026. Here is the full list, the key cards and how it plays.
 
 Game plan:
-• Early: Characters you play from your trash gain [Rush]. Nami and Robin help fill the trash.
-• Mid: Yamato (OP16-098) swaps itself for an 8-cost Yamato from your trash, which gets Rush.
+• Early: Wano Characters you play from your trash gain [Rush]. Nami and Robin help fill the trash.
+• Mid: Yamato (OP16-098) swaps itself for an 8-cost Yamato (OP16-096) from your trash, which gains Rush from your Leader.
 • Late: At 9+ DON!!, Momonosuke swaps for the 9-cost Momonosuke, who replays a Wano Character.
 
 Build cost: about $11.52 for all 51 cards using the cheapest printing of each card. The priciest piece is Yamato (OP16-098) at $0.55 each.

@@ -5,9 +5,9 @@ Luffy and his companions finally set foot on Elbaph in this Straw Hat Crew deck 
 Bandai published this Monkey.D.Luffy recommended deck on August 28, 2026. Here is the full list, the key cards and how it plays.
 
 Game plan:
-• Early: Your Leader gives [Blocker] to cost 12+ Characters. Giants gain +12 cost on the field.
+• Early: Your Leader gives [Blocker] to cost 12+ Characters, which can rest to take an attack.
 • Mid: Loki has 11000 power on their turn and K.O.s Characters with total cost 4 or less on play.
-• Late: Luffy (OP17-093) draws 1, replays a cheap Character from trash and gets Rush.
+• Late: Luffy (OP17-093) draws 1 and plays a cost 2 or less Character from your trash. With a cost 12+ Character out, he gains Rush.
 
 Build cost: about $35.44 for all 51 cards using the cheapest printing of each card. The priciest piece is Loki (OP17-119) at $6.27 each.
 

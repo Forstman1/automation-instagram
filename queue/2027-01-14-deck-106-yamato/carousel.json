@@ -1,5 +1,6 @@
 {
   "background": "OP16-079",
+  "art": "OP16-079",
   "slides": [
     {
       "layout": "hero",
@@ -95,11 +96,11 @@
       "rows": [
         [
           "EARLY",
-          "Characters you play from your trash gain [Rush]. Nami and Robin help fill the trash."
+          "Wano Characters you play from your trash gain [Rush]. Nami and Robin help fill the trash."
         ],
         [
           "MID",
-          "Yamato (OP16-098) swaps itself for an 8-cost Yamato from your trash, which gets Rush."
+          "Yamato (OP16-098) swaps itself for an 8-cost Yamato (OP16-096) from your trash, which gains Rush from your Leader."
         ],
         [
           "LATE",

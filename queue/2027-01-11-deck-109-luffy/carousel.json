@@ -1,5 +1,6 @@
 {
   "background": "OP17-079",
+  "art": "OP17-079",
   "slides": [
     {
       "layout": "hero",
@@ -103,7 +104,7 @@
       "rows": [
         [
           "EARLY",
-          "Your Leader gives [Blocker] to cost 12+ Characters. Giants gain +12 cost on the field."
+          "Your Leader gives [Blocker] to cost 12+ Characters, which can rest to take an attack."
         ],
         [
           "MID",
@@ -111,8 +112,13 @@
         ],
         [
           "LATE",
-          "Luffy (OP17-093) draws 1, replays a cheap Character from trash and gets Rush."
+          "Luffy (OP17-093) draws 1 and plays a cost 2 or less Character from your trash. With a cost 12+ Character out, he gains Rush."
         ]
+      ],
+      "thumbs": [
+        "OP17-079",
+        "OP17-119",
+        "OP17-093"
       ]
     },
     {

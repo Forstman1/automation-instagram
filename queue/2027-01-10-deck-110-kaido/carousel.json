@@ -1,5 +1,6 @@
 {
   "background": "OP17-058",
+  "art": "OP17-058",
   "slides": [
     {
       "layout": "hero",
@@ -99,11 +100,11 @@
       "rows": [
         [
           "EARLY",
-          "Give DON!! to Leader Kaido early. Yamato and Queen help you ramp DON!!."
+          "Kaido's Leader can return 1 DON!! to give an opponent's Character -2000 power, once per turn. Yamato and Queen add DON!! as rested."
         ],
         [
           "MID",
-          "Ulti & Page One adds 1 active DON!! and K.O.s a 3000-power Character. King adds 2 DON!!."
+          "Ulti & Page One adds 1 active DON!! and K.O.s a 3000-power or less Character. King adds 2 DON!!."
         ],
         [
           "LATE",

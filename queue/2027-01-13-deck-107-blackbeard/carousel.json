@@ -1,5 +1,6 @@
 {
   "background": "OP16-080",
+  "art": "OP16-080",
   "slides": [
     {
       "layout": "hero",
@@ -103,11 +104,11 @@
         ],
         [
           "MID",
-          "Shiryu puts a Blackbeard Pirates card from your trash on top of your Life."
+          "Shiryu trashes 1 card to put a Blackbeard Pirates card (cost 6 or less) from your trash on top of your Life."
         ],
         [
           "LATE",
-          "At 10 DON!!, Zehahahahaha! plays a Teach from hand and sends 1 of their Life cards to their hand."
+          "At 10 DON!!, Zehahahahaha! plays a Teach from hand, then adds 1 of your opponent's Life cards to your hand."
         ]
       ]
     },

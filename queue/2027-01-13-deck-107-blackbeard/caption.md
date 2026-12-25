@@ -6,8 +6,8 @@ Bandai published this Marshall.D.Teach recommended deck on June 12, 2026. Here i
 
 Game plan:
 • Early: Trash a [Trigger] card to redirect an attack to a Blackbeard Pirate. On K.O. Characters love that.
-• Mid: Shiryu puts a Blackbeard Pirates card from your trash on top of your Life.
-• Late: At 10 DON!!, Zehahahahaha! plays a Teach from hand and sends 1 of their Life cards to their hand.
+• Mid: Shiryu trashes 1 card to put a Blackbeard Pirates card (cost 6 or less) from your trash on top of your Life.
+• Late: At 10 DON!!, Zehahahahaha! plays a Teach from hand, then adds 1 of your opponent's Life cards to your hand.
 
 Build cost: about $124.21 for all 51 cards using the cheapest printing of each card. The priciest piece is Teach (OP16-119) at $28.71 each.
 
