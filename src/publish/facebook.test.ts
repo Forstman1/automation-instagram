@@ -35,18 +35,33 @@ const fake = (final: () => Promise<Response>): typeof fetch =>
   }) as typeof fetch;
 
 describe('Facebook cross-post', () => {
-  it('picks only fresh, unposted, non-story Instagram posts', () => {
+  it('picks only fresh, unposted Instagram posts', () => {
     assert.equal(selectForFacebook([make()], now).length, 1);
     assert.equal(selectForFacebook([make({ instagram: { publishedAt: '2026-12-30T09:00:00Z' } })], now).length, 0);
     assert.equal(selectForFacebook([make({ instagram: undefined })], now).length, 0);
     assert.equal(selectForFacebook([make({ facebook: { postId: 'x' } })], now).length, 0);
-    assert.equal(selectForFacebook([make({ media: { type: 'story', file: 'media/01.jpg' } })], now).length, 0);
+    assert.equal(selectForFacebook([make({ media: { type: 'story', file: 'media/01.jpg' } })], now).length, 1);
   });
 
   it('records the post ID', async () => {
     const { states, result } = run(make(), fake(() => reply({ id: '7_9' })));
     assert.equal(await result, '7_9');
     assert.equal(states.at(-1)?.postId, '7_9');
+  });
+
+  it('posts photo and video stories through their own endpoints', async () => {
+    for (const [file, edge] of [['media/01.jpg', '/photo_stories'], ['media/01.mp4', '/video_stories']] as const) {
+      const seen: string[] = [];
+      const fetch = ((url: string, init: RequestInit) => {
+        seen.push(url);
+        if (url.endsWith('fields=access_token')) return reply({ access_token: 'page' });
+        if (url.endsWith('/photos')) return reply({ id: 'p' });
+        if (String(init.body).includes('upload_phase=start')) return reply({ video_id: 'v', upload_url: 'https://rupload.facebook.com/v' });
+        return reply({ success: true, post_id: 's1' });
+      }) as typeof globalThis.fetch;
+      assert.equal(await run(make({ media: { type: 'story', file }, caption: '' }), fetch).result, 's1');
+      assert.ok(seen.at(-1)?.endsWith(edge));
+    }
   });
 
   it('allows a retry after a clear refusal, without leaking tokens', async () => {

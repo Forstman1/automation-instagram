@@ -73,7 +73,7 @@ Use the same ID in the folder name. Run `npm ci`, then `npm run validate` to che
 
 ## Facebook Page
 
-Feed posts and Reels that just went live on Instagram (last 12 hours) are cross-posted to the Page. Stories are not. To turn it on:
+Feed posts, Reels and stories that just went live on Instagram (last 12 hours) are cross-posted to the Page. To turn it on:
 
 1. Assign the Page to the same Meta system user that publishes to Instagram, then generate a new token with `pages_show_list`, `pages_read_engagement` and `pages_manage_posts`. The Meta app must be in Live mode.
 2. Add the Actions secrets `FACEBOOK_PAGE_ID` and `FACEBOOK_ACCESS_TOKEN`.

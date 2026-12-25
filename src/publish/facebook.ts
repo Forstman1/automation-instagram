@@ -20,6 +20,9 @@ export interface FacebookApi {
   publishPhotos(photoIds: string[], message: string): Promise<string>;
   uploadReel(videoUrl: string): Promise<string>;
   publishReel(videoId: string, description: string): Promise<string>;
+  publishPhotoStory(photoId: string): Promise<string>;
+  uploadVideoStory(videoUrl: string): Promise<string>;
+  publishVideoStory(videoId: string): Promise<string>;
 }
 
 export class FacebookClient implements FacebookApi {
@@ -39,13 +42,30 @@ export class FacebookClient implements FacebookApi {
     return this.field(await this.post(`/${this.opts.pageId}/feed`, { message, ...media }), 'id');
   }
 
-  async uploadReel(videoUrl: string) {
-    const start = await this.post(`/${this.opts.pageId}/video_reels`, { upload_phase: 'start' });
+  uploadReel(videoUrl: string) {
+    return this.uploadVideo('video_reels', videoUrl);
+  }
+
+  uploadVideoStory(videoUrl: string) {
+    return this.uploadVideo('video_stories', videoUrl);
+  }
+
+  async publishPhotoStory(photoId: string) {
+    return this.field(await this.post(`/${this.opts.pageId}/photo_stories`, { photo_id: photoId }), 'post_id');
+  }
+
+  async publishVideoStory(videoId: string) {
+    const res = await this.post(`/${this.opts.pageId}/video_stories`, { upload_phase: 'finish', video_id: videoId });
+    return this.field(res, 'post_id');
+  }
+
+  private async uploadVideo(edge: 'video_reels' | 'video_stories', videoUrl: string) {
+    const start = await this.post(`/${this.opts.pageId}/${edge}`, { upload_phase: 'start' });
     const videoId = this.field(start, 'video_id');
     const uploadUrl = this.field(start, 'upload_url');
     // Meta downloads the file itself from `file_url`
-    if (new URL(uploadUrl).host !== 'rupload.facebook.com') throw new FacebookApiError('unexpected reel upload host', 200);
-    await this.send('reel upload', uploadUrl, {
+    if (new URL(uploadUrl).host !== 'rupload.facebook.com') throw new FacebookApiError('unexpected video upload host', 200);
+    await this.send('video upload', uploadUrl, {
       method: 'POST',
       headers: { Authorization: `OAuth ${await this.token()}`, file_url: videoUrl },
     });
@@ -115,7 +135,7 @@ export function selectForFacebook(posts: Post[], now: Date): Post[] {
   return posts
     .filter((p) => {
       const at = Date.parse(p.instagram?.publishedAt ?? '');
-      return p.approved && p.media.type !== 'story' && !p.facebook?.postId && now.getTime() - at <= WINDOW_MS;
+      return p.approved && !p.facebook?.postId && now.getTime() - at <= WINDOW_MS;
     })
     .sort((a, b) => Date.parse(a.instagram!.publishedAt!) - Date.parse(b.instagram!.publishedAt!));
 }
@@ -145,8 +165,12 @@ export async function publishToFacebook(
     const ids: string[] = [];
     for (const file of files) ids.push(await api.uploadPhoto(mediaUrl(file)));
     publish = () => api.publishPhotos(ids, caption);
+  } else if (post.media.file.endsWith('.mp4')) {
+    const videoId = await api.uploadVideoStory(mediaUrl(post.media.file));
+    publish = () => api.publishVideoStory(videoId);
   } else {
-    throw new Error('stories are not cross-posted');
+    const photoId = await api.uploadPhoto(mediaUrl(post.media.file));
+    publish = () => api.publishPhotoStory(photoId);
   }
 
   const publishingAt = deps.now().toISOString();
