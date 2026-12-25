@@ -70,3 +70,13 @@ Use the same ID in the folder name. Run `npm ci`, then `npm run validate` to che
 - Connect the account through Meta Unified Login with publishing permission. Configure the Instagram user ID and token as GitHub Actions secrets. Pass our own `MEDIA_BASE_URL` into the publish workflow and verify Meta can fetch each JPEG. Verify the account with `npm run ig:whoami` and preview the queue with `npm run publish`.
 - Run one controlled live test, confirm the post and recorded result, then enable scheduled publishing. Set up failure notifications. The legacy Instagram Login refresh workflow is opt-in and is separate from Unified Login token management.
 - Confirm the first scheduled Bandai post appears in Instagram and in the publishing history.
+
+## Facebook Page
+
+Feed posts and Reels that just went live on Instagram (last 12 hours) are cross-posted to the Page. Stories are not. To turn it on:
+
+1. Assign the Page to the same Meta system user that publishes to Instagram, then generate a new token with `pages_show_list`, `pages_read_engagement` and `pages_manage_posts`. The Meta app must be in Live mode.
+2. Add the Actions secrets `FACEBOOK_PAGE_ID` and `FACEBOOK_ACCESS_TOKEN`.
+3. Set the Actions variable `FACEBOOK_ENABLED` to `true`.
+
+If an attempt ends with no answer from Meta, it is not retried: check the Page, then remove `facebook` from that post's `post.json`.
