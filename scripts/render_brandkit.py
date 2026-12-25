@@ -1,38 +1,35 @@
 #!/usr/bin/env python3
-"""Render a carousel in the OP TCG News brand-kit style.
+"""Render a carousel in the OP TCG News art-first ("manga collage") style.
 
 Usage: python3 scripts/render_brandkit.py queue/<folder>/carousel.json
 
 The manifest lists slides; each slide has a layout (hero, grid, fan, panel,
-<<<<<<< HEAD
-price, tag, versions, cta). Output goes to media/01.jpg, 02.jpg, ... next to the manifest.
-=======
 price, tag, versions, cta, scan). Output goes to media/01.jpg, 02.jpg, ... next to the manifest.
->>>>>>> 8d00756b6b1f6a073e76327e68e4ae34cf258445
+Big art comes from assets/art/<card>.jpg (a sharpened copy) when it exists,
+else from the card image itself.
 It never touches queue/ or publishing.
 """
 import json
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
-
-ImageChops_min = ImageChops.darker
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 W, H = 1080, 1350
-GOLD = (242, 181, 68)
-WHITE = (255, 255, 255)
-INK = (24, 18, 10)
+INK, CREAM, WHITE = (20, 20, 22), (247, 245, 239), (255, 255, 255)
+YELLOW, RED, MUTED = (255, 214, 64), (214, 48, 49), (225, 220, 230)
+THEMES = {
+    "RED": (184, 36, 38), "GREEN": (26, 122, 72), "BLUE": (28, 84, 176),
+    "PURPLE": (112, 40, 150), "BLACK": (58, 56, 70), "YELLOW": (176, 118, 0),
+}
 FONTS = ROOT / "assets" / "fonts"
 KIT = ROOT / "assets" / "brandkit"
-LOGO = Image.open(ROOT / "Untitled design (3).png").convert("RGBA")
-HAND = Image.open(KIT / "swipe-hand.png").convert("RGBA")
-BADGE = Image.open(KIT / "google-play-badge.png").convert("RGBA")
-<<<<<<< HEAD
-=======
-APP_LOGO = Image.open(KIT / "app-logo.png").convert("RGBA")
->>>>>>> 8d00756b6b1f6a073e76327e68e4ae34cf258445
+CARDS = ROOT / "assets" / "cards"
+ART = ROOT / "assets" / "art"
+# Where the face sits in art whose subject is not in the usual place: left, top, right, bottom
+FOCUS = {"OP18-021_p1": (0.11, 0.22, 0.93, 0.73)}
+PROBE = ImageDraw.Draw(Image.new("RGB", (1, 1)))
 
 
 def anton(size):
@@ -45,288 +42,327 @@ def mont(size, weight="Bold"):
     return font
 
 
-def card_path(card_id):
-    return ROOT / "assets" / "cards" / f"{card_id}.webp"
-
-
 def load_card(card_id):
-    return Image.open(card_path(card_id)).convert("RGBA")
+    return Image.open(CARDS / f"{card_id}.webp").convert("RGBA")
 
 
-def shadow_text(img, xy, text, font, fill=WHITE, anchor="la", blur=6, offset=(0, 4), alpha=150):
-    layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    ImageDraw.Draw(layer).text((xy[0] + offset[0], xy[1] + offset[1]), text, font=font, fill=(60, 30, 0, alpha), anchor=anchor)
-    img.alpha_composite(layer.filter(ImageFilter.GaussianBlur(blur)))
-    ImageDraw.Draw(img).text(xy, text, font=font, fill=fill, anchor=anchor)
-
-
-def fit(text, maker, max_w, start, minimum=40):
+def fit(text, maker, max_w, start, minimum=14):
     size = start
-    probe = ImageDraw.Draw(Image.new("RGB", (1, 1)))
-    while size > minimum and probe.textlength(text, font=maker(size)) > max_w:
-        size -= 4
+    while size > minimum and PROBE.textlength(text, font=maker(size)) > max_w:
+        size -= 2
     return maker(size)
 
 
 def wrap(text, font, max_w):
-    probe = ImageDraw.Draw(Image.new("RGB", (1, 1)))
     lines, cur = [], ""
     for word in text.split():
         trial = (cur + " " + word).strip()
-        if probe.textlength(trial, font=font) <= max_w:
+        if PROBE.textlength(trial, font=font) <= max_w or not cur:
             cur = trial
         else:
             lines.append(cur)
             cur = word
-    if cur:
-        lines.append(cur)
-    return lines
+    return lines + [cur] if cur else lines
 
 
-def background(card_id):
-    """Blurred, warm-tinted card art, like the brand-kit backgrounds."""
-    art = load_card(card_id).convert("RGB")
-    art = art.crop((0, int(art.height * 0.08), art.width, int(art.height * 0.62)))
-    scale = max(W / art.width, H / art.height)
-    art = art.resize((int(art.width * scale) + 2, int(art.height * scale) + 2), Image.LANCZOS)
-    art = art.crop(((art.width - W) // 2, (art.height - H) // 2, (art.width - W) // 2 + W, (art.height - H) // 2 + H))
-    art = art.filter(ImageFilter.GaussianBlur(22))
-    warm = Image.new("RGB", (W, H), (246, 160, 60))
-    art = Image.blend(art, warm, 0.42)
-    return art.convert("RGBA")
+def art_crop(card_id, size):
+    """Fill `size` with the illustration part of a card."""
+    sharp = ART / f"{card_id}.jpg"
+    img = Image.open(sharp).convert("RGBA") if sharp.exists() else load_card(card_id)
+    left, top, right, low = FOCUS.get(card_id, (0.117, 0.115, 0.883, 0.575))
+    x0, y0, x1, y1 = img.width * left, img.height * top, img.width * right, img.height * low
+    scale = max(size[0] / (x1 - x0), size[1] / (y1 - y0))
+    cw, ch = size[0] / scale, size[1] / scale
+    cx = (x0 + x1) / 2
+    out = img.crop((round(cx - cw / 2), round(y0), round(cx + cw / 2), round(y0 + ch))).resize(size, Image.LANCZOS)
+    return out if sharp.exists() else out.filter(ImageFilter.UnsharpMask(2, 70, 2))
 
 
-def band(img, y0, y1, strong=False):
-    over = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    d = ImageDraw.Draw(over)
-    d.rectangle([0, y0, W, y1], fill=(250, 196, 92, 150 if strong else 120))
-    d.rectangle([0, y0 - 10, W, y0], fill=(255, 236, 214, 150))
-    d.rectangle([0, y1, W, y1 + 10], fill=(255, 236, 214, 150))
-    img.alpha_composite(over)
+def backdrop(card_id):
+    """Darkened, blurred art behind the inner slides."""
+    blurred = art_crop(card_id, (W, H)).filter(ImageFilter.GaussianBlur(11))
+    return ImageEnhance.Brightness(blurred).enhance(0.42)
 
 
-def frame(img, headline, top_card=True):
-    lg = LOGO.resize((84, 84), Image.LANCZOS)
-    font = mont(46, "Bold")
-    tw = ImageDraw.Draw(img).textlength("OP TCG NEWS", font=font)
-    x0 = int((W - (84 + 18 + tw)) / 2)
-    img.alpha_composite(lg, (x0, 22))
-    shadow_text(img, (x0 + 102, 66), "OP TCG NEWS", font, anchor="lm", blur=3, offset=(2, 3), alpha=170)
-    band(img, 128, 318)
-    lines = headline if isinstance(headline, list) else [headline]
-    if len(lines) == 1:
-        f = fit(lines[0], anton, 980, 168)
-        shadow_text(img, (W // 2, 226), lines[0], f, anchor="mm")
-    else:
-        f = fit(max(lines, key=len), anton, 980, 92)
-        shadow_text(img, (W // 2, 178), lines[0], f, anchor="mm")
-        shadow_text(img, (W // 2, 272), lines[1], f, anchor="mm")
-
-
-def bottom(img, lines, swipe=True, badge=False, disclaimer=True):
-    over = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    d = ImageDraw.Draw(over)
-    d.rectangle([0, 1118, W, H], fill=(250, 196, 92, 120))
-    d.rounded_rectangle([108, 1110, 972, 1122], radius=6, fill=(244, 158, 52, 235))
-    img.alpha_composite(over)
-    y = 1170
-    for i, line in enumerate(lines[:2]):
-        f = fit(line, lambda s: mont(s, "ExtraBold"), 1000, 44 if i == 0 else 36, 26)
-        shadow_text(img, (40, y), line, f, anchor="lm", blur=3, offset=(2, 3), alpha=170)
-        y += 58
-    if swipe:
-        shadow_text(img, (32, 1296), "SWIPE FOR DETAILS", mont(54, "Bold"), anchor="lm", blur=3, offset=(2, 3), alpha=170)
-        img.alpha_composite(HAND.resize((128, 146), Image.LANCZOS), (928, 1192))
-    if badge:
-        b = BADGE.resize((int(BADGE.width * 1.35), int(BADGE.height * 1.35)), Image.LANCZOS)
-        img.alpha_composite(b, (32, 1350 - b.height - 22))
-    if disclaimer:
-        ImageDraw.Draw(img).text((900, 1338), "Fan page, not affiliated with Bandai", font=mont(17, "SemiBold"), fill=(255, 255, 255, 230), anchor="rs")
-
-
-def paste_card(img, card_id, x, y, w, angle=0, border=10):
+def paste_card(img, card_id, x, y, w, angle=0):
     card = load_card(card_id)
-    h = int(w * card.height / card.width)
+    h = round(w * card.height / card.width)
     card = card.resize((w, h), Image.LANCZOS)
-    tile = Image.new("RGBA", (w + 2 * border + 60, h + 2 * border + 60), (0, 0, 0, 0))
-    sh = Image.new("RGBA", tile.size, (0, 0, 0, 0))
-    ImageDraw.Draw(sh).rounded_rectangle([34, 40, 34 + w + 2 * border, 40 + h + 2 * border], radius=18, fill=(70, 30, 0, 120))
-    tile.alpha_composite(sh.filter(ImageFilter.GaussianBlur(12)))
-    ImageDraw.Draw(tile).rounded_rectangle([30, 30, 30 + w + 2 * border, 30 + h + 2 * border], radius=18, fill=(250, 246, 240, 255))
     mask = Image.new("L", (w, h), 0)
-    ImageDraw.Draw(mask).rounded_rectangle([0, 0, w - 1, h - 1], radius=12, fill=255)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, w - 1, h - 1], radius=max(6, w // 24), fill=255)
     card.putalpha(mask)
-    tile.alpha_composite(card, (30 + border, 30 + border))
     if angle:
-        tile = tile.rotate(angle, expand=True, resample=Image.BICUBIC)
-    img.alpha_composite(tile, (int(x - 30 - border), int(y - 30 - border)))
+        card = card.rotate(angle, expand=True, resample=Image.BICUBIC)
+    pad = 70
+    shadow = Image.new("RGBA", (card.width + 2 * pad, card.height + 2 * pad), (0, 0, 0, 0))
+    shadow.paste((0, 0, 0, 160), (pad, pad), card.split()[3])
+    shadow = shadow.filter(ImageFilter.GaussianBlur(18))
+    left, top = round(x + w / 2 - card.width / 2), round(y + h / 2 - card.height / 2)
+    over = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    over.paste(shadow, (left - pad, top - pad + 16))
+    img.alpha_composite(over)
+    over = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    over.paste(card, (left, top))
+    img.alpha_composite(over)
     return h
 
 
-def count_badge(img, cx, cy, text, r=30):
-    d = ImageDraw.Draw(img)
-    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(24, 18, 10, 235), outline=GOLD, width=4)
-    d.text((cx, cy + 1), text, font=anton(int(r * 1.05)), fill=WHITE, anchor="mm")
+def text(img, x, y, value, font, fill, center=False, **kw):
+    if center:
+        x = (W - PROBE.textlength(value, font=font)) / 2
+    ImageDraw.Draw(img).text((x, y), value, font=font, fill=fill, **kw)
 
 
-def hero(img, s):
-    art = load_card(s["card"]).convert("RGB")
-    crop = art.crop((int(art.width * 0.06), int(art.height * 0.09), int(art.width * 0.94), int(art.height * 0.41)))
-    tw, th = 700, 780
-    sc = max(tw / crop.width, th / crop.height)
-    crop = crop.resize((int(crop.width * sc), int(crop.height * sc)), Image.LANCZOS)
-    crop = crop.crop((crop.width - tw, 0, crop.width, th)).convert("RGBA")
-    fade = Image.new("L", (tw, th), 255)
-    fd = ImageDraw.Draw(fade)
-    for x in range(160):
-        fd.line([(x, 0), (x, th)], fill=int(255 * x / 160))
-    for y in range(180):
-        row = Image.new("L", (tw, 1), int(255 * y / 180))
-        fade.paste(ImageChops_min(fade.crop((0, th - 1 - y, tw, th - y)), row), (0, th - 1 - y))
-    crop.putalpha(fade)
-    img.alpha_composite(crop, (W - tw, 330))
-    paste_card(img, s["card"], 40, 380, 470, angle=-3)
+def box(img, rect, fill, radius=20):
+    ImageDraw.Draw(img).rounded_rectangle(rect, radius=radius, fill=fill)
 
 
-def grid(img, s):
+def slant(img, value, size, fill, y, outline=INK, stroke=10, x=None, plate=None, max_w=1010):
+    """Tilted headline with a thick outline, or on a paper plate."""
+    font = fit(value, anton, max_w - 60, size, 30)
+    size = font.size
+    w, h = int(PROBE.textlength(value, font=font)) + 60, int(size * 1.5)
+    layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    if plate:
+        d.rectangle((6, int(size * 0.12), w - 6, int(size * 1.36)), fill=plate)
+    d.text((30, 0), value, font=font, fill=fill, stroke_width=stroke, stroke_fill=outline)
+    layer = layer.transform((w, h), Image.AFFINE, (1, 0.10, -0.05 * h, 0, 1, 0), resample=Image.BICUBIC)
+    layer = layer.rotate(2.5, expand=True, resample=Image.BICUBIC)
+    img.alpha_composite(layer, ((W - layer.width) // 2 if x is None else x, y))
+
+
+def pill(img, x, y, value, fill, color):
+    font = mont(22, "ExtraBold")
+    box(img, (x, y, x + PROBE.textlength(value, font=font) + 56, y + 58), fill, 29)
+    text(img, x + 28, y + 16, value, font, color)
+
+
+def footer(img, theme, last, cover=False):
+    if cover:  # the fanned cards sit at the bottom, so the credits move to the top
+        pill(img, 36, 36, "@optcgdeckbuilder", CREAM, INK)
+        text(img, 700, 52, "Fan page, not affiliated with Bandai", mont(17), WHITE, stroke_width=2, stroke_fill=INK)
+        pill(img, 892, 1262, "SWIPE >", theme, WHITE)
+        return
+    pill(img, 36, 1262, "@optcgdeckbuilder", CREAM, INK)
+    text(img, 680 if last else 400, 1282, "Fan page, not affiliated with Bandai", mont(17), MUTED)
+    if not last:
+        pill(img, 892, 1262, "SWIPE >", theme, WHITE)
+
+
+def headline(img, lines, theme):
+    lines = lines if isinstance(lines, list) else [lines]
+    if len(lines) == 1:
+        slant(img, lines[0], 160, WHITE, 60, theme, 11)
+    else:
+        slant(img, lines[0], 124, WHITE, 24, theme, 11)
+        slant(img, lines[1], 96, YELLOW, 180, INK, 8)
+
+
+def captions(img, lines, top=1128):
+    """The slide's bottom lines: a bold one on a paper strip, a small one under it."""
+    if not lines:
+        return
+    font = fit(lines[0], lambda s: mont(s, "ExtraBold"), 960, 36)
+    w = PROBE.textlength(lines[0], font=font) + 56
+    box(img, ((W - w) / 2, top, (W + w) / 2, top + 66), CREAM, 14)
+    text(img, W / 2, top + 33, lines[0], font, INK, anchor="mm")
+    if len(lines) > 1:
+        text(img, W / 2, top + 98, lines[1], fit(lines[1], mont, 1000, 26), WHITE, anchor="mm")
+
+
+def hero(img, s, ctx):
+    top = art_crop(ctx["art"], (W, 960))
+    fade = Image.new("L", top.size, 255)
+    d = ImageDraw.Draw(fade)
+    for y in range(260):
+        d.line((0, 700 + y, W, 700 + y), fill=255 - int(255 * y / 259))
+    top.putalpha(fade)
+    img.alpha_composite(top)
+
+    lines = s["headline"] if isinstance(s["headline"], list) else [s["headline"]]
+    bottom = s.get("bottom", [])
+    kicker = bottom[0] if bottom else ""
+    if ctx["new"]:
+        kicker = "NEW " + kicker
+    sub = bottom[1].upper() if len(bottom) > 1 else ""
+    y = 610
+    if kicker:
+        slant(img, kicker, 52, INK, y, CREAM, 0, x=50, plate=CREAM, max_w=940)
+    y += 74
+    if len(lines) == 1:
+        slant(img, lines[0], 190, WHITE, y, ctx["theme"], 12)
+        for i, part in enumerate(wrap(sub, anton(66), 930)[:2]):
+            slant(img, part, 66, YELLOW, y + 220 + i * 70, INK, 7)
+    else:
+        slant(img, lines[0], 134, WHITE, y - 6, ctx["theme"], 11)
+        slant(img, lines[1], 134, WHITE, y + 128, ctx["theme"], 11)
+        if sub:
+            slant(img, sub, 52, YELLOW, y + 280, INK, 7)
+
+    ids = [c for c in ctx["keys"] if c != s["card"]][:2]
+    if len(ids) == 2:
+        paste_card(img, ids[0], 262, 1118, 160, 9)
+        paste_card(img, ids[1], 658, 1118, 160, -9)
+    paste_card(img, s["card"], 450, 1102, 180)
+
+
+def grid(img, s, ctx):
     cards = s["cards"]
-    cols = 7 if len(cards) > 15 else 5 if len(cards) > 8 else 4
+    cols = 7 if len(cards) > 18 else 6 if len(cards) > 15 else 5 if len(cards) > 8 else 4
     rows = (len(cards) + cols - 1) // cols
-    gap = 12
-    cw = min(int((1040 - gap * (cols - 1)) / cols), int((760 - gap * (rows - 1)) / rows / 1.396))
-    ch = int(cw * 1.396)
-    total_w = cols * cw + (cols - 1) * gap
-    total_h = rows * ch + (rows - 1) * gap
-    x0, y0 = (W - total_w) // 2, 340 + (760 - total_h) // 2
+    cw = min((1020 - 14 * (cols - 1)) // cols, int((760 - 20 * (rows - 1)) / rows / 1.397))
+    ch = round(cw * 1.397)
+    x0 = (W - cols * cw - (cols - 1) * 14) // 2
+    y0 = 330 + max(0, (770 - rows * ch - (rows - 1) * 20) // 2)
     for i, (cid, n) in enumerate(cards):
         r, c = divmod(i, cols)
-        x, y = x0 + c * (cw + gap), y0 + r * (ch + gap)
-        card = load_card(cid).resize((cw, ch), Image.LANCZOS)
-        m = Image.new("L", (cw, ch), 0)
-        ImageDraw.Draw(m).rounded_rectangle([0, 0, cw - 1, ch - 1], radius=8, fill=255)
-        card.putalpha(m)
-        img.alpha_composite(card, (x, y))
-        count_badge(img, x + cw - 24, y + ch - 24, f"x{n}", r=max(20, cw // 6))
+        x, y = x0 + c * (cw + 14), y0 + r * (ch + 20)
+        paste_card(img, cid, x, y, cw)
+        bw, bh = int(cw * 0.42), int(cw * 0.29)
+        box(img, (x + cw - bw, y + ch - bh, x + cw + 4, y + ch + 4), YELLOW if i == 0 else CREAM, bh // 2)
+        text(img, x + cw - bw / 2 + 2, y + ch - bh / 2 + 2, f"x{n}", anton(int(cw * 0.2)), INK, anchor="mm")
+    captions(img, s.get("bottom", []))
 
 
-def fan(img, s):
+def fan(img, s, ctx):
     ids = s["cards"]
     if len(ids) == 2:
-        paste_card(img, ids[0], 90, 390, 420, angle=6)
-        paste_card(img, ids[1], 560, 390, 420, angle=-6)
+        paste_card(img, ids[0], 80, 400, 430, 6)
+        paste_card(img, ids[1], 570, 400, 430, -6)
     else:
-        paste_card(img, ids[0], 40, 440, 360, angle=7)
-        paste_card(img, ids[2], 670, 440, 360, angle=-7)
-        paste_card(img, ids[1], 320, 380, 440)
+        paste_card(img, ids[0], 40, 470, 370, 8)
+        paste_card(img, ids[2], 670, 470, 370, -8)
+        paste_card(img, ids[1], 325, 390, 430)
+    captions(img, s.get("bottom", []))
 
 
-def panel(img, s):
-    paste_card(img, s["card"], 28, 392, 500)
-    over = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    ImageDraw.Draw(over).rectangle([556, 392, 1066, 1100], fill=(255, 226, 150, 150), outline=(255, 246, 226, 200), width=3)
-    img.alpha_composite(over)
-    d = ImageDraw.Draw(img)
-    y = 420
-    for label, text in s["rows"]:
-        d.text((584, y), label, font=anton(46), fill=INK)
-        y += 60
-        for line in wrap(text, mont(29, "SemiBold"), 450):
-            d.text((584, y), line, font=mont(29, "SemiBold"), fill=INK)
-            y += 38
-        y += 22
-
-
-def price(img, s):
-    """Ranked list: card thumbnail, name, price."""
+def panel(img, s, ctx):
     rows = s["rows"]
-    y = 352
-    rh = min(150, int(750 / len(rows)))
-    d = ImageDraw.Draw(img)
+    keys = ctx["keys"] or [s["card"]]
+    thumbs = s.get("thumbs") or [s["card"], keys[0], keys[-1]]
+    rh = min(290, 885 // len(rows))
+    for i, (label, body) in enumerate(rows):
+        y = 335 + i * rh
+        box(img, (150, y + 8, 1044, y + rh - 12), CREAM, 24)
+        paste_card(img, thumbs[i % len(thumbs)], 40, y + (rh - 279) // 2, 200, -4)
+        text(img, 276, y + 16, label, anton(64), ctx["theme"])
+        size = 30
+        while size > 18 and len(wrap(body, mont(size), 740)) * (size + 8) > rh - 132:
+            size -= 1
+        for j, line in enumerate(wrap(body, mont(size), 740)):
+            text(img, 276, y + 108 + j * (size + 8), line, mont(size), INK)
+    captions(img, s.get("bottom", []))
+
+
+def price(img, s, ctx):
+    rows = s["rows"]
+    rh = min(164, 770 // len(rows))
     for i, row in enumerate(rows):
-        over = Image.new("RGBA", img.size, (0, 0, 0, 0))
-        ImageDraw.Draw(over).rounded_rectangle([30, y, 1050, y + rh - 12], radius=16, fill=(255, 236, 190, 165))
-        img.alpha_composite(over)
-        tw = int((rh - 24) / 1.396)
-        card = load_card(row["card"]).resize((tw, rh - 24), Image.LANCZOS)
-        img.alpha_composite(card, (120, y + 6))
-        d.text((70, y + (rh - 12) // 2), str(i + 1), font=anton(56), fill=INK, anchor="mm")
-        d.text((140 + tw, y + 22), row["name"], font=fit(row["name"], lambda z: mont(z, "ExtraBold"), 560, 34, 22), fill=INK)
-        d.text((140 + tw, y + 70), row.get("sub", ""), font=mont(24, "SemiBold"), fill=(80, 60, 30))
-        d.text((1026, y + (rh - 12) // 2), row["price"], font=anton(60), fill=INK, anchor="rm")
-        y += rh
+        y = 340 + i * rh
+        box(img, (40, y, 1040, y + rh - 14), CREAM, 22)
+        tw = int((rh - 28) / 1.397)
+        paste_card(img, row["card"], 60, y + 7, tw)
+        x = 84 + tw
+        price_font = fit(row["price"], anton, 290, 76, 40)
+        room = 1010 - PROBE.textlength(row["price"], font=price_font) - x - 24
+        text(img, x, y + rh * 0.3, row["name"], fit(row["name"], lambda z: mont(z, "Black"), room, 36), INK, anchor="lm")
+        sub = row.get("sub", "")
+        text(img, x, y + rh * 0.62, sub, fit(sub, mont, room, 23), (95, 90, 100), anchor="lm")
+        text(img, 1012, y + (rh - 14) / 2, row["price"], price_font, RED if i == 0 else ctx["theme"], anchor="rm")
+    bottom = s.get("bottom", [])
+    if bottom:
+        font = fit(bottom[0], anton, 940, 68)
+        w = PROBE.textlength(bottom[0], font=font) + 70
+        box(img, ((W - w) / 2, 1118, (W + w) / 2, 1210), RED, 24)
+        text(img, W / 2, 1164, bottom[0], font, WHITE, anchor="mm")
+    if len(bottom) > 1:
+        text(img, W / 2, 1234, bottom[1], fit(bottom[1], mont, 1000, 22), WHITE, anchor="mm")
 
 
-def cta(img, s):
-    paste_card(img, s["card"], 290, 372, 500)
-
-
-def tag(img, s):
-    """One big card with a large price and a few short lines."""
-    paste_card(img, s["card"], 48, 362, 500, angle=-2)
-    d = ImageDraw.Draw(img)
-    x = 600
-    y = 430
+def tag(img, s, ctx):
+    paste_card(img, s["card"], 46, 360, 500, -3)
+    x = 590
     if s.get("kicker"):
-        d.text((x, y), s["kicker"], font=fit(s["kicker"], lambda z: mont(z, "ExtraBold"), 440, 36, 24), fill=WHITE)
-        y += 60
-    shadow_text(img, (x, y), s["price"], fit(s["price"], anton, 450, 132, 60))
-    y += 170
-    over = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    ImageDraw.Draw(over).rounded_rectangle([x - 18, y - 16, 1056, 1086], radius=18, fill=(255, 236, 190, 170))
-    img.alpha_composite(over)
-    for line in s.get("lines", []):
-        for part in wrap(line, mont(30, "SemiBold"), 420):
-            d.text((x, y), part, font=mont(30, "SemiBold"), fill=INK)
-            y += 40
-        y += 18
+        text(img, x, 392, s["kicker"], fit(s["kicker"], lambda z: mont(z, "ExtraBold"), 450, 34), WHITE)
+    box(img, (x - 14, 452, 1044, 630), RED, 20)
+    text(img, (x - 14 + 1044) / 2, 541, s["price"], fit(s["price"], anton, 430, 130, 50), WHITE, anchor="mm")
+    lines = [part for line in s.get("lines", []) for part in wrap(line, mont(29), 410) + [""]][:-1]
+    if lines:
+        box(img, (x - 14, 660, 1044, 692 + 40 * len(lines)), CREAM, 20)
+        for i, line in enumerate(lines):
+            text(img, x + 6, 674 + i * 40, line, mont(29), INK)
+    captions(img, s.get("bottom", []))
 
 
-def versions(img, s):
-    """Two or three prints side by side, each with its price."""
+def versions(img, s, ctx):
     items = s["cards"]
     n = len(items)
-    w = 300 if n == 3 else 400
+    w = 310 if n == 3 else 420
     gap = (W - n * w) // (n + 1)
-    d = ImageDraw.Draw(img)
     for i, (cid, label, cost) in enumerate(items):
         x = gap + i * (w + gap)
-        h = paste_card(img, cid, x, 372, w)
-        y = 372 + h + 40
-        over = Image.new("RGBA", img.size, (0, 0, 0, 0))
-        ImageDraw.Draw(over).rounded_rectangle([x - 6, y, x + w + 6, y + 150], radius=18, fill=(24, 18, 10, 215), outline=GOLD, width=3)
-        img.alpha_composite(over)
-        d.text((x + w // 2, y + 40), label, font=fit(label, lambda z: mont(z, "ExtraBold"), w - 20, 30, 18), fill=GOLD, anchor="mm")
-        d.text((x + w // 2, y + 102), cost, font=fit(cost, anton, w - 20, 70, 36), fill=WHITE, anchor="mm")
+        h = paste_card(img, cid, x, 370, w)
+        y = 370 + h + 30
+        box(img, (x, y, x + w, y + 160), CREAM, 20)
+        text(img, x + w / 2, y + 40, label, fit(label, lambda z: mont(z, "ExtraBold"), w - 30, 30), INK, anchor="mm")
+        text(img, x + w / 2, y + 107, cost, fit(cost, anton, w - 30, 76, 36), ctx["theme"], anchor="mm")
+    captions(img, s.get("bottom", []))
 
 
-<<<<<<< HEAD
-LAYOUTS = {"hero": hero, "grid": grid, "fan": fan, "panel": panel, "price": price, "cta": cta, "tag": tag, "versions": versions}
-=======
-def scan(img, s):
+def cta(img, s, ctx):
+    paste_card(img, s["card"], 310, 390, 460, -4)
+    if s.get("bottom"):
+        slant(img, s["bottom"][0].upper(), 56, INK, 1128, CREAM, 0, plate=CREAM)
+
+
+def scan(img, s, ctx):
     """App call to action: the post's card in a scanner frame with the app logo."""
-    cw = 470
-    ch = int(cw * 1.396)
-    x, y = (W - cw) // 2, 385
-    paste_card(img, s["card"], x, y, cw)
-    ly = y + int(ch * 0.42)
-    glow = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    ImageDraw.Draw(glow).rectangle([x - 40, ly - 30, x + cw + 40, ly + 30], fill=(255, 200, 90, 120))
-    img.alpha_composite(glow.filter(ImageFilter.GaussianBlur(18)))
+    paste_card(img, s["card"], 310, 390, 460)
     d = ImageDraw.Draw(img)
-    d.rectangle([x - 40, ly - 3, x + cw + 40, ly + 3], fill=(255, 214, 120, 255))
-    m, arm, t = 36, 90, 12
-    for cx, cy, sx, sy in [(x - m, y - m, 1, 1), (x + cw + m, y - m, -1, 1), (x - m, y + ch + m, 1, -1), (x + cw + m, y + ch + m, -1, -1)]:
-        d.rectangle([min(cx, cx + sx * arm), min(cy, cy + sy * t), max(cx, cx + sx * arm), max(cy, cy + sy * t)], fill=WHITE)
-        d.rectangle([min(cx, cx + sx * t), min(cy, cy + sy * arm), max(cx, cx + sx * t), max(cy, cy + sy * arm)], fill=WHITE)
-    logo = APP_LOGO.resize((210, 210), Image.LANCZOS)
-    shadow = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    shadow.paste((60, 25, 0, 150), (x + cw - 70, y + ch - 190), logo)
-    img.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(10)))
-    img.alpha_composite(logo, (x + cw - 75, y + ch - 200))
+    x0, y0, x1, y1 = 270, 355, 810, 1074
+    for x, y, sx, sy in [(x0, y0, 1, 1), (x1, y0, -1, 1), (x0, y1, 1, -1), (x1, y1, -1, -1)]:
+        d.line((x, y, x + sx * 90, y), fill=WHITE, width=12)
+        d.line((x, y, x, y + sy * 90), fill=WHITE, width=12)
+    d.rectangle((258, 660, 822, 668), fill=YELLOW)
+    logo = Image.open(KIT / "app-logo.png").convert("RGBA")
+    logo.thumbnail((200, 200))
+    img.alpha_composite(logo, (800, 930))
+    bottom = s.get("bottom", [])
+    if bottom:
+        text(img, 0, 1092, bottom[0], fit(bottom[0], anton, 1000, 50), WHITE, center=True)
+    if len(bottom) > 1:
+        text(img, 0, 1160, bottom[1], mont(26), MUTED, center=True)
+    badge = Image.open(KIT / "google-play-badge.png").convert("RGBA")
+    badge.thumbnail((240, 58))
+    img.alpha_composite(badge, ((W - badge.width) // 2, 1200))
 
 
-LAYOUTS = {"hero": hero, "grid": grid, "fan": fan, "panel": panel, "price": price, "cta": cta, "tag": tag, "versions": versions, "scan": scan}
->>>>>>> 8d00756b6b1f6a073e76327e68e4ae34cf258445
+LAYOUTS = {"hero": hero, "grid": grid, "fan": fan, "panel": panel, "price": price, "cta": cta, "tag": tag,
+           "versions": versions, "scan": scan}
+
+
+def context(spec):
+    """What the whole carousel shares: theme colour, big art and key cards."""
+    slides = spec["slides"]
+    first = slides[0]
+    bottom = first.get("bottom", [])
+    colour = bottom[0].rsplit("·", 1)[-1].strip().split("/")[0] if bottom else ""
+    keys = []
+    for s in slides:
+        if s["layout"] == "fan":
+            keys = s["cards"]
+            break
+        if s["layout"] == "price":
+            keys = [row["card"] for row in s["rows"]]
+    card = spec.get("art") or first.get("card") or spec["background"]
+    alt = f"{card.split('_')[0]}_p1"
+    if not spec.get("art") and (ART / f"{alt}.jpg").exists():
+        card = alt
+    # Only the OP-18 recommended decks are still "new"
+    deck = bool(bottom) and bottom[0].startswith("OFFICIAL DECK")
+    return {"theme": THEMES.get(colour, RED), "art": card, "keys": keys,
+            "new": deck and first.get("card", "").startswith("OP18-")}
 
 
 def render(manifest_path):
@@ -334,14 +370,16 @@ def render(manifest_path):
     spec = json.loads(manifest_path.read_text())
     out = manifest_path.parent / "media"
     out.mkdir(exist_ok=True)
+    ctx = context(spec)
+    back = backdrop(ctx["art"])
     total = len(spec["slides"])
     for i, s in enumerate(spec["slides"], 1):
-        img = background(spec["background"])
-        frame(img, s["headline"])
-        LAYOUTS[s["layout"]](img, s)
-        last = i == total
-        bottom(img, s.get("bottom", []), swipe=not last, badge=last)
-        img.convert("RGB").save(out / f"{i:02d}.jpg", quality=90, optimize=True)
+        img = back.copy()
+        if s["layout"] != "hero":
+            headline(img, s["headline"], ctx["theme"])
+        LAYOUTS[s["layout"]](img, s, ctx)
+        footer(img, ctx["theme"], i == total, s["layout"] == "hero")
+        img.convert("RGB").save(out / f"{i:02d}.jpg", quality=92, optimize=True)
     print(f"Rendered {total} slides to {out}")
 
 
