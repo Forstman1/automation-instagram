@@ -96,7 +96,9 @@ async function createContainer(post: Post, deps: PublishDeps): Promise<string> {
 
   switch (post.media.type) {
     case 'story':
-      return api.createStory({ imageUrl: mediaUrl(post.media.file) });
+      return api.createStory(
+        post.media.file.endsWith('.mp4') ? { videoUrl: mediaUrl(post.media.file) } : { imageUrl: mediaUrl(post.media.file) },
+      );
     case 'image':
       return api.createImage({ imageUrl: mediaUrl(post.media.file), caption, altText: post.altText });
     case 'carousel': {

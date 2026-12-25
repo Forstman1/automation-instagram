@@ -35,8 +35,8 @@ class FakeApi implements InstagramApi {
     this.calls.push(`carousel ${p.children.join(',')}`);
     return this.next('c');
   }
-  async createStory(p: { imageUrl: string }) {
-    this.calls.push(`story ${p.imageUrl}`);
+  async createStory(p: { imageUrl: string } | { videoUrl: string }) {
+    this.calls.push('videoUrl' in p ? `story video ${p.videoUrl}` : `story ${p.imageUrl}`);
     return this.next('c');
   }
   async createReel(p: { videoUrl: string; coverUrl?: string }) {
@@ -241,5 +241,11 @@ describe('stories', () => {
     const api = new FakeApi();
     await publishPost(story(), deps(api));
     assert.equal(api.calls[0], 'story https://cdn.test/media/01.jpg');
+  });
+
+  it('sends an mp4 story as a video', async () => {
+    const api = new FakeApi();
+    await publishPost({ ...story(), media: { type: 'story', file: 'media/01.mp4' } }, deps(api));
+    assert.equal(api.calls[0], 'story video https://cdn.test/media/01.mp4');
   });
 });

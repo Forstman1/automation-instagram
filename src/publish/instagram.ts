@@ -6,7 +6,7 @@ export type ContainerStatus = 'FINISHED' | 'IN_PROGRESS' | 'ERROR' | 'EXPIRED' |
 export interface InstagramApi {
   createImage(p: { imageUrl: string; caption?: string; altText?: string; carouselItem?: boolean }): Promise<string>;
   createCarousel(p: { children: string[]; caption: string }): Promise<string>;
-  createStory(p: { imageUrl: string }): Promise<string>;
+  createStory(p: { imageUrl: string } | { videoUrl: string }): Promise<string>;
   createReel(p: { videoUrl: string; coverUrl?: string; caption: string; shareToFeed: boolean }): Promise<string>;
   containerStatus(containerId: string): Promise<{ status: ContainerStatus; detail?: string }>;
   publish(containerId: string): Promise<string>;
@@ -60,8 +60,9 @@ export class InstagramClient implements InstagramApi {
     return this.id(res);
   }
 
-  async createStory(p: { imageUrl: string }) {
-    const res = await this.post(`/${this.opts.userId}/media`, { media_type: 'STORIES', image_url: p.imageUrl });
+  async createStory(p: { imageUrl: string } | { videoUrl: string }) {
+    const source = 'videoUrl' in p ? { video_url: p.videoUrl } : { image_url: p.imageUrl };
+    const res = await this.post(`/${this.opts.userId}/media`, { media_type: 'STORIES', ...source });
     return this.id(res);
   }
 
@@ -190,8 +191,8 @@ export class DryRunInstagram implements InstagramApi {
   async createCarousel(p: { children: string[]; caption: string }) {
     return this.fake('container', `create carousel  ${p.children.length} items  caption: ${preview(p.caption)}`);
   }
-  async createStory(p: { imageUrl: string }) {
-    return this.fake('container', `create story  ${p.imageUrl}`);
+  async createStory(p: { imageUrl: string } | { videoUrl: string }) {
+    return this.fake('container', `create story  ${'videoUrl' in p ? p.videoUrl : p.imageUrl}`);
   }
   async createReel(p: { videoUrl: string; coverUrl?: string; caption: string; shareToFeed: boolean }) {
     return this.fake(

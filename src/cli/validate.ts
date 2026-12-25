@@ -31,7 +31,9 @@ for (const { dir, folder, value: post, errors: loadErrors } of posts) {
     const isVideo = post.media.type === 'reel' && file === post.media.video;
     const extensions: readonly string[] = isVideo
       ? INSTAGRAM_LIMITS.videoExtensions
-      : INSTAGRAM_LIMITS.publishImageExtensions;
+      : post.media.type === 'story'
+        ? [...INSTAGRAM_LIMITS.publishImageExtensions, ...INSTAGRAM_LIMITS.videoExtensions]
+        : INSTAGRAM_LIMITS.publishImageExtensions;
     if (!extensions.includes(extname(file).toLowerCase())) {
       errors.push(`${folder}: ${file} must be one of ${extensions.join(', ')}`);
     }
