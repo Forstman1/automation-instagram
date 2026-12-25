@@ -64,6 +64,17 @@ export class YouTubeClient implements YouTubeApi {
     return this.field(res, 'id');
   }
 
+  /** The channel this login posts to; needs the youtube.readonly scope */
+  async channelName() {
+    const res = await this.send('read channel', 'https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true', {
+      headers: { Authorization: `Bearer ${await this.token()}` },
+    });
+    const body = (await res.json().catch(() => ({}))) as { items?: { snippet?: { title?: string } }[] };
+    const title = body.items?.[0]?.snippet?.title;
+    if (!title) throw new YouTubeApiError('this login has no channel', 200);
+    return title;
+  }
+
   /** The refresh token is the lasting login; each run trades it for an access token that lasts an hour */
   private async token() {
     if (this.accessToken) return this.accessToken;
