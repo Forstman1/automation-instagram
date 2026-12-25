@@ -19,6 +19,8 @@ import render_brandkit as kit
 
 W, H = 1080, 1920
 MUSIC = kit.ROOT / "assets" / "music" / "carefree.mp3"
+# Off until Sami approves a song. Then set MUSIC and CREDIT, turn this on, and point post.json at 01.mp4
+WITH_MUSIC = False
 CREDIT = 'Music: "Carefree" by Kevin MacLeod (incompetech.com) · CC BY 4.0'
 
 
@@ -75,12 +77,14 @@ def render(manifest_path):
     STYLES[s["style"]](img, s, theme)
     middle(img, 1645, "@optcgdeckbuilder · Fan page, not affiliated with Bandai", kit.mont(22), kit.WHITE,
            stroke_width=2, stroke_fill=kit.INK)
-    middle(img, 1685, CREDIT, kit.mont(20), kit.WHITE, stroke_width=2, stroke_fill=kit.INK)
+    if WITH_MUSIC:
+        middle(img, 1685, CREDIT, kit.mont(20), kit.WHITE, stroke_width=2, stroke_fill=kit.INK)
     out = manifest_path.parent / "media"
     out.mkdir(exist_ok=True)
     img.convert("RGB").save(out / "01.jpg", quality=92)
-    add_music(out / "01.jpg", out / "01.mp4")
-    print(f"Rendered {out / '01.mp4'}")
+    if WITH_MUSIC:
+        add_music(out / "01.jpg", out / "01.mp4")
+    print(f"Rendered {out / '01.jpg'}")
 
 
 def add_music(image, video):
