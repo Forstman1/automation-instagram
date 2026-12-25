@@ -8,9 +8,10 @@ on:
 permissions:
   contents: write
 
-# Share the publisher's lock while writing the queue to the default branch.
+# Its own group: the publisher holds its lock for hours while waiting, and GitHub drops all but one queued run.
+# The pull --rebase before pushing handles both writing to the branch.
 concurrency:
-  group: publish
+  group: bandai-autopost
   cancel-in-progress: false
 
 jobs:
@@ -54,7 +55,7 @@ jobs:
             python3 scripts/bandai-autopost.py
           fi
 
-      - name: Save the approved queue entry
+      - name: Save the draft for approval
         if: steps.cadence.outputs.run == 'true' && github.event_name == 'schedule'
         run: |
           if [[ -z "$(git status --porcelain -- queue/)" ]]; then
@@ -65,7 +66,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- queue/
-          git commit -m 'Queue verified Bandai product news'
+          git commit -m 'Draft Bandai product news for approval'
           for attempt in 1 2 3; do
             git pull --rebase && git push && exit 0
             sleep 5

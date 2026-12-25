@@ -1,6 +1,6 @@
 # OP TCG News Instagram Autopilot
 
-The goal is to turn confirmed ONE PIECE CARD GAME news into branded Instagram carousels, review them in GitHub, and publish approved posts on schedule. The existing repository has a queue, a carousel publisher, a dry run, and an hourly publishing workflow. The Bandai workflow generates and queues verified product news without manual approval. The local renderer can already export a carousel from a draft manifest.
+The goal is to turn confirmed ONE PIECE CARD GAME news into branded Instagram carousels, review them in GitHub, and publish approved posts on schedule. The existing repository has a queue, a carousel publisher, a dry run, and an hourly publishing workflow. The Bandai workflow drafts verified product news with `approved: false`; it publishes only after the owner approves it. The local renderer can already export a carousel from a draft manifest.
 
 ## Brand references
 
@@ -23,7 +23,7 @@ supported product-page details.
 
 The workflow creates a short factual caption and renders two or three slides
 using the existing OP TCG News carousel branding and Bandai images. The
-existing scheduled publisher picks up the approved entry on its next hourly run
+draft waits in `queue/` until the owner sets `approved: true`; the publisher then picks it up
 and saves the resulting Instagram link under `published/`.
 
 A manual run of **Queue verified Bandai news** previews the current source
