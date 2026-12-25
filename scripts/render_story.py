@@ -13,7 +13,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageOps
 
 import render_brandkit as kit
 
@@ -34,9 +34,11 @@ def strip(img, y, value, fill=kit.CREAM, color=kit.INK, size=40):
 
 
 def teaser(img, s, theme):
-    """The post's own cover, small, under a NEW POST headline."""
-    kit.slant(img, "NEW POST", 170, kit.WHITE, 250, theme, 12)
-    cover = Image.open(kit.ROOT / s["cover"]).convert("RGBA").resize((720, 900), Image.LANCZOS)
+    """The post's own cover, small, under a NEW POST (or NEW REEL) headline."""
+    kit.slant(img, s.get("headline", "NEW POST"), 170, kit.WHITE, 250, theme, 12)
+    cover = Image.open(kit.ROOT / s["cover"]).convert("RGBA")
+    scale = min(720 / cover.width, 900 / cover.height)  # Reel covers are 9:16, carousel covers 4:5
+    cover = cover.resize((round(cover.width * scale), round(cover.height * scale)), Image.LANCZOS)
     cover = cover.rotate(-3, expand=True, resample=Image.BICUBIC)
     img.alpha_composite(cover, ((W - cover.width) // 2, 540))
     strip(img, 1520, s["line"])
@@ -56,9 +58,13 @@ def versus(img, s, theme):
 
 def countdown(img, s, theme):
     kit.slant(img, s["headline"], 150, kit.WHITE, 260, theme, 12)
-    middle(img, 720, str(s["days"]), kit.anton(500), kit.YELLOW, stroke_width=16, stroke_fill=kit.INK)
-    middle(img, 1070, "DAY TO GO" if s["days"] == 1 else "DAYS TO GO", kit.anton(110), kit.WHITE,
-           stroke_width=10, stroke_fill=kit.INK)
+    if s["days"] == 0:
+        middle(img, 720, "OUT", kit.anton(380), kit.YELLOW, stroke_width=16, stroke_fill=kit.INK)
+        middle(img, 1030, "TODAY", kit.anton(240), kit.WHITE, stroke_width=12, stroke_fill=kit.INK)
+    else:
+        middle(img, 720, str(s["days"]), kit.anton(500), kit.YELLOW, stroke_width=16, stroke_fill=kit.INK)
+        middle(img, 1070, "DAY TO GO" if s["days"] == 1 else "DAYS TO GO", kit.anton(110), kit.WHITE,
+               stroke_width=10, stroke_fill=kit.INK)
     kit.paste_card(img, s["card"], 445, 1165, 190, -4)
     strip(img, 1540, s["line"])
 
@@ -70,7 +76,10 @@ def render(manifest_path):
     manifest_path = Path(manifest_path).resolve()
     s = json.loads(manifest_path.read_text())
     theme = kit.THEMES.get(s.get("theme", "RED"), kit.RED)
-    art = kit.art_crop(s["art"], (W, H))
+    if "art" in s:
+        art = kit.art_crop(s["art"], (W, H))
+    else:  # no card picked: blur the post's own cover
+        art = ImageOps.fit(Image.open(kit.ROOT / s["cover"]).convert("RGBA"), (W, H))
     img = kit.ImageEnhance.Brightness(art.filter(kit.ImageFilter.GaussianBlur(11))).enhance(0.42)
     STYLES[s["style"]](img, s, theme)
     middle(img, 1645, "@optcgdeckbuilder · Fan page, not affiliated with Bandai", kit.mont(22), kit.WHITE,
