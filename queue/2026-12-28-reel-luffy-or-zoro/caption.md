@@ -1,6 +1,2 @@
-Two manga rares. You can only keep one.
-Luffy (about $5,700) or Zoro (about $2,500)?
-
-Forget the price: which art wins? Comment your pick. 👇
-
-#OnePieceCardGame #OPTCG #OnePieceTCG
+Luffy (~$5,700) or Zoro (~$2,500)? Forget the price.
+Comment your pick. 👇

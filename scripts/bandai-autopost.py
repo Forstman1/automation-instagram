@@ -220,12 +220,11 @@ def make_post(story, product, target, now):
                     "sources": [story.source, TOPICS], "slides": slides}
         write_json(directory / "carousel.json", manifest)
         subprocess.run(["npm", "run", "render:carousel", "--", str(directory / "carousel.json")], check=True)
-        details = "\n".join(f"{label} — {', '.join(lines)}" for label, lines in facts)
         post = {
             "id": target.name, "scheduledAt": now.isoformat(timespec="seconds"), "approved": True,
             "media": {"type": "carousel", "files": [f"media/{i:02}.jpg" for i in range(1, len(slides) + 1)]},
-            "caption": f"Bandai announced {title}.\n\n{details}\n\nOfficial product page: {story.source}",
-            "hashtags": ["#OnePieceCardGame", "#OPTCG"],
+            "caption": f"Bandai announced {title}.\nWhat do you think? 👇",
+            "hashtags": [],
         }
         write_json(directory / "post.json", post)
         write_json(directory / "source.json", {**asdict(story), "autopostWindow": int(now.timestamp()) // 172800})
