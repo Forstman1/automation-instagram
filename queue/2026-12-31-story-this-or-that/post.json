@@ -1,0 +1,9 @@
+{
+  "id": "2026-12-31-story-this-or-that",
+  "scheduledAt": "2026-12-31T15:00:00+00:00",
+  "approved": true,
+  "media": {
+    "type": "story",
+    "file": "media/01.jpg"
+  }
+}

@@ -35,6 +35,10 @@ class FakeApi implements InstagramApi {
     this.calls.push(`carousel ${p.children.join(',')}`);
     return this.next('c');
   }
+  async createStory(p: { imageUrl: string }) {
+    this.calls.push(`story ${p.imageUrl}`);
+    return this.next('c');
+  }
   async createReel(p: { videoUrl: string; coverUrl?: string }) {
     this.calls.push(`reel ${p.videoUrl} cover=${p.coverUrl}`);
     return this.next('c');
@@ -216,5 +220,26 @@ describe('secondsUntilNextDue', () => {
 
   it('ignores overdue posts and posts beyond the window', () => {
     assert.equal(secondsUntilNextDue([at('2026-11-10T11:00:00Z'), at('2026-11-10T20:00:00Z')], NOW, 19_800), null);
+  });
+});
+
+describe('stories', () => {
+  const story = (after?: string, scheduledAt = '2026-11-10T11:00:00Z') =>
+    post({ id: '2026-11-10-story', scheduledAt, caption: '', hashtags: [], media: { type: 'story', file: 'media/01.jpg', after } });
+
+  it('waits for the post it announces, and never takes a feed slot', () => {
+    assert.deepEqual(selectDue([story('2026-11-09-gone')], NOW, 2), []);
+    assert.equal(selectDue([story('2026-11-09-out')], NOW, 2, new Set(['2026-11-09-out'])).length, 1);
+    assert.deepEqual(selectDue([story('2026-11-02-test'), post()], NOW, 1).map((p) => p.id), ['2026-11-02-test', '2026-11-10-story']);
+  });
+
+  it('is skipped when more than 12 hours late', () => {
+    assert.deepEqual(selectDue([story(undefined, '2026-11-09T23:00:00Z')], NOW, 2), []);
+  });
+
+  it('publishes as a story container', async () => {
+    const api = new FakeApi();
+    await publishPost(story(), deps(api));
+    assert.equal(api.calls[0], 'story https://cdn.test/media/01.jpg');
   });
 });

@@ -8,4 +8,4 @@ const now = new Date();
 const window = Number(process.argv[2]);
 if (!Number.isFinite(window) || window < 0) throw new Error('usage: next-due <window-seconds>');
 
-console.log(selectDue(posts, now, 1).length ? 0 : (secondsUntilNextDue(posts, now, window) ?? 0));
+console.log(selectDue(posts, now, 1, new Set(loadPosts('.', 'published').map((p) => p.folder))).length ? 0 : (secondsUntilNextDue(posts, now, window) ?? 0));

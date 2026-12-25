@@ -42,7 +42,10 @@ for (const { dir, folder, value: post, errors: loadErrors } of posts) {
 
   const scheduledAt = Date.parse(post.scheduledAt);
   const clash = slots.get(scheduledAt);
-  if (clash) errors.push(`${folder}: same scheduledAt as ${clash}`);
+  // A teaser may share its post's time: the post goes out first
+  if (post.media.type === 'story') {
+    // stories don't take a feed slot
+  } else if (clash) errors.push(`${folder}: same scheduledAt as ${clash}`);
   else slots.set(scheduledAt, folder);
 
   if (!post.approved) {

@@ -51,10 +51,12 @@ const invalid = loaded.filter((p) => !p.value);
 const valid = loaded.flatMap((p) => (p.value ? [{ ...p, value: p.value }] : []));
 for (const p of invalid) console.log(`  skip   ${p.folder}: invalid post.json (run npm run validate)`);
 
+const published = new Set(loadPosts(root, 'published').map((p) => p.folder));
 let due = selectDue(
   valid.map((p) => p.value),
   now,
   max,
+  published,
 );
 
 if (live && due.length && !configuredMediaBase) fail('missing MEDIA_BASE_URL in .env / workflow configuration');
@@ -79,6 +81,11 @@ for (const post of due) {
 
   console.log(`→ ${post.id} (${post.media.type})`);
   try {
+    // The post a teaser announces may have failed earlier in this run
+    if (post.media.type === 'story' && post.media.after && !published.has(post.media.after)) {
+      console.log(`  skip   waiting for ${post.media.after} to be published\n`);
+      continue;
+    }
     const result = await publishPost(post, {
       api,
       mediaUrl: (file) => `${mediaBase}/${encodeURI(`${rel}/${file}`)}`,
@@ -98,6 +105,7 @@ for (const post of due) {
       mkdirSync(join(root, PATHS.published), { recursive: true });
       renameSync(entry.dir, target);
     }
+    published.add(post.id);
     const where = relative(process.cwd(), target);
     if (result.resumed && !result.mediaId) console.log(`    note   was already published by an earlier run; media ID unknown`);
     console.log(`  ✓ ${live ? 'published' : 'would publish'}${result.permalink ? ` ${result.permalink}` : ''} → ${live ? 'moved' : 'would move'} to ${where}\n`);
