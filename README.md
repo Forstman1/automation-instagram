@@ -87,9 +87,10 @@ Reels that just went live on Instagram (last 12 hours) are uploaded to the chann
 
 1. In a Google Cloud project, enable **YouTube Data API v3**. Set up the OAuth consent screen (External) and publish it **In production**: in Testing, the login expires after 7 days.
 2. Create an OAuth client of type **Web application** with the redirect URI `https://developers.google.com/oauthplayground`.
-3. In the [OAuth Playground](https://developers.google.com/oauthplayground), open the gear, tick **Use your own OAuth credentials**, authorize `https://www.googleapis.com/auth/youtube.upload` with the channel's Google account, and exchange the code for a refresh token.
+3. In the [OAuth Playground](https://developers.google.com/oauthplayground), open the gear, tick **Use your own OAuth credentials**, authorize `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/yt-analytics.readonly` with the channel's Google account, and exchange the code for a refresh token.
 4. Add the Actions secrets `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET` and `YOUTUBE_REFRESH_TOKEN`.
-5. Set the Actions variable `YOUTUBE_ENABLED` to `true`.
+5. Run the **Check YouTube login** workflow. It names the channel and uploads nothing.
+6. Set the Actions variable `YOUTUBE_ENABLED` to `true`.
 
 If an upload ends with no answer from YouTube, it is not retried: check the channel, then remove `youtube` from that post's `post.json`.
 
