@@ -28,7 +28,7 @@ KIT = ROOT / "assets" / "brandkit"
 CARDS = ROOT / "assets" / "cards"
 ART = ROOT / "assets" / "art"
 # Where the face sits in art whose subject is not in the usual place: left, top, right, bottom
-FOCUS = {"OP18-021_p1": (0.11, 0.22, 0.93, 0.73)}
+FOCUS = {"OP18-021_p1": (0.11, 0.22, 0.93, 0.73), "EB05-010_p1": (0.117, 0.216, 0.883, 0.575), "OP11-041_p4": (0.117, 0.33, 0.883, 0.575)}
 PROBE = ImageDraw.Draw(Image.new("RGB", (1, 1)))
 
 

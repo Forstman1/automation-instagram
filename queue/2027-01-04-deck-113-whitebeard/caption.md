@@ -5,9 +5,9 @@ Whitebeard returns! Shake up the era with overwhelming defense and an array of h
 Bandai published this Edward.Newgate recommended deck on August 28, 2026. Here is the full list, the key cards and how it plays.
 
 Game plan:
-• Early: Once per turn, trash 1 card to give your Leader or a Character +4000 power.
-• Mid: Oden (OP17-007) plays a Whitebeard Pirates card with 6000 power or less from your hand.
-• Late: Jozu and Newgate (OP17-005) set your Leader's base power to 8000 until their next End Phase.
+• Early: On your opponent's attack, once per turn, trash 1 card from your hand to give your Leader or a Character +4000 power.
+• Mid: Oden (OP17-007): if your Leader is Edward.Newgate or Land of Wano, play up to 1 Whitebeard Pirates card with 6000 power or less from your hand.
+• Late: With a Newgate Leader, Jozu (OP17-008) and Newgate (OP17-005) set your Leader's base power to 8000 until the end of your opponent's next End Phase.
 
 Build cost: about $26.15 for all 51 cards using the cheapest printing of each card. The priciest piece is Ace (OP16-118) at $4.86 each.
 

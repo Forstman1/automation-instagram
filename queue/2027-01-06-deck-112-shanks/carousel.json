@@ -1,5 +1,6 @@
 {
   "background": "OP17-020",
+  "art": "OP17-020",
   "slides": [
     {
       "layout": "hero",
@@ -107,7 +108,7 @@
       "rows": [
         [
           "EARLY",
-          "Pay 1 DON!! or 1 card: a rested rival Character does not become active in their next Refresh Phase."
+          "Once per turn, trash 1 card or rest 1 DON!!: a rested rival Character will not become active in their next Refresh Phase."
         ],
         [
           "MID",
@@ -115,7 +116,7 @@
         ],
         [
           "LATE",
-          "Shanks (OP17-022) rests all their Characters, sets 2 DON!! active and has Rush."
+          "Shanks (OP17-022) sets up to 2 DON!! active, then rests all your opponent's Characters, and has Rush."
         ]
       ]
     },

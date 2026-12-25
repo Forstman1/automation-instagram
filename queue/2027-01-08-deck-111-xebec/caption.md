@@ -5,9 +5,9 @@ The legend makes his long-awaited debut in this draw-focused deck of daring outl
 Bandai published this Rocks.D.Xebec recommended deck on August 28, 2026. Here is the full list, the key cards and how it plays.
 
 Game plan:
-• Early: When your Leader attacks: trash 1, reveal the top card, draw 2 if it is Rocks Pirates.
-• Mid: Newgate (OP17-040) gives your Leader +3000 when it attacks or is attacked.
-• Late: Xebec (OP17-118) draws 1 and plays 2 Rocks Pirates with different names (total cost 9 or less).
+• Early: When your Leader attacks: trash 1 card from your hand to reveal the top card. Draw 2 if it is Rocks Pirates.
+• Mid: Newgate (OP17-040): once per turn, trash 1 card from your hand to give your Rocks Pirates Leader +3000 when it attacks or is attacked.
+• Late: Xebec (OP17-118) draws 1 and plays up to 2 Rocks Pirates with different names (total cost 9 or less).
 
 Build cost: about $48.73 for all 51 cards using the cheapest printing of each card. The priciest piece is Rocks.D.Xebec (OP17-118) at $8.62 each.
 
