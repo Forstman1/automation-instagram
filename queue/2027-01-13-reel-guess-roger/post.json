@@ -1,0 +1,13 @@
+{
+  "id": "2027-01-13-reel-guess-roger",
+  "scheduledAt": "2027-01-13T23:00:00+00:00",
+  "approved": true,
+  "media": {
+    "type": "reel",
+    "video": "media/reel.mp4",
+    "cover": "media/cover.jpg",
+    "shareToFeed": true
+  },
+  "caption": "Guess this Roger: A) $900  B) $5,500  C) $11,000 🤔 (prices Dec 25)\nComment if you got it.",
+  "hashtags": []
+}

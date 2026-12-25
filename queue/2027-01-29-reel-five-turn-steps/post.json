@@ -1,0 +1,13 @@
+{
+  "id": "2027-01-29-reel-five-turn-steps",
+  "scheduledAt": "2027-01-29T23:00:00+00:00",
+  "approved": true,
+  "media": {
+    "type": "reel",
+    "video": "media/reel.mp4",
+    "cover": "media/cover.jpg",
+    "shareToFeed": true
+  },
+  "caption": "Every turn, 5 steps.\nSave this. 📌",
+  "hashtags": []
+}

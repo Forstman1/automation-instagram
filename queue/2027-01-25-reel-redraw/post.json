@@ -1,0 +1,13 @@
+{
+  "id": "2027-01-25-reel-redraw",
+  "scheduledAt": "2027-01-25T13:00:00+00:00",
+  "approved": true,
+  "media": {
+    "type": "reel",
+    "video": "media/reel.mp4",
+    "cover": "media/cover.jpg",
+    "shareToFeed": true
+  },
+  "caption": "You can redraw your starting hand once.\nDo you keep a hand with no cheap cards? 👇",
+  "hashtags": []
+}

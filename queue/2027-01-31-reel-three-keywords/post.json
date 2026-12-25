@@ -1,0 +1,13 @@
+{
+  "id": "2027-01-31-reel-three-keywords",
+  "scheduledAt": "2027-01-31T20:00:00+00:00",
+  "approved": true,
+  "media": {
+    "type": "reel",
+    "video": "media/reel.mp4",
+    "cover": "media/cover.jpg",
+    "shareToFeed": true
+  },
+  "caption": "Rush, Double Attack, Banish.\nSend this to someone learning the game. 📤",
+  "hashtags": []
+}
