@@ -3,8 +3,8 @@
 
 Usage: python3 scripts/render_story.py queue/<folder>/story.json
 
-Writes media/01.jpg next to the manifest, then media/01.mp4: the same card for 10 s with background music
-(needs ffmpeg). Music: "Carefree" by Kevin MacLeod, CC BY 4.0, which requires the credit line on the card.
+Writes media/01.jpg next to the manifest, then media/01.mp4: the same card for 10 s with the background track
+named by "music" in the manifest (needs ffmpeg). Take turns between track-1 and track-5.
 Styles: teaser, versus, countdown.
 Text and cards stay out of the top 250 px and bottom 300 px, where Instagram puts its own controls.
 """
@@ -18,10 +18,8 @@ from PIL import Image, ImageDraw
 import render_brandkit as kit
 
 W, H = 1080, 1920
-MUSIC = kit.ROOT / "assets" / "music" / "carefree.mp3"
-# Off until Sami approves a song. Then set MUSIC and CREDIT, turn this on, and point post.json at 01.mp4
-WITH_MUSIC = False
-CREDIT = 'Music: "Carefree" by Kevin MacLeod (incompetech.com) · CC BY 4.0'
+# Only songs Sami approved (tracks 1-5, Dec 25 2026), all CC0; sources in assets/music/SOURCES.md
+MUSIC = kit.ROOT / "assets" / "music"
 
 
 def middle(img, y, value, font, fill, x=W / 2, **kw):
@@ -77,20 +75,17 @@ def render(manifest_path):
     STYLES[s["style"]](img, s, theme)
     middle(img, 1645, "@optcgdeckbuilder · Fan page, not affiliated with Bandai", kit.mont(22), kit.WHITE,
            stroke_width=2, stroke_fill=kit.INK)
-    if WITH_MUSIC:
-        middle(img, 1685, CREDIT, kit.mont(20), kit.WHITE, stroke_width=2, stroke_fill=kit.INK)
     out = manifest_path.parent / "media"
     out.mkdir(exist_ok=True)
     img.convert("RGB").save(out / "01.jpg", quality=92)
-    if WITH_MUSIC:
-        add_music(out / "01.jpg", out / "01.mp4")
-    print(f"Rendered {out / '01.jpg'}")
+    add_music(out / "01.jpg", MUSIC / f"{s['music']}.mp3", out / "01.mp4")
+    print(f"Rendered {out / '01.mp4'}")
 
 
-def add_music(image, video):
+def add_music(image, track, video):
     """H.264 + AAC, moov atom at the front, no edit lists: Instagram's story video rules."""
     subprocess.run([
-        "ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", "30", "-i", str(image), "-i", str(MUSIC),
+        "ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", "30", "-i", str(image), "-i", str(track),
         "-t", "10", "-vf", "format=yuv420p", "-c:v", "libx264", "-crf", "20", "-g", "60", "-flags", "+cgop",
         "-af", "loudnorm=I=-16:TP=-1.5,afade=t=in:d=0.3,afade=t=out:st=9:d=1",
         "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2",
