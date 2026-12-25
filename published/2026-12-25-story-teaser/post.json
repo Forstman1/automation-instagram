@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-25-story-teaser",
+  "scheduledAt": "2026-12-25T18:00:00+00:00",
+  "approved": true,
+  "media": {
+    "type": "story",
+    "file": "media/01.mp4",
+    "after": "2026-12-25-deck-118-franky"
+  },
+  "instagram": {
+    "containerId": "18138169498769875",
+    "mediaId": "18062235341602531",
+    "publishedAt": "2026-12-25T18:03:11.238Z",
+    "permalink": "https://www.instagram.com/stories/optcgdeckbuilder/4060100828592645717"
+  }
+}
