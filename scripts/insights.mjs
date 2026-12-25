@@ -7,9 +7,16 @@ async function get(path, params = {}) {
   url.search = new URLSearchParams(params).toString();
   const res = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
   const body = await res.json();
-  if (!res.ok) throw new Error(body.error?.message ?? `HTTP ${res.status}`);
+  const e = body.error;
+  if (!res.ok) throw new Error(e ? `${e.message} (code ${e.code}, subcode ${e.error_subcode ?? '-'})` : `HTTP ${res.status}`);
   return body;
 }
+
+// The call publishing itself makes first: if this works, the token can still publish
+await get(`${user}/content_publishing_limit`, { fields: 'quota_usage' }).then(
+  () => console.log('publishing access: ok'),
+  (err) => console.log(`publishing access: ${err.message}`),
+);
 
 const account = await get(user, { fields: 'followers_count,media_count' });
 console.log(`followers ${account.followers_count} · posts ${account.media_count}`);
