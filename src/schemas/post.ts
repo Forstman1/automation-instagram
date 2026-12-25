@@ -58,6 +58,14 @@ export const postSchema = z
         publishedAt: z.iso.datetime({ offset: true }).optional(),
       })
       .optional(),
+    // Written by the YouTube uploader, never by hand
+    youtube: z
+      .object({
+        publishingAt: z.iso.datetime({ offset: true }).optional(),
+        videoId: z.string().optional(),
+        publishedAt: z.iso.datetime({ offset: true }).optional(),
+      })
+      .optional(),
   })
   .refine((p) => p.media.type === 'story' || p.caption.length > 0, { message: 'caption is required', path: ['caption'] })
   .refine((p) => fullCaption(p).length <= INSTAGRAM_LIMITS.captionMaxChars, {

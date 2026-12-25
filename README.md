@@ -80,3 +80,16 @@ Feed posts, Reels and stories that just went live on Instagram (last 12 hours) a
 3. Set the Actions variable `FACEBOOK_ENABLED` to `true`.
 
 If an attempt ends with no answer from Meta, it is not retried: check the Page, then remove `facebook` from that post's `post.json`.
+
+## YouTube Shorts
+
+Reels that just went live on Instagram (last 12 hours) are uploaded to the channel as public Shorts. The first caption line becomes the title. Carousels, images and stories are not sent: the YouTube API only takes videos. To turn it on:
+
+1. In a Google Cloud project, enable **YouTube Data API v3**. Set up the OAuth consent screen (External) and publish it **In production**: in Testing, the login expires after 7 days.
+2. Create an OAuth client of type **Web application** with the redirect URI `https://developers.google.com/oauthplayground`.
+3. In the [OAuth Playground](https://developers.google.com/oauthplayground), open the gear, tick **Use your own OAuth credentials**, authorize `https://www.googleapis.com/auth/youtube.upload` with the channel's Google account, and exchange the code for a refresh token.
+4. Add the Actions secrets `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET` and `YOUTUBE_REFRESH_TOKEN`.
+5. Set the Actions variable `YOUTUBE_ENABLED` to `true`.
+
+If an upload ends with no answer from YouTube, it is not retried: check the channel, then remove `youtube` from that post's `post.json`.
+
