@@ -1,0 +1,13 @@
+{
+  "id": "2026-12-29-reel-check-for-the-star",
+  "scheduledAt": "2026-12-29T20:00:00+00:00",
+  "approved": true,
+  "media": {
+    "type": "reel",
+    "video": "media/reel.mp4",
+    "cover": "media/cover.jpg",
+    "shareToFeed": true
+  },
+  "caption": "See a little star next to the rarity? That's alternate art.\nSave this before your next pull. 📌",
+  "hashtags": []
+}
