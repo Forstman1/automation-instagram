@@ -65,6 +65,15 @@ def wrap(text, font, max_w):
     return lines + [cur] if cur else lines
 
 
+def balanced(text, font, max_w):
+    """Wrap into as few lines as possible, then even them out so no word is left alone."""
+    lines = wrap(text, font, max_w)
+    width = max_w
+    while len(lines) > 1 and width > 300 and len(wrap(text, font, width - 20)) == len(lines):
+        width -= 20
+    return wrap(text, font, width)
+
+
 def art_crop(card_id, size):
     """Fill `size` with the illustration part of a card."""
     sharp = ART / f"{card_id}.jpg"
@@ -192,8 +201,8 @@ def hero(img, s, ctx):
     y += 74
     if len(lines) == 1:
         slant(img, lines[0], 190, WHITE, y, ctx["theme"], 12)
-        for i, part in enumerate(wrap(sub, anton(66), 930)[:2]):
-            slant(img, part, 66, YELLOW, y + 220 + i * 70, INK, 7)
+        for i, part in enumerate(balanced(sub, anton(60), 900)[:2]):
+            slant(img, part, 60, YELLOW, y + 216 + i * 76, INK, 7)
     else:
         slant(img, lines[0], 134, WHITE, y - 6, ctx["theme"], 11)
         slant(img, lines[1], 134, WHITE, y + 128, ctx["theme"], 11)
@@ -240,7 +249,9 @@ def fan(img, s, ctx):
 def panel(img, s, ctx):
     rows = s["rows"]
     keys = ctx["keys"] or [s["card"]]
-    thumbs = s.get("thumbs") or [s["card"], keys[0], keys[-1]]
+    # Set "thumbs" in the manifest when the default cards do not match the rows' text
+    named = [ctx["names"].get(label.upper()) for label, _ in rows]
+    thumbs = s.get("thumbs") or (named if all(named) else [s["card"], keys[0], keys[-1]])
     rh = min(290, 885 // len(rows))
     for i, (label, body) in enumerate(rows):
         y = 335 + i * rh
@@ -271,6 +282,9 @@ def price(img, s, ctx):
         text(img, x, y + rh * 0.62, sub, fit(sub, mont, room, 23), (95, 90, 100), anchor="lm")
         text(img, 1012, y + (rh - 14) / 2, row["price"], price_font, RED if i == 0 else ctx["theme"], anchor="rm")
     bottom = s.get("bottom", [])
+    if bottom and not bottom[0].startswith("FULL DECK"):
+        captions(img, bottom, 1122)
+        return
     if bottom:
         font = fit(bottom[0], anton, 940, 68)
         w = PROBE.textlength(bottom[0], font=font) + 70
@@ -298,16 +312,16 @@ def tag(img, s, ctx):
 def versions(img, s, ctx):
     items = s["cards"]
     n = len(items)
-    w = 310 if n == 3 else 420
+    w = 310 if n == 3 else 390
     gap = (W - n * w) // (n + 1)
     for i, (cid, label, cost) in enumerate(items):
         x = gap + i * (w + gap)
         h = paste_card(img, cid, x, 370, w)
-        y = 370 + h + 30
-        box(img, (x, y, x + w, y + 160), CREAM, 20)
-        text(img, x + w / 2, y + 40, label, fit(label, lambda z: mont(z, "ExtraBold"), w - 30, 30), INK, anchor="mm")
-        text(img, x + w / 2, y + 107, cost, fit(cost, anton, w - 30, 76, 36), ctx["theme"], anchor="mm")
-    captions(img, s.get("bottom", []))
+        y = 370 + h + 24
+        box(img, (x, y, x + w, y + 146), CREAM, 20)
+        text(img, x + w / 2, y + 36, label, fit(label, lambda z: mont(z, "ExtraBold"), w - 30, 30), INK, anchor="mm")
+        text(img, x + w / 2, y + 98, cost, fit(cost, anton, w - 30, 76, 36), ctx["theme"], anchor="mm")
+    captions(img, s.get("bottom", []), 1132)
 
 
 def cta(img, s, ctx):
@@ -349,6 +363,7 @@ def context(spec):
     bottom = first.get("bottom", [])
     colour = bottom[0].rsplit("·", 1)[-1].strip().split("/")[0] if bottom else ""
     keys = []
+    names = {row["name"].upper(): row["card"] for s in slides if s["layout"] == "price" for row in s["rows"]}
     for s in slides:
         if s["layout"] == "fan":
             keys = s["cards"]
@@ -361,7 +376,7 @@ def context(spec):
         card = alt
     # Only the OP-18 recommended decks are still "new"
     deck = bool(bottom) and bottom[0].startswith("OFFICIAL DECK")
-    return {"theme": THEMES.get(colour, RED), "art": card, "keys": keys,
+    return {"theme": THEMES.get(colour, RED), "art": card, "keys": keys, "names": names,
             "new": deck and first.get("card", "").startswith("OP18-")}
 
 
