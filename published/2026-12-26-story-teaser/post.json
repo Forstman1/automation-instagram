@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-26-story-teaser",
+  "scheduledAt": "2026-12-26T09:00:00+00:00",
+  "approved": true,
+  "media": {
+    "type": "story",
+    "file": "media/01.mp4",
+    "after": "2026-12-26-op18-leader-alt-arts"
+  },
+  "instagram": {
+    "containerId": "18138241495769875",
+    "mediaId": "18138231481806457",
+    "publishedAt": "2026-12-26T11:46:02.134Z",
+    "permalink": "https://www.instagram.com/stories/optcgdeckbuilder/4060635764844332725"
+  }
+}
