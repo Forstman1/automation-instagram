@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-27-story-teaser",
+  "scheduledAt": "2026-12-27T17:00:00+00:00",
+  "approved": true,
+  "media": {
+    "type": "story",
+    "file": "media/01.mp4",
+    "after": "2026-12-27-deck-117-ms-all-sunday"
+  },
+  "instagram": {
+    "containerId": "18138351676769875",
+    "mediaId": "18034455470862985",
+    "publishedAt": "2026-12-27T17:01:46.465Z",
+    "permalink": "https://www.instagram.com/stories/optcgdeckbuilder/4061519473591098342"
+  }
+}
