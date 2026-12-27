@@ -5,7 +5,7 @@ import { loadPosts } from '../lib/library.js';
 import { publishToYouTube, selectForYouTube, videoDetails, YouTubeClient } from '../publish/youtube.js';
 
 const { values } = parseArgs({
-  options: { root: { type: 'string', default: '.' }, live: { type: 'boolean', default: false } },
+  options: { root: { type: 'string', default: '.' }, live: { type: 'boolean', default: false }, post: { type: 'string' } },
 });
 const root = resolve(values.root);
 
@@ -13,10 +13,17 @@ if (existsSync('.env')) process.loadEnvFile('.env');
 const env = (name: string) => process.env[name]?.trim() || undefined;
 
 const posts = loadPosts(root, 'published').flatMap((p) => (p.value ? [{ ...p, value: p.value }] : []));
-const due = selectForYouTube(
-  posts.map((p) => p.value),
-  new Date(),
-);
+// --post sends one published Reel by hand, however old and even if it was uploaded before
+const due = values.post
+  ? posts.map((p) => p.value).filter((p) => p.id === values.post && p.approved && p.media.type === 'reel')
+  : selectForYouTube(
+      posts.map((p) => p.value),
+      new Date(),
+    );
+if (values.post && !due.length) {
+  console.error(`✗ no approved, published Reel called ${values.post}`);
+  process.exit(1);
+}
 console.log(`${values.live ? 'LIVE' : 'DRY RUN'} · YouTube · ${due.length} to upload`);
 
 if (!values.live) {
