@@ -112,7 +112,8 @@ jobs:
           LIVE: ${{ github.event_name == 'schedule' || inputs.mode == 'live' }}
         run: |
           if [ "$LIVE" = "true" ]; then
-            npm run publish:facebook -- --live
+            # raw.githubusercontent can lag a moment behind the push that moved the media, so try once more
+            npm run publish:facebook -- --live || { sleep 60; npm run publish:facebook -- --live; }
           else
             npm run publish:facebook
           fi
