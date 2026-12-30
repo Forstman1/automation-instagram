@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-30-story-teaser",
+  "scheduledAt": "2026-12-30T20:00:00+00:00",
+  "approved": true,
+  "media": {
+    "type": "story",
+    "file": "media/01.mp4",
+    "after": "2026-12-30-cheapest-official-decks"
+  },
+  "instagram": {
+    "containerId": "18138646105769875",
+    "mediaId": "18426291955083304",
+    "publishedAt": "2026-12-30T20:02:49.227Z",
+    "permalink": "https://www.instagram.com/stories/optcgdeckbuilder/4063784895905023987"
+  }
+}
