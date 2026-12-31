@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-31-story-this-or-that",
+  "scheduledAt": "2026-12-31T15:00:00+00:00",
+  "approved": true,
+  "media": {
+    "type": "story",
+    "file": "media/01.mp4"
+  },
+  "instagram": {
+    "containerId": "18138727102769875",
+    "mediaId": "18139224373750090",
+    "publishedAt": "2026-12-31T15:00:42.711Z",
+    "permalink": "https://www.instagram.com/stories/optcgdeckbuilder/4064357620608299800"
+  }
+}
